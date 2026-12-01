@@ -2,7 +2,7 @@
 
 Dibuat otomatis dari `tinjauan/butir.json` (jangan diedit langsung; ubah berkas sumbernya lalu jalankan `node tinjauan/buat.mjs md`).
 
-Total **59 butir**: 19 prioritas tinggi, 27 sedang, 13 rendah.
+Total **60 butir**: 19 prioritas tinggi, 28 sedang, 13 rendah.
 Prioritas mengikuti risiko mengajarkan sesuatu yang keliru: **tinggi** berarti angka, rumus, atau langkah yang belum diverifikasi dan langsung dipakai mahasiswa.
 
 Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan tulis catatan bila perlu.
@@ -22,7 +22,7 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
   - Di mana: Seluruh modul
   - Rujukan: Pengalaman dosen di kelas
 - [ ] **U5** (Sedang) Kebijakan laporan: batas minimum kata (15 sampai 40 kata per bagian), toleransi pemeriksa, dan pernyataan integritas sesuai aturan jurusan.
-  - Di mana: Templat laporan P1 dan P2; Lembar tugas P1 dan P2
+  - Di mana: Templat laporan P1, P2, dan P4; Lembar tugas P1, P2, dan P4
   - Rujukan: Aturan akademik jurusan
 - [ ] **U6** (Rendah) Soal personal berbasis NIM dihitung di browser, sehingga kuncinya bisa dibaca mahasiswa yang berniat. Setujui penggunaan hanya untuk latihan dan laporan, bukan ujian bernilai.
   - Di mana: Lembar tugas P1 dan P2
@@ -225,6 +225,12 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
 - [ ] **TR5** (Rendah) Toleransi pemeriksa untuk kunci eksak: hitungan tangan 1 sampai 3%, jumlah reaksi tumpuan 1%, dan tegangan pelat jauh dari las 5%.
   - Di mana: js/tugas4.js
   - Rujukan: Percobaan di lab
+
+## Templat laporan P4
+
+- [ ] **LR1** (Sedang) Struktur laporan P4 (enam bagian), pilihan pemodelan ujung atau kaki las yang wajib dilaporkan (tajam, dibulatkan, atau konektor las), enam pertanyaan analisis termasuk pilihan pemodelan, minimum kata, dan fitur otomatis yang menyalin angka dari lembar tugas P4 saat laporan pertama kali dibuka. Putuskan apakah penyalinan otomatis itu sesuai dengan kebijakan laporan jurusan.
+  - Di mana: modul/laporan-p4.html; js/laporan-p4.js
+  - Rujukan: Format laporan praktikum jurusan
 
 ## Dokumen materi referensi publik
 

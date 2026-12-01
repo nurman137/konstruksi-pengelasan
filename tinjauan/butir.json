@@ -36,7 +36,7 @@
   "halaman": "Umum",
   "prioritas": "sedang",
   "periksa": "Kebijakan laporan: batas minimum kata (15 sampai 40 kata per bagian), toleransi pemeriksa, dan pernyataan integritas sesuai aturan jurusan.",
-  "dimana": "Templat laporan P1 dan P2; Lembar tugas P1 dan P2",
+  "dimana": "Templat laporan P1, P2, dan P4; Lembar tugas P1, P2, dan P4",
   "rujukan": "Aturan akademik jurusan"
  },
  {
@@ -446,6 +446,14 @@
   "periksa": "Toleransi pemeriksa untuk kunci eksak: hitungan tangan 1 sampai 3%, jumlah reaksi tumpuan 1%, dan tegangan pelat jauh dari las 5%.",
   "dimana": "js/tugas4.js",
   "rujukan": "Percobaan di lab"
+ },
+ {
+  "id": "LR1",
+  "halaman": "Templat laporan P4",
+  "prioritas": "sedang",
+  "periksa": "Struktur laporan P4 (enam bagian), pilihan pemodelan ujung atau kaki las yang wajib dilaporkan (tajam, dibulatkan, atau konektor las), enam pertanyaan analisis termasuk pilihan pemodelan, minimum kata, dan fitur otomatis yang menyalin angka dari lembar tugas P4 saat laporan pertama kali dibuka. Putuskan apakah penyalinan otomatis itu sesuai dengan kebijakan laporan jurusan.",
+  "dimana": "modul/laporan-p4.html; js/laporan-p4.js",
+  "rujukan": "Format laporan praktikum jurusan"
  },
  {
   "id": "MR1",

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Templat Laporan P4 · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site noprint">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag noprint">Praktikum P4 · Pekan 8–9 · Laporan</span>
+    <h1>Laporan praktikum P4: kekuatan las, hitungan tangan dan FEM</h1>
+    <p class="lead noprint">Isi laporan di halaman ini. Pekerjaanmu tersimpan otomatis di perangkat ini. Angka yang sudah kamu isi di <a href="tugas-p4.html">lembar tugas P4</a> diambil otomatis saat pertama kali membuka laporan. Selisih, pola tegangan, dan grafik dihitung otomatis, tetapi penjelasan dan pilihan pemodelan harus kamu tulis sendiri.</p>
+
+    <div class="card noprint">
+      <div class="ctl">
+        <label for="nim">NIM</label>
+        <input id="nim" type="text" autocomplete="off" placeholder="mis. 2301001" maxlength="20">
+        <small>Gunakan NIM yang sama dengan di lembar tugas P4.</small>
+      </div>
+    </div>
+
+    <div id="report" hidden>
+      <div class="card noprint" id="progress"></div>
+      <div class="card" id="secIdent"></div>
+      <div class="card" id="secData"></div>
+      <div class="card" id="secHand"></div>
+      <div class="card" id="secSetup"></div>
+      <div class="card" id="secResult"></div>
+      <div class="card" id="secAnalysis"></div>
+      <div class="card" id="secAttach"></div>
+      <div class="card noprint" id="secCheck"></div>
+      <p class="noprint"><button class="btn" type="button" id="printBtn">Cetak atau simpan PDF</button></p>
+    </div>
+  </main>
+
+  <footer class="site wrap noprint">Alat belajar. Laporan ini hanya tersimpan di perangkatmu. Tulis langkah dan penjelasan dengan kata-katamu sendiri.</footer>
+  <script type="module" src="../js/laporan-p4.js"></script>
+</body>
+</html>
