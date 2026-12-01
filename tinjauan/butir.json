@@ -208,6 +208,54 @@
   "rujukan": "Silabus 3.3 dan 3.4"
  },
  {
+  "id": "SB1",
+  "halaman": "Desain sambungan las",
+  "prioritas": "tinggi",
+  "periksa": "Angka contoh persiapan alur (sudut apit 60°, celah akar 2 mm, tinggi akar 2 mm, pelat 20 mm) adalah contoh tipikal untuk belajar, bukan tabel ISO 9692-1. Cocokkan dengan tabel standar atau WPS prodi, dan putuskan apakah angka resmi per proses dan tebal pelat perlu dimasukkan (perhatikan hak cipta standar).",
+  "dimana": "modul/sambungan.html, bagian 2 dan 3",
+  "rujukan": "ISO 9692-1 Tabel 1 sampai 4; WPS prodi"
+ },
+ {
+  "id": "SB2",
+  "halaman": "Desain sambungan las",
+  "prioritas": "sedang",
+  "periksa": "Sketsa enam tipe sambungan (tumpul, T, silang, sudut, tumpang, tepi) beserta keterangan kegunaan dan risikonya, terutama lamellar tearing pada T dan silang, fatigue buruk pada tumpang, dan tepi hanya untuk beban non-utama.",
+  "dimana": "modul/sambungan.html, bagian 1",
+  "rujukan": "ISO 17659; buku konstruksi las"
+ },
+ {
+  "id": "SB3",
+  "halaman": "Desain sambungan las",
+  "prioritas": "tinggi",
+  "periksa": "Klaim las penetrasi penuh sama kuat dengan pelat yang lebih lemah (EN 1993-1-8 pasal 4.7.1) dan perkiraan throat las sudut ganda yang menyamai pelat (0,57·t untuk S235, 0,59·t untuk S275, 0,74·t untuk S355, metode sederhana, beban searah las).",
+  "dimana": "modul/sambungan.html, bagian 4; js/sambungan.js",
+  "rujukan": "EN 1993-1-8 pasal 4.5 dan 4.7"
+ },
+ {
+  "id": "SB4",
+  "halaman": "Desain sambungan las",
+  "prioritas": "sedang",
+  "periksa": "Rumus luas alur V dan X (A = h·(b + h·tan(α/2)) + b·c, dan versi X), massa 7,85 × 10⁻⁶ kg/mm³, serta klaim penghematan X sekitar 41% pada contoh. Perhitungan tidak memuat kelebihan penguatan, percikan, atau efisiensi deposisi, jadi kebutuhan logam las nyata lebih besar.",
+  "dimana": "modul/sambungan.html, bagian 3; js/sambungan.js",
+  "rujukan": "Buku estimasi pengelasan"
+ },
+ {
+  "id": "SB5",
+  "halaman": "Desain sambungan las",
+  "prioritas": "sedang",
+  "periksa": "Batas bahwa alur I tanpa bevel hanya untuk pelat tipis (halaman memakai ambang 6 mm). Sumber pelatihan umum menyebut sekitar 3 mm untuk celah tertutup dan 6 mm untuk celah terbuka, belum dikonfirmasi dari standar.",
+  "dimana": "js/sambungan-ui.js; modul/sambungan.html",
+  "rujukan": "ISO 9692-1; WPS prodi"
+ },
+ {
+  "id": "SB6",
+  "halaman": "Desain sambungan las",
+  "prioritas": "rendah",
+  "periksa": "Delapan aturan merancang sambungan (jalur beban, logam las secukupnya, sudut alur dan akses, simetri, akses inspeksi, pertemuan las, transisi ketebalan landai, fatigue). Transisi ketebalan sengaja tidak diberi angka karena bergantung pada kode.",
+  "dimana": "modul/sambungan.html, bagian 5",
+  "rujukan": "Kode yang dipakai prodi"
+ },
+ {
   "id": "T1",
   "halaman": "Tegangan lentur, geser, von Mises",
   "prioritas": "sedang",

@@ -2,7 +2,7 @@
 
 Dibuat otomatis dari `tinjauan/butir.json` (jangan diedit langsung; ubah berkas sumbernya lalu jalankan `node tinjauan/buat.mjs md`).
 
-Total **44 butir**: 13 prioritas tinggi, 21 sedang, 10 rendah.
+Total **50 butir**: 15 prioritas tinggi, 24 sedang, 11 rendah.
 Prioritas mengikuti risiko mengajarkan sesuatu yang keliru: **tinggi** berarti angka, rumus, atau langkah yang belum diverifikasi dan langsung dipakai mahasiswa.
 
 Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan tulis catatan bila perlu.
@@ -111,6 +111,27 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
 - [ ] **Y6** (Rendah) Hal yang sengaja tidak dicakup: simbol bevel dan J (panah patah), sudut alur dan celah akar pada simbol, serta ISO sistem B. Putuskan apakah perlu ditambahkan.
   - Di mana: modul/simbol.html
   - Rujukan: Silabus 3.3 dan 3.4
+
+## Desain sambungan las
+
+- [ ] **SB1** (Tinggi) Angka contoh persiapan alur (sudut apit 60°, celah akar 2 mm, tinggi akar 2 mm, pelat 20 mm) adalah contoh tipikal untuk belajar, bukan tabel ISO 9692-1. Cocokkan dengan tabel standar atau WPS prodi, dan putuskan apakah angka resmi per proses dan tebal pelat perlu dimasukkan (perhatikan hak cipta standar).
+  - Di mana: modul/sambungan.html, bagian 2 dan 3
+  - Rujukan: ISO 9692-1 Tabel 1 sampai 4; WPS prodi
+- [ ] **SB2** (Sedang) Sketsa enam tipe sambungan (tumpul, T, silang, sudut, tumpang, tepi) beserta keterangan kegunaan dan risikonya, terutama lamellar tearing pada T dan silang, fatigue buruk pada tumpang, dan tepi hanya untuk beban non-utama.
+  - Di mana: modul/sambungan.html, bagian 1
+  - Rujukan: ISO 17659; buku konstruksi las
+- [ ] **SB3** (Tinggi) Klaim las penetrasi penuh sama kuat dengan pelat yang lebih lemah (EN 1993-1-8 pasal 4.7.1) dan perkiraan throat las sudut ganda yang menyamai pelat (0,57·t untuk S235, 0,59·t untuk S275, 0,74·t untuk S355, metode sederhana, beban searah las).
+  - Di mana: modul/sambungan.html, bagian 4; js/sambungan.js
+  - Rujukan: EN 1993-1-8 pasal 4.5 dan 4.7
+- [ ] **SB4** (Sedang) Rumus luas alur V dan X (A = h·(b + h·tan(α/2)) + b·c, dan versi X), massa 7,85 × 10⁻⁶ kg/mm³, serta klaim penghematan X sekitar 41% pada contoh. Perhitungan tidak memuat kelebihan penguatan, percikan, atau efisiensi deposisi, jadi kebutuhan logam las nyata lebih besar.
+  - Di mana: modul/sambungan.html, bagian 3; js/sambungan.js
+  - Rujukan: Buku estimasi pengelasan
+- [ ] **SB5** (Sedang) Batas bahwa alur I tanpa bevel hanya untuk pelat tipis (halaman memakai ambang 6 mm). Sumber pelatihan umum menyebut sekitar 3 mm untuk celah tertutup dan 6 mm untuk celah terbuka, belum dikonfirmasi dari standar.
+  - Di mana: js/sambungan-ui.js; modul/sambungan.html
+  - Rujukan: ISO 9692-1; WPS prodi
+- [ ] **SB6** (Rendah) Delapan aturan merancang sambungan (jalur beban, logam las secukupnya, sudut alur dan akses, simetri, akses inspeksi, pertemuan las, transisi ketebalan landai, fatigue). Transisi ketebalan sengaja tidak diberi angka karena bergantung pada kode.
+  - Di mana: modul/sambungan.html, bagian 5
+  - Rujukan: Kode yang dipakai prodi
 
 ## Tegangan lentur, geser, von Mises
 

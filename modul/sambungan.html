@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desain Sambungan Las · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 2 · Sambungan dan simbol las · IWE 3.3 · Pekan 5–6</span>
+    <h1>Desain sambungan las</h1>
+    <p class="lead">Sebelum menghitung kekuatan las, ada keputusan yang lebih dulu: tipe sambungan apa, bagaimana tepi pelat disiapkan, dan seberapa banyak logam las yang akan dimasukkan. Keputusan ini memengaruhi kekuatan, distorsi, waktu kerja, dan biaya.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Enam tipe sambungan</h2>
+      <p>Pilih satu tipe untuk melihat sketsa penampangnya dan kapan ia dipakai.</p>
+      <div id="typeBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"></div>
+      <div class="grid two">
+        <svg id="svgType" class="plot" viewBox="0 0 260 190" role="img" aria-label="Sketsa penampang sambungan"></svg>
+        <div id="typeInfo"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Istilah pada persiapan alur</h2>
+      <p>Pada sambungan tumpul, tepi pelat dipotong miring (bevel) agar busur bisa mencapai akar sambungan. Pilih istilahnya untuk melihat bagian yang dimaksud.</p>
+      <svg id="svgAnat" class="plot" viewBox="0 0 420 270" role="img" aria-label="Anatomi alur V" style="max-width:560px;margin:0 auto"></svg>
+      <div id="anatBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"></div>
+      <p class="note" id="anatInfo">Pilih salah satu istilah di atas.</p>
+      <p class="note">Angka pada gambar (sudut apit 60°, celah akar 2 mm, tinggi akar 2 mm, pelat 20 mm) adalah <b>contoh tipikal untuk belajar</b>, bukan nilai dari tabel ISO 9692-1. Standar itu memuat bentuk persiapan dan rentang ukurannya per proses dan tebal pelat. Rentang itu adalah <em>batas desain</em>, bukan toleransi pembuatan, dan celah akar diukur setelah pengelasan tack. Gunakan tabel standar atau WPS untuk pekerjaan nyata.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Berapa banyak logam las yang dibutuhkan?</h2>
+      <p>Volume alur menentukan jumlah lapisan, waktu las, kawat las, panas masuk, dan distorsi. Ubah ukuran persiapan dan bandingkan bentuk alur.</p>
+      <div class="controls">
+        <div class="ctl"><label for="gKind">Bentuk alur</label><select id="gKind"></select></div>
+        <div class="ctl"><label for="gT">Tebal pelat t <output id="gTo"></output></label><input id="gT" type="range" min="3" max="40" step="1" value="20"></div>
+        <div class="ctl"><label for="gA">Sudut apit α <output id="gAo"></output></label><input id="gA" type="range" min="30" max="90" step="5" value="60"></div>
+        <div class="ctl"><label for="gB">Celah akar b <output id="gBo"></output></label><input id="gB" type="range" min="0" max="6" step="0.5" value="2"></div>
+        <div class="ctl"><label for="gC">Tinggi akar c <output id="gCo"></output></label><input id="gC" type="range" min="0" max="4" step="0.5" value="2"></div>
+        <div class="ctl"><label class="check"><input type="checkbox" id="gFill" checked> Tampilkan alur terisi logam las</label></div>
+      </div>
+      <div id="gErr"></div>
+      <svg id="svgGroove" class="plot" viewBox="0 0 420 270" role="img" aria-label="Penampang alur dan lasnya" style="max-width:560px;margin:8px auto 0"></svg>
+      <div class="results" id="gRes"></div>
+      <div class="tablewrap" id="gCmp"></div>
+      <ol class="steps" id="gSteps"></ol>
+      <p class="note">Luas dihitung dari geometri alur saja. Kelebihan penguatan (reinforcement), percikan, dan efisiensi deposisi membuat logam las yang dipakai sebenarnya lebih besar. Pelajaran utamanya adalah perbandingannya: volume alur V tumbuh dengan <b>kuadrat</b> tebal pelat, dan alur X menghemat banyak pada pelat tebal.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">4. Las sudut ganda atau penetrasi penuh?</h2>
+      <p>Pada sambungan T yang menahan tarik, apakah dua las sudut cukup menyamai kekuatan pelat? Pilih mutu baja dan tebal pelat.</p>
+      <div class="controls">
+        <div class="ctl"><label for="fGrade">Mutu baja</label><select id="fGrade"><option value="S235">S235</option><option value="S275">S275</option><option value="S355" selected>S355</option></select></div>
+        <div class="ctl"><label for="fT">Tebal pelat t <output id="fTo"></output></label><input id="fT" type="range" min="4" max="40" step="1" value="20"></div>
+      </div>
+      <div class="results" id="fRes"></div>
+      <div class="tablewrap" id="fCmp"></div>
+      <ol class="steps" id="fSteps"></ol>
+      <p class="note">Las penetrasi penuh dianggap sama kuat dengan pelat yang lebih lemah (EN 1993-1-8, pasal 4.7.1). Las sudut ganda memerlukan throat sekitar 0,6 sampai 0,75 kali tebal pelat dengan metode sederhana, tergantung mutu baja. Itu perkiraan untuk beban searah las, tanpa eksentrisitas. Pilihan nyata juga bergantung pada fatigue, akses, dan biaya persiapan tepi: las sudut tidak butuh bevel, tetapi memakai logam las lebih banyak pada pelat tebal dan lebih buruk untuk fatigue.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">5. Aturan merancang sambungan</h2>
+      <ol class="steps">
+        <li><b>Ikuti jalur beban.</b> Pilih tipe sambungan menurut arah gaya. Hindari membuat gaya lewat ketebalan pelat (sambungan silang atau T yang ditarik tegak lurus pelat): risiko <em>lamellar tearing</em> dan retak di akar.</li>
+        <li><b>Gunakan logam las secukupnya.</b> Leg las sudut dua kali berarti volume empat kali tetapi kapasitas hanya dua kali. Ukuran las ditentukan dari hitungan, bukan "sebesar mungkin".</li>
+        <li><b>Kecilkan alur selama akses terjamin.</b> Sudut apit yang lebih sempit menghemat logam las, tetapi mempersulit akses ke akar dan menambah risiko kurang fusi pada dinding samping. Untuk pelat tebal, alur X atau U jauh lebih hemat daripada V.</li>
+        <li><b>Rancang simetris.</b> Las di dua sisi sumbu netral, atau di kedua sisi pelat dengan urutan berselang-seling, mengurangi distorsi sudut. Letakkan las mendekati sumbu netral penampang.</li>
+        <li><b>Pastikan akses pengelasan dan inspeksi.</b> Las yang tidak terjangkau obor atau tidak bisa diperiksa adalah las yang tidak bisa dipercaya.</li>
+        <li><b>Hindari pertemuan banyak las di satu titik.</b> Tegangan sisa dan konsentrasi tegangan menumpuk. Beri jarak atau bukaan pada pertemuan las.</li>
+        <li><b>Buat transisi ketebalan landai</b> pada sambungan tumpul pelat berbeda tebal. Kemiringan yang diizinkan mengikuti kode yang dipakai.</li>
+        <li><b>Untuk beban fatigue</b>, utamakan sambungan tumpul penetrasi penuh dengan permukaan halus dan las menerus. Sambungan tumpang (lap) menambah eksentrisitas dan konsentrasi tegangan.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Rujukan: ISO 9692-1 (persiapan sambungan), ISO 17659 (istilah sambungan), EN 1993-1-8. Gunakan edisi standar yang berlaku untuk pekerjaan nyata.</footer>
+  <script type="module" src="../js/sambungan-ui.js"></script>
+</body>
+</html>
