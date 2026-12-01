@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Properti Penampang · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 0 · Jembatan · Pekan 2 · Praktikum P0</span>
+    <h1>Properti penampang: A, I, dan W</h1>
+    <p class="lead">Bentuk penampang menentukan seberapa kuat dan kaku sebuah balok. Tiga angka merangkumnya: luas <b>A</b>, momen inersia <b>I</b>, dan modulus penampang <b>W</b>. Ubah ukuran dan lihat mana yang paling berpengaruh.</p>
+
+    <div class="card">
+      <div class="controls">
+        <div class="ctl"><label for="shape">Bentuk penampang</label>
+          <select id="shape">
+            <option value="rect">Persegi panjang (pelat atau balok)</option>
+            <option value="hollow">Tabung persegi (hollow)</option>
+            <option value="isec">Profil I las (tiga pelat dilas)</option>
+          </select>
+        </div>
+        <div></div>
+      </div>
+      <div class="controls" id="sliders"></div>
+      <svg id="svgSec" class="plot" viewBox="0 0 360 240" role="img" aria-label="Penampang" style="max-width:480px;margin:8px auto 0"></svg>
+      <div class="results" id="results"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Cara menghitungnya</h2>
+      <ol class="steps" id="steps"></ol>
+      <p class="note"><b>Satuan:</b> A dalam mm², I dalam mm⁴, W dalam mm³. Karena panjangnya dipangkatkan, mengubah satuan dari mm ke m mengubah angkanya sangat besar. Tetap pakai mm.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Mengapa tinggi lebih berpengaruh daripada lebar?</h2>
+      <p>Untuk persegi panjang, W = b·h²/6. Tinggi dipangkatkan dua, lebar tidak. Bandingkan pelat yang sama berdiri dan rebah:</p>
+      <div class="results" id="orient"></div>
+      <p class="note">Pelat yang berdiri (tinggi besar) jauh lebih kuat menahan lentur daripada yang rebah, dengan jumlah bahan yang sama persis. Itulah alasan balok dibuat tinggi, dan alasan profil I dibuat dengan sayap dan badan terpisah.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Dari W ke tegangan</h2>
+      <p>Jika penampang di atas menerima momen lentur M, tegangannya σ = M / W.</p>
+      <div class="controls">
+        <div class="ctl"><label for="M">Momen M <output id="Mo"></output></label><input id="M" type="range" min="1" max="100" step="1" value="12"></div>
+        <div></div>
+      </div>
+      <div class="results" id="stress"></div>
+      <div class="bar" aria-hidden="true"><i id="sbar"></i></div>
+      <p id="sverdict" role="status"></p>
+      <p class="note">Batas 355 MPa adalah tegangan luluh baja S355. Pada desain nyata ada faktor keamanan, jadi tegangan kerja harus jauh di bawahnya.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Properti penampang yang dihitung di sini sama dengan yang dihitung SolidWorks (Evaluate › Section Properties) dan bisa dipakai untuk mengecek hasilnya.</footer>
+  <script type="module" src="../js/penampang-ui.js"></script>
+</body>
+</html>

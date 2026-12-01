@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gaya, Momen, dan Kesetimbangan · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 0 · Jembatan · Pekan 2</span>
+    <h1>Gaya, momen, dan kesetimbangan</h1>
+    <p class="lead">Tiga ide yang dipakai di seluruh mata kuliah ini: gaya punya besar dan arah, gaya yang jauh dari titik putar memutar lebih kuat (momen), dan benda yang diam berarti semua gaya dan momennya seimbang.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Gaya punya besar dan arah</h2>
+      <p>Gaya miring bisa dipecah menjadi komponen mendatar (x) dan tegak (y). Geser sudutnya dan lihat komponennya berubah.</p>
+      <div class="controls">
+        <div class="ctl"><label for="f1">Besar gaya F <output id="f1o"></output></label><input id="f1" type="range" min="10" max="100" step="5" value="60"></div>
+        <div class="ctl"><label for="a1">Sudut θ dari sumbu x <output id="a1o"></output></label><input id="a1" type="range" min="0" max="360" step="5" value="40"></div>
+      </div>
+      <svg id="svgVec" class="plot" viewBox="0 0 360 260" role="img" aria-label="Gaya dan komponennya" style="max-width:480px;margin:8px auto 0"></svg>
+      <ol class="steps" id="stepsVec"></ol>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Resultan: menjumlahkan gaya</h2>
+      <p>Dua gaya bekerja di satu titik. Resultan adalah satu gaya pengganti. Caranya: jumlahkan komponen x, lalu jumlahkan komponen y.</p>
+      <div class="controls">
+        <div class="ctl"><label for="rF1">F₁ <output id="rF1o"></output></label><input id="rF1" type="range" min="0" max="100" step="5" value="60"></div>
+        <div class="ctl"><label for="rA1">θ₁ <output id="rA1o"></output></label><input id="rA1" type="range" min="0" max="360" step="5" value="0"></div>
+        <div class="ctl"><label for="rF2">F₂ <output id="rF2o"></output></label><input id="rF2" type="range" min="0" max="100" step="5" value="40"></div>
+        <div class="ctl"><label for="rA2">θ₂ <output id="rA2o"></output></label><input id="rA2" type="range" min="0" max="360" step="5" value="90"></div>
+      </div>
+      <svg id="svgRes" class="plot" viewBox="0 0 360 260" role="img" aria-label="Penjumlahan dua gaya" style="max-width:480px;margin:8px auto 0"></svg>
+      <div class="results" id="resRes"></div>
+      <p class="note">Gaya yang sama besar dan berlawanan arah (θ berbeda 180°) saling meniadakan: resultannya nol. Itulah dasar kesetimbangan.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Momen: gaya × jarak</h2>
+      <p>Momen adalah kecenderungan gaya memutar benda terhadap suatu titik: <b>M = F · d</b>, dengan d jarak <em>tegak lurus</em> dari titik putar ke garis kerja gaya. Jungkat-jungkit ini menunjukkannya. Atur beban dan jaraknya sampai seimbang.</p>
+      <div class="controls">
+        <div class="ctl"><label for="sF1">Beban kiri F₁ <output id="sF1o"></output></label><input id="sF1" type="range" min="10" max="100" step="5" value="60"></div>
+        <div class="ctl"><label for="sD1">Jarak kiri d₁ <output id="sD1o"></output></label><input id="sD1" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+        <div class="ctl"><label for="sF2">Beban kanan F₂ <output id="sF2o"></output></label><input id="sF2" type="range" min="10" max="100" step="5" value="40"></div>
+        <div class="ctl"><label for="sD2">Jarak kanan d₂ <output id="sD2o"></output></label><input id="sD2" type="range" min="0.5" max="5" step="0.5" value="3"></div>
+      </div>
+      <svg id="svgSaw" class="plot" viewBox="0 0 400 210" role="img" aria-label="Jungkat-jungkit" style="max-width:520px;margin:8px auto 0"></svg>
+      <div class="results" id="resSaw"></div>
+      <p id="sawMsg" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">4. Soal berlatih: cari jarak agar seimbang</h2>
+      <p id="chText"></p>
+      <div class="controls">
+        <div class="ctl"><label for="chAns">Jarak d₂ <output>m</output></label><input id="chAns" type="text" inputmode="decimal" placeholder="angka"></div>
+        <div class="ctl" style="align-self:end"><button class="btn" type="button" id="chNew">Soal baru</button></div>
+      </div>
+      <p id="chFb" role="status"></p>
+      <details><summary>Petunjuk</summary><p>Syarat seimbang: momen kiri = momen kanan. Jadi F₁ · d₁ = F₂ · d₂. Ubah rumus ini untuk mencari d₂.</p></details>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">5. Kaitannya dengan balok dan las</h2>
+      <p>Reaksi tumpuan balok dicari dengan ide yang sama: kesetimbangan momen. Pada <a href="balok.html">simulator balok</a>, ambil momen terhadap tumpuan A, maka <code>RB · L = P · a</code>, jadi <code>RB = P·a / L</code>. Pada las, gaya yang jauh dari pusat las memberi momen yang harus ditahan oleh las itu. Itu sebabnya letak beban sama pentingnya dengan besarnya.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar.</footer>
+  <script type="module" src="../js/gaya-ui.js"></script>
+</body>
+</html>

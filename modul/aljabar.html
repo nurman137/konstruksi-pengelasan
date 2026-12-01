@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aljabar untuk Rumus Teknik · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 0 · Jembatan · Pekan 1</span>
+    <h1>Aljabar untuk rumus teknik</h1>
+    <p class="lead">Rumus teknik itu resep. Kadang yang dicari bukan hasil jadi, tetapi salah satu "bahan"-nya: berapa gaya yang boleh, berapa panjang las yang perlu. Di sini kamu belajar memutar rumus dan merasakan bagaimana setiap besaran memengaruhi hasil.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Prinsip satu-satunya</h2>
+      <p>Apa pun yang kamu lakukan pada satu sisi tanda sama dengan, lakukan juga pada sisi lainnya. Itu saja. Semua "pindah ruas" hanyalah pintasan dari prinsip ini.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Pelatih memutar rumus</h2>
+      <div class="controls">
+        <div class="ctl"><label for="formula">Rumus</label><select id="formula"></select></div>
+        <div class="ctl"><label for="target">Besaran yang dicari</label><select id="target"></select></div>
+      </div>
+      <div class="stat" style="margin:12px 0"><div class="k">Rumus awal</div><div class="v" id="exprShow" style="font-family:ui-monospace,monospace;font-size:1.1rem"></div><div class="u" id="varList"></div></div>
+      <h3>Langkah aljabar</h3>
+      <ol class="steps" id="algSteps"></ol>
+      <p class="note" id="unitCheck"></p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Soal berlatih</h2>
+      <p id="probText"></p>
+      <div class="controls">
+        <div class="ctl"><label for="ans" id="ansLabel">Jawaban</label><input id="ans" type="text" inputmode="decimal" placeholder="angka"></div>
+        <div class="ctl" style="align-self:end"><button class="btn" type="button" id="newProb">Soal baru</button></div>
+      </div>
+      <p id="probFb" role="status"></p>
+      <details><summary>Tampilkan penyelesaian</summary><div id="probSol"></div></details>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">4. Rasa rumus: kalau ukuran berubah, hasilnya berubah berapa kali?</h2>
+      <p>Untuk balok persegi panjang, I = b·h³/12 dan W = b·h²/6. Kalikan ukuran balok dengan faktor di bawah, lalu lihat dampaknya pada W, tegangan σ = M/W, dan lendutan δ ∝ L³/I (beban tetap).</p>
+      <div class="controls">
+        <div class="ctl"><label for="fL">Panjang bentang L dikali <output id="fLo"></output></label><input id="fL" type="range" min="0.5" max="3" step="0.5" value="1"></div>
+        <div class="ctl"><label for="fb">Lebar b dikali <output id="fbo"></output></label><input id="fb" type="range" min="0.5" max="3" step="0.5" value="1"></div>
+        <div class="ctl"><label for="fh">Tinggi h dikali <output id="fho"></output></label><input id="fh" type="range" min="0.5" max="3" step="0.5" value="1"></div>
+      </div>
+      <div class="results" id="scaleRes"></div>
+      <p class="note" id="scaleMsg"></p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar.</footer>
+  <script type="module" src="../js/aljabar-ui.js"></script>
+</body>
+</html>
