@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lembar Tugas P2 · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Praktikum P2 · Pekan 5–6 · Konvergensi mesh dan singularitas</span>
+    <h1>Lembar tugas P2</h1>
+    <p class="lead">Pada P1 hasil FEM-mu mendekati hitungan tangan. Di P2 kamu belajar kapan angka FEM <em>boleh dipercaya</em> dan kapan tidak. Ada dua kasus: tegangan yang <b>konvergen</b> saat mesh dihaluskan, dan tegangan yang <b>tidak pernah konvergen</b> karena singularitas.</p>
+
+    <div class="card">
+      <div class="ctl">
+        <label for="nim">NIM</label>
+        <input id="nim" type="text" autocomplete="off" placeholder="mis. 2301001" maxlength="20">
+        <small>Angka tugas dibangkitkan dari NIM. Pekerjaanmu tersimpan otomatis di perangkat ini.</small>
+      </div>
+    </div>
+
+    <div id="task" hidden>
+      <div class="card">
+        <h2 style="margin-top:0">1. Dua ide kunci</h2>
+        <ul>
+          <li><b>Konsentrasi tegangan.</b> Lubang, takik, dan ujung las membuat tegangan setempat jauh lebih besar dari tegangan rata-rata. Puncaknya bernilai <i>terhingga</i>, jadi FEM yang cukup halus konvergen ke satu angka: σmaks = Kt · σnominal.</li>
+          <li><b>Singularitas.</b> Beban yang bekerja pada satu titik, atau sudut dalam yang benar-benar tajam, secara teori memberi tegangan tak hingga. FEM tidak konvergen: makin halus mesh, makin besar angkanya. Angka itu bukan sifat bahan atau struktur, melainkan akibat model.</li>
+        </ul>
+        <p class="note">Aturannya: <b>jangan menilai kegagalan dari tegangan di titik singular.</b> Baca tegangan di tempat yang konvergen, atau haluskan model (jari-jari, beban pada permukaan kecil). Pada sambungan las, ujung las yang tajam secara teori singular, itulah mengapa fatigue las memakai tegangan nominal, hot-spot, atau takik efektif berjari-jari 1 mm (lihat topik fatigue nanti).</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">2. Data tugasmu untuk NIM <span id="nimShow"></span></h2>
+        <h3>Kasus A: pelat berlubang ditarik</h3>
+        <p>Pelat baja lebar <b>W</b>, tebal <b>t</b>, panjang <b>L</b>, lubang bulat berdiameter <b>d</b> di tengah, ditarik gaya <b>F</b> di kedua ujung. E = 210.000 MPa, ν = 0,3. Satuan <b>N, mm, MPa</b>.</p>
+        <div class="tablewrap"><table class="map" id="dataA"></table></div>
+        <h3>Kasus B: balok dengan beban titik</h3>
+        <p>Balok baja persegi panjang di atas dua tumpuan, beban titik P di tengah bentang (seperti kasus A pada P1, tetapi dengan angka baru).</p>
+        <div class="tablewrap"><table class="map" id="dataB"></table></div>
+        <div id="sizes"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">3. Hitungan tangan kasus A (sebelum SolidWorks)</h2>
+        <ol class="steps">
+          <li>Rasio <code>r = d / W</code>.</li>
+          <li>Faktor konsentrasi tegangan (berdasar penampang bersih), korelasi Peterson: <code>Kt = 3,00 − 3,14·r + 3,667·r² − 1,527·r³</code></li>
+          <li>Tegangan nominal pada penampang bersih: <code>σnet = F / ((W − d) · t)</code></li>
+          <li>Tegangan maksimum di tepi lubang: <code>σmaks = Kt · σnet</code></li>
+        </ol>
+        <div class="grid two" id="handA"></div>
+        <div class="tablewrap" id="handOut"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">4. Set-up SolidWorks Simulation</h2>
+        <h3>Kasus A</h3>
+        <ol class="steps">
+          <li>Model pelat berlubang dengan dimensi di atas. Study statis, material baja, E = 210.000 MPa.</li>
+          <li>Tahan muka kiri dengan <b>Fixed Geometry</b>, beri gaya tarik <b>F</b> pada muka kanan (arah normal ke luar). Karena L ≥ 3W, pengaruh penjepit terhadap lubang kecil.</li>
+          <li>Buat <b>Mesh Control</b> pada muka dalam lubang dengan ukuran elemen sesuai urutan yang disarankan di tabel di atas (dari kasar ke halus). Ukuran global biarkan.</li>
+          <li>Baca <b>tegangan von Mises maksimum di tepi lubang</b>, titik yang sejajar tegak lurus terhadap arah tarik. Untuk tarik searah, von Mises di titik itu sama dengan σx. Jika maksimum global ada di tempat lain (misalnya dekat penjepit), baca nilai di tepi lubang dengan alat <b>Probe</b> pada plot tegangan.</li>
+        </ol>
+        <h3>Kasus B</h3>
+        <ol class="steps">
+          <li>Model balok seperti pada P1. Tumpuan sederhana.</li>
+          <li>Terapkan beban <b>pada satu titik atau garis sangat kecil</b> di tengah bentang (bukan pada muka yang lebar), agar singularitasnya muncul.</li>
+          <li>Mesh Control pada daerah di sekitar titik beban dan tengah bentang dengan ukuran sesuai urutan di atas.</li>
+          <li>Catat tiga hal tiap mesh: tegangan lentur di <b>serat bawah tengah bentang</b> (jauh dari titik beban, baca dengan <b>Probe</b>), <b>von Mises maksimum</b> (biasanya muncul di titik beban), dan lendutan maksimum.</li>
+        </ol>
+        <p class="note">Elemen berorde dua (kualitas <b>High</b>) umumnya konvergen lebih cepat daripada orde satu (Draft). Catat kualitas yang kamu pakai.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">5. Pemeriksa hasil</h2>
+        <h3>Kasus A: tegangan di tepi lubang (seharusnya konvergen)</h3>
+        <p>Isi ukuran elemen di tepi lubang (mm) dan tegangan von Mises maksimum (MPa) dari yang kasar ke halus. Minimal tiga baris.</p>
+        <div id="meshA"></div>
+        <p id="msgA" role="status"></p>
+        <svg id="chartA" class="plot" viewBox="0 0 360 190" role="img" aria-label="Tegangan di tepi lubang menurut ukuran elemen" style="max-width:460px"></svg>
+
+        <h3 style="margin-top:24px">Kasus B: dua tegangan, dua perilaku</h3>
+        <div id="meshB"></div>
+        <p id="msgB1" role="status"></p>
+        <p id="msgB2" role="status"></p>
+        <p id="msgB3" role="status"></p>
+        <div class="grid two">
+          <svg id="chartB1" class="plot" viewBox="0 0 360 190" role="img" aria-label="Tegangan bawah tengah bentang menurut ukuran elemen"></svg>
+          <svg id="chartB2" class="plot" viewBox="0 0 360 190" role="img" aria-label="Tegangan von Mises maksimum menurut ukuran elemen"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">6. Pertanyaan untuk laporan</h2>
+        <ol class="steps">
+          <li>Kasus A: bagaimana σmaks berubah saat mesh di tepi lubang dihaluskan? Pada ukuran elemen berapa hasilnya cukup konvergen, dan berapa selisihnya terhadap hitungan tangan (Kt · σnet)?</li>
+          <li>Kasus A: hitung juga Kt berdasarkan penampang utuh (σmaks / (F/(W·t))). Mengapa nilainya berbeda dari Kt berdasarkan penampang bersih, dan nilai mana yang dipakai grafik atau tabel Kt yang kamu temukan?</li>
+          <li>Kasus B: bandingkan perilaku tegangan di serat bawah tengah bentang dengan von Mises di titik beban saat mesh dihaluskan. Mengapa yang satu konvergen dan yang lain terus naik?</li>
+          <li>Jika von Mises di titik beban kamu pakai untuk memeriksa kegagalan, apa yang akan keliru? Apa yang sebaiknya dilakukan, dan apa kaitannya dengan ujung las yang tajam?</li>
+        </ol>
+        <p class="note">Susun laporan dengan pola yang sama seperti <a href="laporan-p1.html">templat laporan P1</a>: data, hitungan tangan, set-up, tabel dan grafik mesh, analisis, kesimpulan, lampiran gambar.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Kt memakai korelasi Peterson (akurasi kira-kira 1–2% untuk d/W antara 0,2 dan 0,5). Soal dibangkitkan di browser, bukan pengaman ujian.</footer>
+  <script type="module" src="../js/tugas-p2.js"></script>
+</body>
+</html>
