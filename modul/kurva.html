@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kurva Tegangan-Regangan · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 1 · Kekuatan bahan · IWE 3.2 · Pekan 4</span>
+    <h1>Kurva tegangan-regangan</h1>
+    <p class="lead">Tarik sebuah batang pelan-pelan dan catat seberapa besar tegangannya dan seberapa panjang ia memanjang. Hasilnya satu kurva yang menjelaskan hampir semua sifat bahan: kapan ia masih kembali seperti semula, kapan ia luluh, dan kapan ia putus.</p>
+
+    <div class="card">
+      <div class="controls">
+        <div class="ctl"><label for="mat">Bahan</label><select id="mat"></select></div>
+        <div class="ctl"><label for="cmp">Bandingkan dengan</label><select id="cmp"></select></div>
+        <div class="ctl"><label for="view">Tampilan</label>
+          <select id="view">
+            <option value="all">Seluruh kurva sampai patah</option>
+            <option value="zoom">Zoom daerah elastis (0–1%)</option>
+          </select></div>
+        <div class="ctl"><label for="eps">Regangan ε yang ditarik <output id="epso"></output></label><input id="eps" type="range" min="0" max="100" step="1" value="0"></div>
+      </div>
+      <svg id="plot" class="plot" viewBox="0 0 420 300" role="img" aria-label="Kurva tegangan-regangan" style="max-width:640px;margin:8px auto 0"></svg>
+      <div class="results" id="results"></div>
+      <p id="stateMsg" role="status"></p>
+      <p class="note" id="matNote"></p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Cara membaca kurva</h2>
+      <ol class="steps">
+        <li><b>Daerah elastis.</b> Garis lurus: tegangan sebanding dengan regangan, σ = E · ε (hukum Hooke). E adalah kemiringan garis. Jika beban dilepas, bahan kembali persis ke panjang semula.</li>
+        <li><b>Luluh.</b> Di titik ini bahan mulai berubah bentuk secara permanen. Pada baja S355 terlihat sebagai dataran. Pada baja kekuatan tinggi dan aluminium tidak ada dataran, jadi luluh ditetapkan sebagai tegangan yang meninggalkan regangan sisa 0,2% (Rp0,2).</li>
+        <li><b>Pengerasan regangan.</b> Setelah luluh, bahan justru makin kuat sampai mencapai kekuatan tarik Rm, yaitu tegangan tertinggi pada kurva.</li>
+        <li><b>Necking dan patah.</b> Setelah Rm, penampang menyempit di satu tempat (necking). Gaya yang dibutuhkan turun, lalu batang putus.</li>
+      </ol>
+      <p class="note">Geser slider regangan ke daerah plastis dan perhatikan garis putus-putus: itulah jalur turun saat beban dilepas. Jalurnya sejajar garis elastis, dan jarak ke sumbu mendatar adalah <b>regangan sisa</b>.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Batang tarik: hukum Hooke dalam angka</h2>
+      <p>Batang dari bahan yang dipilih di atas, ditarik gaya F. Berapa tegangannya, berapa perpanjangannya, dan apakah masih aman?</p>
+      <div class="controls">
+        <div class="ctl"><label for="bF">Gaya tarik F <output id="bFo"></output></label><input id="bF" type="range" min="5" max="300" step="5" value="50"></div>
+        <div class="ctl"><label for="bA">Luas penampang A <output id="bAo"></output></label><input id="bA" type="range" min="50" max="1000" step="10" value="200"></div>
+        <div class="ctl"><label for="bL">Panjang batang L <output id="bLo"></output></label><input id="bL" type="range" min="200" max="3000" step="100" value="1000"></div>
+      </div>
+      <div class="results" id="barRes"></div>
+      <div class="bar" aria-hidden="true"><i id="barBar"></i></div>
+      <p id="barMsg" role="status"></p>
+      <ol class="steps" id="barSteps"></ol>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Kaitannya dengan FEM di SolidWorks dan dengan las</h2>
+      <ul>
+        <li><b>FEM statis linear hanya memakai bagian garis lurus.</b> SolidWorks Simulation pada study statis linear menghitung σ = E · ε tanpa batas. Jika hasil von Mises melewati luluh bahan, angkanya sudah tidak mencerminkan kenyataan: bahan sebenarnya telah meluluh dan tegangan menyebar ulang. Selalu bandingkan hasil FEM dengan Re atau Rp0,2.</li>
+        <li><b>E menentukan lendutan, bukan kekuatan.</b> Baja S355 dan S690 punya E sama (sekitar 210 GPa), jadi balok keduanya melendut sama pada beban sama. Yang berbeda adalah kapan keduanya luluh.</li>
+        <li><b>Aluminium melendut tiga kali lebih besar</b> karena E-nya sepertiga baja. Pada desain aluminium, lendutan sering menjadi penentu.</li>
+        <li><b>Las bisa mengubah kurva.</b> Pada aluminium 6082-T6, zona terpengaruh panas (HAZ) menjadi jauh lebih lunak. Pilih "di HAZ setelah las" di atas untuk melihat bedanya.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Nilai bahan di halaman ini adalah angka tipikal untuk belajar, bukan spesifikasi. Gunakan sertifikat material dan standar yang berlaku untuk desain.</footer>
+  <script type="module" src="../js/kurva-ui.js"></script>
+</body>
+</html>
