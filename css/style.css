@@ -16,7 +16,13 @@
   :root:not([data-theme='light']) {
     --bg: #14161a; --surface: #1d2025; --text: #eceae6; --muted: #a2abb5; --line: #343942;
     --accent: #fb923c; --accent-soft: #3a2415; --blue: #7aa2ff; --good: #4ade80; --bad: #f87171; --warn: #facc15;
+    color-scheme: dark;
   }
+}
+:root[data-theme='dark'] {
+  --bg: #14161a; --surface: #1d2025; --text: #eceae6; --muted: #a2abb5; --line: #343942;
+  --accent: #fb923c; --accent-soft: #3a2415; --blue: #7aa2ff; --good: #4ade80; --bad: #f87171; --warn: #facc15;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -136,3 +142,10 @@ input.figcap { width: 100%; margin-top: 4px; padding: 6px; border: 1px solid var
   figure { break-inside: avoid; }
   h1 { margin-top: 0; }
 }
+
+/* Pilihan tema gelap eksplisit: samakan komponen yang berwarna tetap dengan mode gelap sistem */
+:root[data-theme='dark'] .alert { background: #3b3410; color: #fde68a; }
+:root[data-theme='dark'] .tag.done { background: #14341f; color: #86efac; }
+:root[data-theme='dark'] .badge.ok { background: #14341f; color: #86efac; }
+:root[data-theme='dark'] .badge.periksa { background: #3b3410; color: #fde68a; }
+:root[data-theme='dark'] .badge.salah { background: #3f1515; color: #fca5a5; }
