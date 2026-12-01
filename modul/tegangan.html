@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tegangan Lentur, Geser, dan Von Mises · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 1 · Kekuatan bahan · IWE 3.2 · Pekan 5</span>
+    <h1>Tegangan lentur, geser, dan von Mises</h1>
+    <p class="lead">Di kontur SolidWorks kamu melihat satu angka warna-warni, yaitu tegangan von Mises. Angka itu lahir dari dua tegangan yang bekerja bersamaan di satu titik: tegangan lentur σ dan tegangan geser τ. Modul ini membongkarnya, dari penampang balok sampai satu titik kecil di dalamnya.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Satu penampang, tiga tegangan</h2>
+      <p>Pilih penampang dan beban di satu potongan balok. Geser slider posisi y untuk membaca tegangan di titik mana pun pada tinggi penampang.</p>
+      <div class="controls">
+        <div class="ctl"><label for="shape">Penampang</label>
+          <select id="shape"><option value="isec">Profil I las (tiga pelat dilas)</option><option value="rect">Persegi panjang</option></select></div>
+        <div></div>
+      </div>
+      <div class="controls" id="dims"></div>
+      <div class="controls">
+        <div class="ctl"><label for="M">Momen lentur M <output id="Mo"></output></label><input id="M" type="range" min="0" max="120" step="1" value="60"></div>
+        <div class="ctl"><label for="V">Gaya geser V <output id="Vo"></output></label><input id="V" type="range" min="0" max="400" step="5" value="200"></div>
+        <div class="ctl"><label for="y">Posisi y dari sumbu netral <output id="yo"></output></label><input id="y" type="range" min="-100" max="100" step="1" value="90"></div>
+      </div>
+      <div class="grid two" style="margin-top:8px">
+        <svg id="svgSec" class="plot" viewBox="0 0 320 260" role="img" aria-label="Penampang"></svg>
+        <svg id="svgSig" class="plot" viewBox="0 0 320 260" role="img" aria-label="Distribusi tegangan lentur"></svg>
+        <svg id="svgTau" class="plot" viewBox="0 0 320 260" role="img" aria-label="Distribusi tegangan geser"></svg>
+        <svg id="svgVm" class="plot" viewBox="0 0 320 260" role="img" aria-label="Distribusi tegangan von Mises"></svg>
+      </div>
+      <div class="results" id="results"></div>
+      <p id="critMsg" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Cara membacanya</h2>
+      <ol class="steps">
+        <li><b>Tegangan lentur</b> naik <em>linear</em> dari nol di sumbu netral sampai maksimum di serat terluar: <code>σ = M · y / I</code>. Serat atas tertekan, serat bawah tertarik (untuk momen positif). Maksimumnya <code>M / W</code>.</li>
+        <li><b>Tegangan geser</b> sebaliknya: nol di serat terluar, terbesar di sekitar sumbu netral: <code>τ = V · Q / (I · t)</code>, dengan Q momen pertama luas di atas titik itu dan t lebar penampang di titik itu. Pada persegi panjang bentuknya parabola dengan τmaks = 1,5 · V/A. Pada profil I, <b>badan</b> memikul hampir semua geser, dan tegangan melonjak di sambungan badan–sayap karena lebar berubah dari sayap ke badan yang tipis.</li>
+        <li><b>Von Mises</b> menggabungkan keduanya menjadi satu angka: <code>σv = √(σ² + 3τ²)</code>. Angka ini yang dibandingkan dengan tegangan luluh.</li>
+      </ol>
+      <p class="note"><b>Tiga rezim titik kritis.</b> Coba tiga kombinasi pada profil I: (a) M kecil dan V besar (misalnya M = 10, V = 200): titik kritis di <em>sumbu netral</em>. (b) M besar dan V kecil (M = 40, V = 5): di <em>serat terluar</em>. (c) Keduanya besar (M = 60, V = 200): di <em>sambungan badan–sayap</em>, dan angkanya lebih tinggi dari titik mana pun yang kamu kira kritis. Di balok dengan beban titik, penampang di bawah beban persis seperti (c): momen dan geser sama-sama besar. Itulah mengapa sambungan las badan–sayap perlu dicek.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Satu titik: lingkaran Mohr dan von Mises</h2>
+      <p>Di satu titik, ambil elemen kecil. Tegangan pada elemen itu bergantung arah potongannya. Lingkaran Mohr menunjukkan semua kemungkinannya. Dua titik di ujung sumbu mendatar adalah <b>tegangan utama</b> σ₁ dan σ₂, yaitu tegangan pada arah tanpa geser.</p>
+      <div class="controls">
+        <div class="ctl"><label for="sx">σx <output id="sxo"></output></label><input id="sx" type="range" min="-300" max="400" step="5" value="100"></div>
+        <div class="ctl"><label for="sy">σy <output id="syo"></output></label><input id="sy" type="range" min="-300" max="400" step="5" value="0"></div>
+        <div class="ctl"><label for="tx">τxy <output id="txo"></output></label><input id="tx" type="range" min="-250" max="250" step="5" value="60"></div>
+        <div class="ctl" style="align-self:end"><button class="btn" type="button" id="importBtn">Ambil dari titik y di atas</button></div>
+      </div>
+      <svg id="svgMohr" class="plot" viewBox="0 0 420 260" role="img" aria-label="Lingkaran Mohr" style="max-width:560px;margin:8px auto 0"></svg>
+      <div class="results" id="mohrRes"></div>
+      <div class="bar" aria-hidden="true"><i id="mbar"></i></div>
+      <p id="mohrMsg" role="status"></p>
+      <p class="note">Von Mises dan Tresca dua-duanya meramalkan luluh pada bahan ulet. Tresca (geser maksimum) sedikit lebih konservatif: paling jauh 15% lebih tinggi dari von Mises, tepat pada geser murni. SolidWorks menampilkan von Mises. Pada tarik murni, keduanya sama dengan σ.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Aplikasi las: berapa ukuran las badan–sayap?</h2>
+      <p>Pada girder yang dilas dari tiga pelat, las yang menyambung badan ke sayap menahan <b>aliran geser</b> <code>q = V · Qsayap / I</code>, gaya per mm panjang las. Dua las sudut (kiri dan kanan badan) membaginya. Ukuran las ditentukan oleh <b>gaya geser V</b>, bukan oleh momen.</p>
+      <div id="weldNeed"></div>
+      <div id="weldBox">
+        <div class="controls">
+          <div class="ctl"><label for="grade">Mutu baja</label>
+            <select id="grade"><option value="S235">S235</option><option value="S275">S275</option><option value="S355" selected>S355</option></select></div>
+          <div class="ctl"><label for="zw">Leg las yang dipilih z <output id="zwo"></output></label><input id="zw" type="range" min="3" max="12" step="0.5" value="5"></div>
+        </div>
+        <div class="results" id="weldRes"></div>
+        <div class="bar" aria-hidden="true"><i id="wbar"></i></div>
+        <p id="weldMsg" role="status"></p>
+        <ol class="steps" id="weldSteps"></ol>
+        <p class="note">Hitungan ini mengandaikan las menerus di kedua sisi badan sepanjang girder dan hanya memperhitungkan geser dari V. Beban terpusat langsung pada sayap, las intermiten, dan efek fatigue memerlukan pemeriksaan tambahan. Kapasitas las memakai metode sederhana yang sama dengan <a href="las-sudut.html">kalkulator las sudut</a>.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Kaitannya dengan SolidWorks dan praktikum</h2>
+      <ul>
+        <li><b>Serat bawah tengah bentang (P1, P2).</b> Tegangan lentur di sana adalah M/W, murni lentur dengan τ ≈ 0, sehingga von Mises = σ. Itu sebabnya nilai itu konvergen dan cocok dengan hitungan tangan.</li>
+        <li><b>Titik beban (P2).</b> Von Mises di sana naik terus saat mesh dihaluskan. Ini singularitas pada beban titik, bukan tegangan yang nyata.</li>
+        <li><b>Kontur von Mises tidak memberi tahu tanda.</b> Angka positif semua. Untuk mengetahui tarik atau tekan, lihat tegangan utama σ₁ dan σ₂, atau tegangan normal pada arah tertentu.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Penampang dianggap simetris dan tegangan dihitung dengan teori balok (tanpa konsentrasi tegangan atau tekuk).</footer>
+  <script type="module" src="../js/tegangan-ui.js"></script>
+</body>
+</html>

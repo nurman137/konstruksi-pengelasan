@@ -23,6 +23,7 @@ node tests/laporan.test.mjs
 node tests/material.test.mjs
 node tests/simbol.test.mjs
 node tests/tugas2.test.mjs
+node tests/tegangan.test.mjs
 ```
 
 ## Struktur
@@ -30,10 +31,11 @@ node tests/tugas2.test.mjs
 | Jalur | Isi |
 |---|---|
 | `index.html` | Beranda dan peta materi |
-| `modul/` | Halaman modul: `satuan.html`, `aljabar.html`, `gaya.html`, `penampang.html` (Blok 0), `kurva.html` (kurva σ-ε), `simbol.html` (simbol las), `tugas-p1.html` (lembar tugas P1), `tugas-p2.html` (lembar tugas P2), `laporan-p1.html` (templat laporan P1), `balok.html`, `las-sudut.html` |
+| `modul/` | Halaman modul: `satuan.html`, `aljabar.html`, `gaya.html`, `penampang.html` (Blok 0), `kurva.html` (kurva σ-ε), `simbol.html` (simbol las), `tegangan.html` (lentur, geser, von Mises), `tugas-p1.html` (lembar tugas P1), `tugas-p2.html` (lembar tugas P2), `laporan-p1.html` (templat laporan P1), `balok.html`, `las-sudut.html` |
 | `js/calc.js` | Fungsi hitung balok dan las sudut (tanpa DOM), diuji di `tests/` |
 | `js/tugas.js` | Pembangkit soal personal dari NIM, kunci analitik, dan umpan balik pemeriksa |
 | `js/tugas2.js` | Soal personal P2 (pelat berlubang, Kt Peterson; balok beban titik), penilaian konvergensi dan singularitas mesh |
+| `js/tegangan.js` | Tegangan lentur dan geser pada penampang, von Mises, Tresca, lingkaran Mohr, aliran geser las badan–sayap |
 | `js/units.js` | Konversi satuan |
 | `js/section.js`, `js/gaya.js`, `js/aljabar.js` | Properti penampang, gaya dan momen, pelatih aljabar (fungsi murni, diuji) |
 | `js/material.js` | Kurva tegangan-regangan, titik luluh, regangan sisa, batang tarik (data tipikal ilustrasi) |
