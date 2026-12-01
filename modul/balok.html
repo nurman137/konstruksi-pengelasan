@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulator Balok · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#peta">Peta materi</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 1 · Mekanika dasar · IWE 3.1, 3.2</span>
+    <h1>Simulator balok</h1>
+    <p class="lead">Balok di atas dua tumpuan (sendi di kiri, rol di kanan) menerima beban. Seret panah beban di gambar, atau pakai slider. Perhatikan bagaimana reaksi, gaya geser, dan momen berubah.</p>
+
+    <div class="card">
+      <div class="controls">
+        <div class="ctl"><label for="L">Panjang bentang L <output id="Lo"></output></label><input id="L" type="range" min="1" max="12" step="0.5" value="6"></div>
+        <div class="ctl"><label for="P">Beban titik P <output id="Po"></output></label><input id="P" type="range" min="0" max="100" step="5" value="30"></div>
+        <div class="ctl"><label for="a">Posisi beban a (dari tumpuan kiri) <output id="ao"></output></label><input id="a" type="range" min="0.5" max="11.5" step="0.5" value="2"></div>
+        <div class="ctl"><label for="w">Beban merata w <output id="wo"></output></label><input id="w" type="range" min="0" max="20" step="1" value="0"></div>
+      </div>
+      <svg id="plot" class="plot" viewBox="0 0 640 540" role="img" aria-label="Balok dengan diagram gaya geser dan momen lentur"></svg>
+      <div class="results" id="results"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Cara menghitungnya, langkah demi langkah</h2>
+      <ol class="steps" id="steps"></ol>
+      <p class="note">Momen positif digambar ke bawah, yaitu ke sisi serat yang tertarik. Pada balok yang dilas, sisi tarik ini penting karena di sanalah retak lelah biasanya mulai.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Bukan pengganti perhitungan desain resmi.</footer>
+  <script type="module" src="../js/balok.js"></script>
+</body>
+</html>

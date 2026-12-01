@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kalkulator Las Sudut · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#peta">Peta materi</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 3 · Kekuatan las · IWE 3.4 – 3.6</span>
+    <h1>Kalkulator las sudut</h1>
+    <p class="lead">Kekuatan las sudut ditentukan oleh <b>throat (a)</b>, bukan oleh <b>leg (z)</b>. Ubah ukuran leg dan lihat throat berubah pada penampang las, lalu cek kapasitasnya terhadap beban.</p>
+
+    <div class="card">
+      <div class="controls">
+        <div class="ctl"><label for="z">Leg las z <output id="zo"></output></label><input id="z" type="range" min="3" max="14" step="0.5" value="6"></div>
+        <div class="ctl"><label for="l">Panjang efektif tiap las l <output id="lo"></output></label><input id="l" type="range" min="20" max="300" step="5" value="100"></div>
+        <div class="ctl"><label for="n">Jumlah las yang menahan beban <output id="no"></output></label><input id="n" type="range" min="1" max="4" step="1" value="2"></div>
+        <div class="ctl"><label for="grade">Mutu baja</label>
+          <select id="grade">
+            <option value="S235">S235 (fu 360 MPa)</option>
+            <option value="S275">S275 (fu 430 MPa)</option>
+            <option value="S355" selected>S355 (fu 470 MPa)</option>
+          </select>
+        </div>
+        <div class="ctl"><label for="F">Beban yang bekerja F <output id="Fo"></output></label><input id="F" type="range" min="0" max="400" step="5" value="120"></div>
+      </div>
+
+      <svg id="sec" class="plot" viewBox="0 0 240 190" role="img" aria-label="Penampang las sudut pada sambungan T" style="max-width:420px;margin:12px auto 0"></svg>
+
+      <div class="results" id="results"></div>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+      <p id="verdict" role="status"></p>
+      <div id="warns"></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Cara menghitungnya, langkah demi langkah</h2>
+      <ol class="steps" id="steps"></ol>
+      <p class="note">Ini <b>metode sederhana</b> EN 1993-1-8: tegangan di throat dianggap seragam dan dibandingkan dengan satu kekuatan geser rancangan. Kode lain (misalnya AWS D1.1 atau AISC) memakai faktor berbeda, jadi angkanya tidak bisa saling ditukar.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Bukan pengganti perhitungan desain resmi. Nilai fu dan βw adalah tipikal; periksa edisi standar dan sertifikat material.</footer>
+  <script type="module" src="../js/las-sudut.js"></script>
+</body>
+</html>
