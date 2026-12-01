@@ -75,6 +75,9 @@ assert.ok(ktHole(0.3) < ktHole(0.2) && ktHole(0.5) < ktHole(0.3), 'Kt (penampang
   assert.match(judgeP2(150, 100, 8, 'hole-fem').msg, /tepi lubang/);
   assert.match(judgeP2(100000, 100, 8, 'hole-fem').msg, /1000 kali/);
   assert.match(judgeP2(150, 100, 3, 'hole-hand').msg, /penampang bersih/);
+  // petunjuk Kt penampang utuh tidak boleh menyuruh memakai luas bersih
+  assert.match(judgeP2(150, 100, 3, 'hole-hand-gross').msg, /penampang utuh/);
+  assert.doesNotMatch(judgeP2(150, 100, 3, 'hole-hand-gross').msg, /Pastikan memakai penampang bersih/);
   assert.match(judgeP2(150, 100, 5, 'beam-sigma').msg, /tengah bentang/);
   assert.equal(judgeP2(NaN, 100, 5, 'beam-delta').status, 'kosong');
 }

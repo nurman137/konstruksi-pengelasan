@@ -1,58 +1,354 @@
 [
-  {"id":"U1","halaman":"Umum","prioritas":"tinggi","periksa":"Jadwal 14 pekan dan alokasi sesi (4 teori + 5 praktikum per pekan, total 126 sesi) cocok dengan RPS dan kalender akademik.","dimana":"rencana-perkuliahan.md; beranda, bagian Jadwal","rujukan":"RPS mata kuliah"},
-  {"id":"U2","halaman":"Umum","prioritas":"tinggi","periksa":"Cakupan topik per subjek dibandingkan dengan silabus rinci IWE. IAB-252 Part 2 tidak dipublikasikan, jadi isi per subjek disusun dari referensi publik. Dosen yang memiliki akses diminta mencocokkannya.","dimana":"outline-iwe-kekuatan-struktur.md; materi-iwe-kekuatan-struktur-referensi-publik.md","rujukan":"IAB-252r6-26 Part 2 (via ANB atau penyelenggara kursus)"},
-  {"id":"U3","halaman":"Umum","prioritas":"sedang","periksa":"Kode yang diajarkan untuk perhitungan las dan baja. Situs memakai EN 1993-1-8 (metode sederhana) dan konvensi ISO. Jika program memakai SNI 1729, AISC 360, atau AWS D1.1, rumus dan faktornya perlu disesuaikan.","dimana":"Modul Las sudut, Tegangan (bagian las), Materi referensi","rujukan":"Standar yang berlaku di prodi"},
-  {"id":"U4","halaman":"Umum","prioritas":"sedang","periksa":"Tingkat kesulitan, urutan, dan bahasa cocok untuk mahasiswa semester 3 yang lemah hitungan. Istilah Inggris dipertahankan (throat, leg, fatigue, mesh).","dimana":"Seluruh modul","rujukan":"Pengalaman dosen di kelas"},
-  {"id":"U5","halaman":"Umum","prioritas":"sedang","periksa":"Kebijakan laporan: batas minimum kata (15 sampai 40 kata per bagian), toleransi pemeriksa, dan pernyataan integritas sesuai aturan jurusan.","dimana":"Templat laporan P1; Lembar tugas P1 dan P2","rujukan":"Aturan akademik jurusan"},
-  {"id":"U6","halaman":"Umum","prioritas":"rendah","periksa":"Soal personal berbasis NIM dihitung di browser, sehingga kuncinya bisa dibaca mahasiswa yang berniat. Setujui penggunaan hanya untuk latihan dan laporan, bukan ujian bernilai.","dimana":"Lembar tugas P1 dan P2","rujukan":"Kebijakan ujian"},
-
-  {"id":"S1","halaman":"Satuan dan rasa angka","prioritas":"rendah","periksa":"Faktor konversi (1 kgf = 9,80665 N; 1 kg/cm² = 98.066,5 Pa), tabel set satuan konsisten, dan 4 soal rasa angka (S355 = 355 MPa; E baja = 210 GPa).","dimana":"modul/satuan.html","rujukan":"Tabel konversi SI"},
-
-  {"id":"A1","halaman":"Aljabar untuk rumus teknik","prioritas":"rendah","periksa":"Langkah memutar lima rumus (σ = F/A, M = F·d, σ = M/W, a = z/√2, F = fvw·a·l) dan cek satuannya. Angka fvw 200 dan 240 MPa pada soal hanya contoh.","dimana":"modul/aljabar.html","rujukan":"Buku aljabar atau mekanika teknik"},
-  {"id":"A2","halaman":"Aljabar untuk rumus teknik","prioritas":"rendah","periksa":"Bagian rasa proporsi: W ∝ b·h², I ∝ b·h³, lendutan ∝ L³/I.","dimana":"modul/aljabar.html, bagian 4","rujukan":"Mekanika bahan"},
-
-  {"id":"G1","halaman":"Gaya, momen, dan kesetimbangan","prioritas":"rendah","periksa":"Komponen dan resultan gaya, jungkat-jungkit, dan konvensi momen (searah jarum jam positif).","dimana":"modul/gaya.html","rujukan":"Statika"},
-
-  {"id":"PN1","halaman":"Properti penampang A, I, W","prioritas":"sedang","periksa":"Rumus A, I, W untuk persegi panjang, tabung persegi, dan profil I las, termasuk I = (bf·h³ − (bf − tw)·hw³)/12.","dimana":"modul/penampang.html; js/section.js","rujukan":"Tabel properti penampang"},
-  {"id":"PN2","halaman":"Properti penampang A, I, W","prioritas":"sedang","periksa":"Catatan bahwa angka di sini sama dengan yang dihitung SolidWorks lewat menu Evaluate > Section Properties. Nama menu dan kesamaan hasilnya perlu dicek di versi SolidWorks lab.","dimana":"modul/penampang.html, catatan kaki","rujukan":"SolidWorks di lab"},
-
-  {"id":"B1","halaman":"Simulator balok","prioritas":"rendah","periksa":"Reaksi, diagram gaya geser dan momen, dan rumus Mmaks = P·a·b/L untuk beban titik.","dimana":"modul/balok.html","rujukan":"Statika"},
-
-  {"id":"L1","halaman":"Kalkulator las sudut","prioritas":"tinggi","periksa":"Nilai fu dan βw (S235: 360 MPa dan 0,8; S275: 430 MPa dan 0,85; S355: 470 MPa dan 0,9) dan γM2 = 1,25.","dimana":"js/calc.js; modul/las-sudut.html","rujukan":"EN 1993-1-8 Tabel 4.1; EN 10025-2"},
-  {"id":"L2","halaman":"Kalkulator las sudut","prioritas":"tinggi","periksa":"Rumus metode sederhana fvw,d = fu/(√3·βw·γM2) dan kapasitas = fvw,d·a·l, serta a = z/√2 untuk las sama kaki.","dimana":"js/calc.js; modul/las-sudut.html","rujukan":"EN 1993-1-8 pasal 4.5.3.3"},
-  {"id":"L3","halaman":"Kalkulator las sudut","prioritas":"sedang","periksa":"Batas minimum yang dipakai sebagai peringatan: throat ≥ 3 mm, dan panjang efektif ≥ yang terbesar antara 30 mm dan 6·a.","dimana":"js/calc.js","rujukan":"EN 1993-1-8 pasal 4.5.1 dan 4.5.2"},
-
-  {"id":"K1","halaman":"Kurva tegangan-regangan","prioritas":"tinggi","periksa":"Data tipikal bahan: S355 (E 210 GPa, Re 355, Rm 510, regangan patah 22%), S690 (Rp0,2 690, Rm 800, 14%), aluminium 6082-T6 (E 70 GPa, Rp0,2 260, Rm 310, 10%).","dimana":"js/material.js","rujukan":"EN 10025-2/-6; EN 1999-1-1; sertifikat material"},
-  {"id":"K2","halaman":"Kurva tegangan-regangan","prioritas":"tinggi","periksa":"Nilai aluminium 6082-T6 di HAZ setelah las (Rp0,2 125 MPa, Rm 185 MPa, regangan 12%) dan klaim bahwa kekuatan turun hingga sekitar separuh.","dimana":"js/material.js; modul/kurva.html","rujukan":"EN 1999-1-1 tabel sifat HAZ"},
-  {"id":"K3","halaman":"Kurva tegangan-regangan","prioritas":"sedang","periksa":"Bentuk kurva adalah model rumus (dataran luluh, pengerasan, necking; Ramberg–Osgood dengan n = 20 dan 9), bukan data uji tarik. Apakah cukup sebagai ilustrasi, atau sebaiknya diganti kurva uji nyata dari laboratorium prodi.","dimana":"js/material.js","rujukan":"Uji tarik di lab bahan"},
-  {"id":"K4","halaman":"Kurva tegangan-regangan","prioritas":"sedang","periksa":"Klaim bahwa FEM statis linear SolidWorks tidak mengenal luluh, dan saran selalu membandingkan hasil dengan Re atau Rp0,2.","dimana":"modul/kurva.html, bagian Kaitannya dengan FEM","rujukan":"Dokumentasi SolidWorks Simulation"},
-
-  {"id":"Y1","halaman":"Simbol las","prioritas":"tinggi","periksa":"Bentuk simbol dasar: segitiga las sudut dengan kaki tegak di kiri; V dan U dengan ujung terbuka menempel pada garis (V ganda tampak seperti belah ketupat); alur I berupa dua garis sejajar.","dimana":"modul/simbol.html; js/simbol-ui.js","rujukan":"ISO 2553; AWS A2.4"},
-  {"id":"Y2","halaman":"Simbol las","prioritas":"tinggi","periksa":"ISO 2553 sistem A: simbol sisi panah pada garis utuh, sisi lain pada garis putus-putus. Posisi simbol di atas atau di bawah garis pada gambar disederhanakan dan perlu dicek terhadap standar.","dimana":"modul/simbol.html","rujukan":"ISO 2553"},
-  {"id":"Y3","halaman":"Simbol las","prioritas":"sedang","periksa":"AWS A2.4: sisi panah di bawah garis referensi, sisi lain di atas; ukuran di kiri, panjang-pitch di kanan; pitch diukur pusat ke pusat.","dimana":"modul/simbol.html; js/simbol.js","rujukan":"AWS A2.4"},
-  {"id":"Y4","halaman":"Simbol las","prioritas":"sedang","periksa":"ISO: huruf a atau z diikuti angka di kiri, n × l (e) di kanan dengan (e) sebagai celah antar segmen, dan s untuk kedalaman alur. Konversi p = l + e antara ISO dan AWS.","dimana":"js/simbol.js","rujukan":"ISO 2553"},
-  {"id":"Y5","halaman":"Simbol las","prioritas":"sedang","periksa":"Tanda tambahan: lingkaran las keliling, bendera las lapangan (diarahkan ke ekor), tanda kontur rata, cembung, dan cekung, serta ekor berisi proses (ISO 4063: 111 las busur manual, 135 MAG, 141 TIG).","dimana":"modul/simbol.html","rujukan":"ISO 2553; ISO 4063; AWS A2.4"},
-  {"id":"Y6","halaman":"Simbol las","prioritas":"rendah","periksa":"Hal yang sengaja tidak dicakup: simbol bevel dan J (panah patah), sudut alur dan celah akar pada simbol, serta ISO sistem B. Putuskan apakah perlu ditambahkan.","dimana":"modul/simbol.html","rujukan":"Silabus 3.3 dan 3.4"},
-
-  {"id":"T1","halaman":"Tegangan lentur, geser, von Mises","prioritas":"sedang","periksa":"Rumus σ = −M·y/I, τ = V·Q/(I·t), Q untuk persegi panjang dan profil I, dan τmaks = 1,5·V/A untuk persegi panjang.","dimana":"js/tegangan.js; modul/tegangan.html","rujukan":"Mekanika bahan"},
-  {"id":"T2","halaman":"Tegangan lentur, geser, von Mises","prioritas":"sedang","periksa":"Tiga rezim titik kritis von Mises pada profil I (sumbu netral untuk M kecil dan V besar, serat terluar untuk M besar dan V kecil, sambungan badan–sayap untuk keduanya besar) dan penerapannya pada balok beban titik.","dimana":"modul/tegangan.html","rujukan":"Mekanika bahan"},
-  {"id":"T3","halaman":"Tegangan lentur, geser, von Mises","prioritas":"tinggi","periksa":"Ukuran las badan–sayap: q = V·Qsayap/I dibagi dua las, dibandingkan dengan kapasitas las. Asumsi las menerus; beban terpusat pada sayap, las intermiten, dan fatigue perlu pemeriksaan tambahan.","dimana":"modul/tegangan.html, bagian 3","rujukan":"EN 1993-1-8; buku girder las"},
-  {"id":"T4","halaman":"Tegangan lentur, geser, von Mises","prioritas":"rendah","periksa":"Batas luluh S355 (355 MPa) dipasang tetap pada grafik, dan klaim Tresca paling jauh sekitar 15% lebih tinggi dari von Mises.","dimana":"modul/tegangan.html","rujukan":"Mekanika bahan"},
-
-  {"id":"TP1","halaman":"Lembar tugas P1","prioritas":"tinggi","periksa":"Langkah set-up SolidWorks: satuan MMGS, material E = 210.000 MPa, tumpuan sendi dan rol (satu ujung ditahan vertikal dan horizontal, ujung lain hanya vertikal), beban titik pada permukaan kecil, serta membaca tegangan di serat bawah tengah bentang.","dimana":"modul/tugas-p1.html, bagian 3","rujukan":"Uji langsung di SolidWorks lab"},
-  {"id":"TP2","halaman":"Lembar tugas P1","prioritas":"sedang","periksa":"Toleransi pemeriksa (reaksi 1%, tegangan 10%, lendutan 5%) dan batas bentang L ≥ 12 × tinggi agar FEM solid mendekati teori balok. Cocokkan dengan hasil FEM yang sebenarnya.","dimana":"js/tugas.js","rujukan":"Percobaan di lab"},
-  {"id":"TP3","halaman":"Lembar tugas P1","prioritas":"sedang","periksa":"Rentang soal yang dibangkitkan dari NIM (tegangan 20 sampai 160 MPa, lendutan ≥ 0,5 mm) wajar untuk dikerjakan di lab.","dimana":"js/tugas.js","rujukan":"Pengalaman dosen"},
-
-  {"id":"LP1","halaman":"Templat laporan P1","prioritas":"sedang","periksa":"Struktur laporan (enam bagian), empat pertanyaan analisis ditambah kesimpulan, kriteria konvergensi mesh (perubahan ≤ 2% antara dua mesh terhalus), dan batas minimum kata.","dimana":"modul/laporan-p1.html; js/laporan.js","rujukan":"Format laporan praktikum jurusan"},
-  {"id":"LP2","halaman":"Templat laporan P1","prioritas":"rendah","periksa":"Lampiran gambar tidak tersimpan otomatis dan isian hanya tersimpan di satu perangkat. Putuskan apakah mahasiswa perlu mencetak ke PDF di akhir sesi.","dimana":"modul/laporan-p1.html","rujukan":"Prosedur lab"},
-
-  {"id":"TQ1","halaman":"Lembar tugas P2","prioritas":"tinggi","periksa":"Rumus Kt Peterson untuk pelat berlubang: Kt = 3,00 − 3,14r + 3,667r² − 1,527r³ (penampang bersih, r = d/W). Dinyatakan akurat kira-kira 1 sampai 2% untuk d/W antara 0,2 dan 0,5. Nilai ini jadi kunci jawaban.","dimana":"js/tugas2.js; modul/tugas-p2.html","rujukan":"Peterson, Stress Concentration Factors; buku mekanika bahan"},
-  {"id":"TQ2","halaman":"Lembar tugas P2","prioritas":"tinggi","periksa":"Set-up SolidWorks kasus A: Fixed Geometry di satu ujung, Mesh Control pada muka lubang dengan ukuran d/2 sampai d/16, dan apakah tegangan maksimum global benar-benar di tepi lubang (bukan di dekat penjepit). Jika tidak, apakah petunjuk Probe cukup.","dimana":"modul/tugas-p2.html, bagian 4","rujukan":"Uji langsung di SolidWorks lab"},
-  {"id":"TQ3","halaman":"Lembar tugas P2","prioritas":"tinggi","periksa":"Kasus B: apakah beban pada satu titik atau garis kecil menghasilkan singularitas von Mises yang jelas di versi SolidWorks lab, dan bagaimana mahasiswa menerapkannya (misalnya garis belah pada permukaan).","dimana":"modul/tugas-p2.html, bagian 4","rujukan":"Uji langsung di SolidWorks lab"},
-  {"id":"TQ4","halaman":"Lembar tugas P2","prioritas":"sedang","periksa":"Klaim bahwa elemen kualitas High (orde dua) umumnya konvergen lebih cepat daripada Draft (orde satu).","dimana":"modul/tugas-p2.html, catatan di bagian 4","rujukan":"Dokumentasi SolidWorks Simulation"},
-  {"id":"TQ5","halaman":"Lembar tugas P2","prioritas":"sedang","periksa":"Toleransi pemeriksa (tegangan tepi lubang 8%, tegangan bawah 10%, lendutan 5%) serta jumlah elemen dan waktu komputasi pada ukuran d/16 di PC lab.","dimana":"js/tugas2.js","rujukan":"Percobaan di lab"},
-
-  {"id":"MR1","halaman":"Dokumen materi referensi publik","prioritas":"sedang","periksa":"Rumus dan nilai contoh: tebal bejana (ASME UG-27, EN 13445), kelas FAT contoh (112 dan 90), dan klaim bahwa analisis fatigue SolidWorks umumnya memakai kurva S-N material sehingga tidak mewakili fatigue las (kelas FAT IIW).","dimana":"materi-iwe-kekuatan-struktur-referensi-publik.md; rencana-perkuliahan.md","rujukan":"IIW fatigue recommendations; EN 13445-3; ASME VIII; dokumentasi SolidWorks"},
-  {"id":"MR2","halaman":"Dokumen materi referensi publik","prioritas":"sedang","periksa":"Daftar standar rujukan (ISO 9692, 2553, 5817; EN 1993-1-8 dan 1-9; EN 1999-1-1; BS 7910; EN 13445; ASME VIII) dan ketersediaannya di prodi.","dimana":"materi-iwe-kekuatan-struktur-referensi-publik.md","rujukan":"Perpustakaan prodi"},
-  {"id":"MR3","halaman":"Dokumen materi referensi publik","prioritas":"rendah","periksa":"Jam per subjek pada outline Modul 3 sesuai dengan IAB-252r6-26 Part 1 yang berlaku saat ini.","dimana":"outline-iwe-kekuatan-struktur.md","rujukan":"IAB-252r6-26 Part 1"}
+ {
+  "id": "U1",
+  "halaman": "Umum",
+  "prioritas": "tinggi",
+  "periksa": "Jadwal 14 pekan dan alokasi sesi (4 teori + 5 praktikum per pekan, total 126 sesi) cocok dengan RPS dan kalender akademik.",
+  "dimana": "rencana-perkuliahan.md; beranda, bagian Jadwal",
+  "rujukan": "RPS mata kuliah"
+ },
+ {
+  "id": "U2",
+  "halaman": "Umum",
+  "prioritas": "tinggi",
+  "periksa": "Cakupan topik per subjek dibandingkan dengan silabus rinci IWE. IAB-252 Part 2 tidak dipublikasikan, jadi isi per subjek disusun dari referensi publik. Dosen yang memiliki akses diminta mencocokkannya.",
+  "dimana": "outline-iwe-kekuatan-struktur.md; materi-iwe-kekuatan-struktur-referensi-publik.md",
+  "rujukan": "IAB-252r6-26 Part 2 (via ANB atau penyelenggara kursus)"
+ },
+ {
+  "id": "U3",
+  "halaman": "Umum",
+  "prioritas": "sedang",
+  "periksa": "Kode yang diajarkan untuk perhitungan las dan baja. Situs memakai EN 1993-1-8 (metode sederhana) dan konvensi ISO. Jika program memakai SNI 1729, AISC 360, atau AWS D1.1, rumus dan faktornya perlu disesuaikan.",
+  "dimana": "Modul Las sudut, Tegangan (bagian las), Materi referensi",
+  "rujukan": "Standar yang berlaku di prodi"
+ },
+ {
+  "id": "U4",
+  "halaman": "Umum",
+  "prioritas": "sedang",
+  "periksa": "Tingkat kesulitan, urutan, dan bahasa cocok untuk mahasiswa semester 3 yang lemah hitungan. Istilah Inggris dipertahankan (throat, leg, fatigue, mesh).",
+  "dimana": "Seluruh modul",
+  "rujukan": "Pengalaman dosen di kelas"
+ },
+ {
+  "id": "U5",
+  "halaman": "Umum",
+  "prioritas": "sedang",
+  "periksa": "Kebijakan laporan: batas minimum kata (15 sampai 40 kata per bagian), toleransi pemeriksa, dan pernyataan integritas sesuai aturan jurusan.",
+  "dimana": "Templat laporan P1 dan P2; Lembar tugas P1 dan P2",
+  "rujukan": "Aturan akademik jurusan"
+ },
+ {
+  "id": "U6",
+  "halaman": "Umum",
+  "prioritas": "rendah",
+  "periksa": "Soal personal berbasis NIM dihitung di browser, sehingga kuncinya bisa dibaca mahasiswa yang berniat. Setujui penggunaan hanya untuk latihan dan laporan, bukan ujian bernilai.",
+  "dimana": "Lembar tugas P1 dan P2",
+  "rujukan": "Kebijakan ujian"
+ },
+ {
+  "id": "S1",
+  "halaman": "Satuan dan rasa angka",
+  "prioritas": "rendah",
+  "periksa": "Faktor konversi (1 kgf = 9,80665 N; 1 kg/cm² = 98.066,5 Pa), tabel set satuan konsisten, dan 4 soal rasa angka (S355 = 355 MPa; E baja = 210 GPa).",
+  "dimana": "modul/satuan.html",
+  "rujukan": "Tabel konversi SI"
+ },
+ {
+  "id": "A1",
+  "halaman": "Aljabar untuk rumus teknik",
+  "prioritas": "rendah",
+  "periksa": "Langkah memutar lima rumus (σ = F/A, M = F·d, σ = M/W, a = z/√2, F = fvw·a·l) dan cek satuannya. Angka fvw 200 dan 240 MPa pada soal hanya contoh.",
+  "dimana": "modul/aljabar.html",
+  "rujukan": "Buku aljabar atau mekanika teknik"
+ },
+ {
+  "id": "A2",
+  "halaman": "Aljabar untuk rumus teknik",
+  "prioritas": "rendah",
+  "periksa": "Bagian rasa proporsi: W ∝ b·h², I ∝ b·h³, lendutan ∝ L³/I.",
+  "dimana": "modul/aljabar.html, bagian 4",
+  "rujukan": "Mekanika bahan"
+ },
+ {
+  "id": "G1",
+  "halaman": "Gaya, momen, dan kesetimbangan",
+  "prioritas": "rendah",
+  "periksa": "Komponen dan resultan gaya, jungkat-jungkit, dan konvensi momen (searah jarum jam positif).",
+  "dimana": "modul/gaya.html",
+  "rujukan": "Statika"
+ },
+ {
+  "id": "PN1",
+  "halaman": "Properti penampang A, I, W",
+  "prioritas": "sedang",
+  "periksa": "Rumus A, I, W untuk persegi panjang, tabung persegi, dan profil I las, termasuk I = (bf·h³ − (bf − tw)·hw³)/12.",
+  "dimana": "modul/penampang.html; js/section.js",
+  "rujukan": "Tabel properti penampang"
+ },
+ {
+  "id": "PN2",
+  "halaman": "Properti penampang A, I, W",
+  "prioritas": "sedang",
+  "periksa": "Catatan bahwa angka di sini sama dengan yang dihitung SolidWorks lewat menu Evaluate > Section Properties. Nama menu dan kesamaan hasilnya perlu dicek di versi SolidWorks lab.",
+  "dimana": "modul/penampang.html, catatan kaki",
+  "rujukan": "SolidWorks di lab"
+ },
+ {
+  "id": "B1",
+  "halaman": "Simulator balok",
+  "prioritas": "rendah",
+  "periksa": "Reaksi, diagram gaya geser dan momen, dan rumus Mmaks = P·a·b/L untuk beban titik.",
+  "dimana": "modul/balok.html",
+  "rujukan": "Statika"
+ },
+ {
+  "id": "L1",
+  "halaman": "Kalkulator las sudut",
+  "prioritas": "tinggi",
+  "periksa": "Nilai fu dan βw (S235: 360 MPa dan 0,8; S275: 430 MPa dan 0,85; S355: 470 MPa dan 0,9) dan γM2 = 1,25.",
+  "dimana": "js/calc.js; modul/las-sudut.html",
+  "rujukan": "EN 1993-1-8 Tabel 4.1; EN 10025-2"
+ },
+ {
+  "id": "L2",
+  "halaman": "Kalkulator las sudut",
+  "prioritas": "tinggi",
+  "periksa": "Rumus metode sederhana fvw,d = fu/(√3·βw·γM2) dan kapasitas = fvw,d·a·l, serta a = z/√2 untuk las sama kaki.",
+  "dimana": "js/calc.js; modul/las-sudut.html",
+  "rujukan": "EN 1993-1-8 pasal 4.5.3.3"
+ },
+ {
+  "id": "L3",
+  "halaman": "Kalkulator las sudut",
+  "prioritas": "sedang",
+  "periksa": "Batas minimum yang dipakai sebagai peringatan: throat ≥ 3 mm, dan panjang efektif ≥ yang terbesar antara 30 mm dan 6·a.",
+  "dimana": "js/calc.js",
+  "rujukan": "EN 1993-1-8 pasal 4.5.1 dan 4.5.2"
+ },
+ {
+  "id": "K1",
+  "halaman": "Kurva tegangan-regangan",
+  "prioritas": "tinggi",
+  "periksa": "Data tipikal bahan: S355 (E 210 GPa, Re 355, Rm 510, regangan patah 22%), S690 (Rp0,2 690, Rm 800, 14%), aluminium 6082-T6 (E 70 GPa, Rp0,2 260, Rm 310, 10%).",
+  "dimana": "js/material.js",
+  "rujukan": "EN 10025-2/-6; EN 1999-1-1; sertifikat material"
+ },
+ {
+  "id": "K2",
+  "halaman": "Kurva tegangan-regangan",
+  "prioritas": "tinggi",
+  "periksa": "Nilai aluminium 6082-T6 di HAZ setelah las (Rp0,2 125 MPa, Rm 185 MPa, regangan 12%) dan klaim bahwa kekuatan turun hingga sekitar separuh.",
+  "dimana": "js/material.js; modul/kurva.html",
+  "rujukan": "EN 1999-1-1 tabel sifat HAZ"
+ },
+ {
+  "id": "K3",
+  "halaman": "Kurva tegangan-regangan",
+  "prioritas": "sedang",
+  "periksa": "Bentuk kurva adalah model rumus (dataran luluh, pengerasan, necking; Ramberg–Osgood dengan n = 20 dan 9), bukan data uji tarik. Apakah cukup sebagai ilustrasi, atau sebaiknya diganti kurva uji nyata dari laboratorium prodi.",
+  "dimana": "js/material.js",
+  "rujukan": "Uji tarik di lab bahan"
+ },
+ {
+  "id": "K4",
+  "halaman": "Kurva tegangan-regangan",
+  "prioritas": "sedang",
+  "periksa": "Klaim bahwa FEM statis linear SolidWorks tidak mengenal luluh, dan saran selalu membandingkan hasil dengan Re atau Rp0,2.",
+  "dimana": "modul/kurva.html, bagian Kaitannya dengan FEM",
+  "rujukan": "Dokumentasi SolidWorks Simulation"
+ },
+ {
+  "id": "Y1",
+  "halaman": "Simbol las",
+  "prioritas": "tinggi",
+  "periksa": "Bentuk simbol dasar: segitiga las sudut dengan kaki tegak di kiri; V dan U dengan ujung terbuka menempel pada garis (V ganda tampak seperti belah ketupat); alur I berupa dua garis sejajar.",
+  "dimana": "modul/simbol.html; js/simbol-ui.js",
+  "rujukan": "ISO 2553; AWS A2.4"
+ },
+ {
+  "id": "Y2",
+  "halaman": "Simbol las",
+  "prioritas": "tinggi",
+  "periksa": "ISO 2553 sistem A: simbol sisi panah pada garis utuh, sisi lain pada garis putus-putus. Posisi simbol di atas atau di bawah garis pada gambar disederhanakan dan perlu dicek terhadap standar.",
+  "dimana": "modul/simbol.html",
+  "rujukan": "ISO 2553"
+ },
+ {
+  "id": "Y3",
+  "halaman": "Simbol las",
+  "prioritas": "sedang",
+  "periksa": "AWS A2.4: sisi panah di bawah garis referensi, sisi lain di atas; ukuran di kiri, panjang-pitch di kanan; pitch diukur pusat ke pusat.",
+  "dimana": "modul/simbol.html; js/simbol.js",
+  "rujukan": "AWS A2.4"
+ },
+ {
+  "id": "Y4",
+  "halaman": "Simbol las",
+  "prioritas": "sedang",
+  "periksa": "ISO: huruf a atau z diikuti angka di kiri, n × l (e) di kanan dengan (e) sebagai celah antar segmen, dan s untuk kedalaman alur. Konversi p = l + e antara ISO dan AWS.",
+  "dimana": "js/simbol.js",
+  "rujukan": "ISO 2553"
+ },
+ {
+  "id": "Y5",
+  "halaman": "Simbol las",
+  "prioritas": "sedang",
+  "periksa": "Tanda tambahan: lingkaran las keliling, bendera las lapangan (diarahkan ke ekor), tanda kontur rata, cembung, dan cekung, serta ekor berisi proses (ISO 4063: 111 las busur manual, 135 MAG, 141 TIG).",
+  "dimana": "modul/simbol.html",
+  "rujukan": "ISO 2553; ISO 4063; AWS A2.4"
+ },
+ {
+  "id": "Y6",
+  "halaman": "Simbol las",
+  "prioritas": "rendah",
+  "periksa": "Hal yang sengaja tidak dicakup: simbol bevel dan J (panah patah), sudut alur dan celah akar pada simbol, serta ISO sistem B. Putuskan apakah perlu ditambahkan.",
+  "dimana": "modul/simbol.html",
+  "rujukan": "Silabus 3.3 dan 3.4"
+ },
+ {
+  "id": "T1",
+  "halaman": "Tegangan lentur, geser, von Mises",
+  "prioritas": "sedang",
+  "periksa": "Rumus σ = −M·y/I, τ = V·Q/(I·t), Q untuk persegi panjang dan profil I, dan τmaks = 1,5·V/A untuk persegi panjang.",
+  "dimana": "js/tegangan.js; modul/tegangan.html",
+  "rujukan": "Mekanika bahan"
+ },
+ {
+  "id": "T2",
+  "halaman": "Tegangan lentur, geser, von Mises",
+  "prioritas": "sedang",
+  "periksa": "Tiga rezim titik kritis von Mises pada profil I (sumbu netral untuk M kecil dan V besar, serat terluar untuk M besar dan V kecil, sambungan badan–sayap untuk keduanya besar) dan penerapannya pada balok beban titik.",
+  "dimana": "modul/tegangan.html",
+  "rujukan": "Mekanika bahan"
+ },
+ {
+  "id": "T3",
+  "halaman": "Tegangan lentur, geser, von Mises",
+  "prioritas": "tinggi",
+  "periksa": "Ukuran las badan–sayap: q = V·Qsayap/I dibagi dua las, dibandingkan dengan kapasitas las. Asumsi las menerus; beban terpusat pada sayap, las intermiten, dan fatigue perlu pemeriksaan tambahan.",
+  "dimana": "modul/tegangan.html, bagian 3",
+  "rujukan": "EN 1993-1-8; buku girder las"
+ },
+ {
+  "id": "T4",
+  "halaman": "Tegangan lentur, geser, von Mises",
+  "prioritas": "rendah",
+  "periksa": "Batas luluh S355 (355 MPa) dipasang tetap pada grafik, dan klaim Tresca paling jauh sekitar 15% lebih tinggi dari von Mises.",
+  "dimana": "modul/tegangan.html",
+  "rujukan": "Mekanika bahan"
+ },
+ {
+  "id": "TP1",
+  "halaman": "Lembar tugas P1",
+  "prioritas": "tinggi",
+  "periksa": "Langkah set-up SolidWorks: satuan MMGS, material E = 210.000 MPa, tumpuan sendi dan rol (satu ujung ditahan vertikal dan horizontal, ujung lain hanya vertikal), beban titik pada permukaan kecil, serta membaca tegangan di serat bawah tengah bentang.",
+  "dimana": "modul/tugas-p1.html, bagian 3",
+  "rujukan": "Uji langsung di SolidWorks lab"
+ },
+ {
+  "id": "TP2",
+  "halaman": "Lembar tugas P1",
+  "prioritas": "sedang",
+  "periksa": "Toleransi pemeriksa (reaksi 1%, tegangan 10%, lendutan 5%) dan batas bentang L ≥ 12 × tinggi agar FEM solid mendekati teori balok. Cocokkan dengan hasil FEM yang sebenarnya.",
+  "dimana": "js/tugas.js",
+  "rujukan": "Percobaan di lab"
+ },
+ {
+  "id": "TP3",
+  "halaman": "Lembar tugas P1",
+  "prioritas": "sedang",
+  "periksa": "Rentang soal yang dibangkitkan dari NIM (tegangan 20 sampai 160 MPa, lendutan ≥ 0,5 mm) wajar untuk dikerjakan di lab.",
+  "dimana": "js/tugas.js",
+  "rujukan": "Pengalaman dosen"
+ },
+ {
+  "id": "LP1",
+  "halaman": "Templat laporan P1",
+  "prioritas": "sedang",
+  "periksa": "Struktur laporan (enam bagian), empat pertanyaan analisis ditambah kesimpulan, kriteria konvergensi mesh (perubahan ≤ 2% antara dua mesh terhalus), dan batas minimum kata.",
+  "dimana": "modul/laporan-p1.html; js/laporan.js",
+  "rujukan": "Format laporan praktikum jurusan"
+ },
+ {
+  "id": "LP2",
+  "halaman": "Templat laporan P1",
+  "prioritas": "rendah",
+  "periksa": "Lampiran gambar tidak tersimpan otomatis dan isian hanya tersimpan di satu perangkat. Putuskan apakah mahasiswa perlu mencetak ke PDF di akhir sesi.",
+  "dimana": "modul/laporan-p1.html",
+  "rujukan": "Prosedur lab"
+ },
+ {
+  "id": "LQ1",
+  "halaman": "Templat laporan P2",
+  "prioritas": "sedang",
+  "periksa": "Enam bagian laporan P2, empat pertanyaan analisis ditambah kesimpulan, kriteria konvergensi (perubahan ≤ 3% antara dua mesh terhalus untuk tegangan, selisih ≤ 8% terhadap kunci di tepi lubang), dan pertanyaan tentang Kt penampang bersih dan penampang utuh. Cocokkan dengan format laporan jurusan.",
+  "dimana": "modul/laporan-p2.html; js/laporan-p2.js",
+  "rujukan": "Format laporan praktikum jurusan"
+ },
+ {
+  "id": "TQ1",
+  "halaman": "Lembar tugas P2",
+  "prioritas": "tinggi",
+  "periksa": "Rumus Kt Peterson untuk pelat berlubang: Kt = 3,00 − 3,14r + 3,667r² − 1,527r³ (penampang bersih, r = d/W). Dinyatakan akurat kira-kira 1 sampai 2% untuk d/W antara 0,2 dan 0,5. Nilai ini jadi kunci jawaban.",
+  "dimana": "js/tugas2.js; modul/tugas-p2.html",
+  "rujukan": "Peterson, Stress Concentration Factors; buku mekanika bahan"
+ },
+ {
+  "id": "TQ2",
+  "halaman": "Lembar tugas P2",
+  "prioritas": "tinggi",
+  "periksa": "Set-up SolidWorks kasus A: Fixed Geometry di satu ujung, Mesh Control pada muka lubang dengan ukuran d/2 sampai d/16, dan apakah tegangan maksimum global benar-benar di tepi lubang (bukan di dekat penjepit). Jika tidak, apakah petunjuk Probe cukup.",
+  "dimana": "modul/tugas-p2.html, bagian 4",
+  "rujukan": "Uji langsung di SolidWorks lab"
+ },
+ {
+  "id": "TQ3",
+  "halaman": "Lembar tugas P2",
+  "prioritas": "tinggi",
+  "periksa": "Kasus B: apakah beban pada satu titik atau garis kecil menghasilkan singularitas von Mises yang jelas di versi SolidWorks lab, dan bagaimana mahasiswa menerapkannya (misalnya garis belah pada permukaan).",
+  "dimana": "modul/tugas-p2.html, bagian 4",
+  "rujukan": "Uji langsung di SolidWorks lab"
+ },
+ {
+  "id": "TQ4",
+  "halaman": "Lembar tugas P2",
+  "prioritas": "sedang",
+  "periksa": "Klaim bahwa elemen kualitas High (orde dua) umumnya konvergen lebih cepat daripada Draft (orde satu).",
+  "dimana": "modul/tugas-p2.html, catatan di bagian 4",
+  "rujukan": "Dokumentasi SolidWorks Simulation"
+ },
+ {
+  "id": "TQ5",
+  "halaman": "Lembar tugas P2",
+  "prioritas": "sedang",
+  "periksa": "Toleransi pemeriksa (tegangan tepi lubang 8%, tegangan bawah 10%, lendutan 5%) serta jumlah elemen dan waktu komputasi pada ukuran d/16 di PC lab.",
+  "dimana": "js/tugas2.js",
+  "rujukan": "Percobaan di lab"
+ },
+ {
+  "id": "MR1",
+  "halaman": "Dokumen materi referensi publik",
+  "prioritas": "sedang",
+  "periksa": "Rumus dan nilai contoh: tebal bejana (ASME UG-27, EN 13445), kelas FAT contoh (112 dan 90), dan klaim bahwa analisis fatigue SolidWorks umumnya memakai kurva S-N material sehingga tidak mewakili fatigue las (kelas FAT IIW).",
+  "dimana": "materi-iwe-kekuatan-struktur-referensi-publik.md; rencana-perkuliahan.md",
+  "rujukan": "IIW fatigue recommendations; EN 13445-3; ASME VIII; dokumentasi SolidWorks"
+ },
+ {
+  "id": "MR2",
+  "halaman": "Dokumen materi referensi publik",
+  "prioritas": "sedang",
+  "periksa": "Daftar standar rujukan (ISO 9692, 2553, 5817; EN 1993-1-8 dan 1-9; EN 1999-1-1; BS 7910; EN 13445; ASME VIII) dan ketersediaannya di prodi.",
+  "dimana": "materi-iwe-kekuatan-struktur-referensi-publik.md",
+  "rujukan": "Perpustakaan prodi"
+ },
+ {
+  "id": "MR3",
+  "halaman": "Dokumen materi referensi publik",
+  "prioritas": "rendah",
+  "periksa": "Jam per subjek pada outline Modul 3 sesuai dengan IAB-252r6-26 Part 1 yang berlaku saat ini.",
+  "dimana": "outline-iwe-kekuatan-struktur.md",
+  "rujukan": "IAB-252r6-26 Part 1"
+ }
 ]

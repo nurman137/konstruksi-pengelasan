@@ -31,7 +31,7 @@ node tests/tegangan.test.mjs
 | Jalur | Isi |
 |---|---|
 | `index.html` | Beranda dan peta materi |
-| `modul/` | Halaman modul: `satuan.html`, `aljabar.html`, `gaya.html`, `penampang.html` (Blok 0), `kurva.html` (kurva σ-ε), `simbol.html` (simbol las), `tegangan.html` (lentur, geser, von Mises), `tugas-p1.html` (lembar tugas P1), `tugas-p2.html` (lembar tugas P2), `laporan-p1.html` (templat laporan P1), `balok.html`, `las-sudut.html` |
+| `modul/` | Halaman modul: `satuan.html`, `aljabar.html`, `gaya.html`, `penampang.html` (Blok 0), `kurva.html` (kurva σ-ε), `simbol.html` (simbol las), `tegangan.html` (lentur, geser, von Mises), `tugas-p1.html` (lembar tugas P1), `tugas-p2.html` (lembar tugas P2), `laporan-p2.html` (templat laporan P2), `laporan-p1.html` (templat laporan P1), `balok.html`, `las-sudut.html` |
 | `js/calc.js` | Fungsi hitung balok dan las sudut (tanpa DOM), diuji di `tests/` |
 | `js/tugas.js` | Pembangkit soal personal dari NIM, kunci analitik, dan umpan balik pemeriksa |
 | `js/tugas2.js` | Soal personal P2 (pelat berlubang, Kt Peterson; balok beban titik), penilaian konvergensi dan singularitas mesh |
@@ -40,6 +40,7 @@ node tests/tegangan.test.mjs
 | `js/section.js`, `js/gaya.js`, `js/aljabar.js` | Properti penampang, gaya dan momen, pelatih aljabar (fungsi murni, diuji) |
 | `js/material.js` | Kurva tegangan-regangan, titik luluh, regangan sisa, batang tarik (data tipikal ilustrasi) |
 | `js/simbol.js` | Model simbol las ISO 2553 dan AWS A2.4: teks pada simbol, pembacaan, konversi, pembangkit soal |
+| `js/p2-bersama.js` | Grafik mesh, teks penilaian, dan lencana yang dipakai bersama oleh lembar tugas P2 dan laporan P2 |
 | `js/laporan.js` | Konvergensi mesh, hitungan kata, dan pemeriksaan kelengkapan laporan |
 | `js/*-ui.js` | Kode antarmuka tiap modul |
 | `js/ui.js` | Pembantu antarmuka (format angka, kuis) |

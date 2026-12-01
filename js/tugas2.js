@@ -102,7 +102,7 @@ export function assessSingular(rows, growthMin = 1.25, stepMin = 1.02) {
   return { status, n: s.length, total, ratios, rows: s };
 }
 
-/** Umpan balik atas satu nilai terhadap kunci, khusus tugas P2. kind: 'hole-hand' | 'hole-fem' | 'beam-sigma' | 'beam-delta'. */
+/** Umpan balik atas satu nilai terhadap kunci, khusus tugas P2. kind: 'hole-hand' | 'hole-hand-gross' | 'hole-fem' | 'beam-sigma' | 'beam-delta'. */
 export function judgeP2(value, key, tolPct, kind) {
   if (!Number.isFinite(value) || value <= 0) return { status: 'kosong', msg: '' };
   const r = value / key;
@@ -114,6 +114,7 @@ export function judgeP2(value, key, tolPct, kind) {
   const hi = r > 1;
   const msgs = {
     'hole-hand': 'Periksa rasio d/W, rumus Kt, dan σnet = F / ((W − d) · t). Pastikan memakai penampang bersih, bukan penampang utuh.',
+    'hole-hand-gross': 'Kt penampang utuh = σmaks / (F / (W · t)). Di sini justru dipakai luas penampang utuh W · t, bukan luas bersih (W − d) · t. Ia selalu lebih besar dari Kt penampang bersih.',
     'hole-fem': hi
       ? 'Lebih tinggi dari kunci. Cek apakah angka dibaca di tepi lubang (bukan di dekat penjepit atau ujung beban), dan apakah tegangan yang dibaca von Mises atau σx di titik tepi lubang.'
       : 'Lebih rendah dari kunci. Mesh di tepi lubang kemungkinan masih kasar sehingga puncak tegangan teredam. Perhalus dengan Mesh Control pada muka lubang atau pakai elemen High quality.',

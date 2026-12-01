@@ -2,7 +2,7 @@
 
 Dibuat otomatis dari `tinjauan/butir.json` (jangan diedit langsung; ubah berkas sumbernya lalu jalankan `node tinjauan/buat.mjs md`).
 
-Total **43 butir**: 13 prioritas tinggi, 20 sedang, 10 rendah.
+Total **44 butir**: 13 prioritas tinggi, 21 sedang, 10 rendah.
 Prioritas mengikuti risiko mengajarkan sesuatu yang keliru: **tinggi** berarti angka, rumus, atau langkah yang belum diverifikasi dan langsung dipakai mahasiswa.
 
 Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan tulis catatan bila perlu.
@@ -22,7 +22,7 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
   - Di mana: Seluruh modul
   - Rujukan: Pengalaman dosen di kelas
 - [ ] **U5** (Sedang) Kebijakan laporan: batas minimum kata (15 sampai 40 kata per bagian), toleransi pemeriksa, dan pernyataan integritas sesuai aturan jurusan.
-  - Di mana: Templat laporan P1; Lembar tugas P1 dan P2
+  - Di mana: Templat laporan P1 dan P2; Lembar tugas P1 dan P2
   - Rujukan: Aturan akademik jurusan
 - [ ] **U6** (Rendah) Soal personal berbasis NIM dihitung di browser, sehingga kuncinya bisa dibaca mahasiswa yang berniat. Setujui penggunaan hanya untuk latihan dan laporan, bukan ujian bernilai.
   - Di mana: Lembar tugas P1 dan P2
@@ -147,6 +147,12 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
 - [ ] **LP2** (Rendah) Lampiran gambar tidak tersimpan otomatis dan isian hanya tersimpan di satu perangkat. Putuskan apakah mahasiswa perlu mencetak ke PDF di akhir sesi.
   - Di mana: modul/laporan-p1.html
   - Rujukan: Prosedur lab
+
+## Templat laporan P2
+
+- [ ] **LQ1** (Sedang) Enam bagian laporan P2, empat pertanyaan analisis ditambah kesimpulan, kriteria konvergensi (perubahan ≤ 3% antara dua mesh terhalus untuk tegangan, selisih ≤ 8% terhadap kunci di tepi lubang), dan pertanyaan tentang Kt penampang bersih dan penampang utuh. Cocokkan dengan format laporan jurusan.
+  - Di mana: modul/laporan-p2.html; js/laporan-p2.js
+  - Rujukan: Format laporan praktikum jurusan
 
 ## Lembar tugas P2
 
