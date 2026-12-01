@@ -21,6 +21,7 @@ node tests/tugas.test.mjs
 node tests/blok0.test.mjs
 node tests/laporan.test.mjs
 node tests/material.test.mjs
+node tests/simbol.test.mjs
 ```
 
 ## Struktur
@@ -28,12 +29,13 @@ node tests/material.test.mjs
 | Jalur | Isi |
 |---|---|
 | `index.html` | Beranda dan peta materi |
-| `modul/` | Halaman modul: `satuan.html`, `aljabar.html`, `gaya.html`, `penampang.html` (Blok 0), `kurva.html` (kurva σ-ε), `tugas-p1.html` (lembar tugas P1), `laporan-p1.html` (templat laporan P1), `balok.html`, `las-sudut.html` |
+| `modul/` | Halaman modul: `satuan.html`, `aljabar.html`, `gaya.html`, `penampang.html` (Blok 0), `kurva.html` (kurva σ-ε), `simbol.html` (simbol las), `tugas-p1.html` (lembar tugas P1), `laporan-p1.html` (templat laporan P1), `balok.html`, `las-sudut.html` |
 | `js/calc.js` | Fungsi hitung balok dan las sudut (tanpa DOM), diuji di `tests/` |
 | `js/tugas.js` | Pembangkit soal personal dari NIM, kunci analitik, dan umpan balik pemeriksa |
 | `js/units.js` | Konversi satuan |
 | `js/section.js`, `js/gaya.js`, `js/aljabar.js` | Properti penampang, gaya dan momen, pelatih aljabar (fungsi murni, diuji) |
 | `js/material.js` | Kurva tegangan-regangan, titik luluh, regangan sisa, batang tarik (data tipikal ilustrasi) |
+| `js/simbol.js` | Model simbol las ISO 2553 dan AWS A2.4: teks pada simbol, pembacaan, konversi, pembangkit soal |
 | `js/laporan.js` | Konvergensi mesh, hitungan kata, dan pemeriksaan kelengkapan laporan |
 | `js/*-ui.js` | Kode antarmuka tiap modul |
 | `js/ui.js` | Pembantu antarmuka (format angka, kuis) |

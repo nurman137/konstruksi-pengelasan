@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simbol Las · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 2 · Sambungan dan simbol las · IWE 3.3, 3.4 · Pekan 6</span>
+    <h1>Membaca dan menyusun simbol las</h1>
+    <p class="lead">Simbol las adalah bahasa singkat di gambar kerja: jenis las, ukuran, panjang, dan sisi mana yang dilas. Salah baca satu tanda bisa berarti las di sisi yang keliru. Di sini kamu belajar membaca bagian-bagiannya, menyusun simbol sendiri, lalu menguji diri.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Anatomi simbol</h2>
+      <div class="controls">
+        <div class="ctl"><label for="anStd">Standar</label>
+          <select id="anStd"><option value="ISO">ISO 2553 (garis utuh dan putus-putus)</option><option value="AWS">AWS A2.4 (satu garis referensi)</option></select></div>
+        <div></div>
+      </div>
+      <svg id="svgAnat" class="plot" viewBox="0 0 480 210" role="img" aria-label="Anatomi simbol las" style="max-width:640px;margin:8px auto 0"></svg>
+      <div id="partBtns" style="display:flex;flex-wrap:wrap;gap:8px;margin:8px 0"></div>
+      <p class="note" id="partInfo">Pilih salah satu bagian di atas untuk melihat artinya.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Susun simbolmu sendiri</h2>
+      <div class="controls">
+        <div class="ctl"><label for="bStd">Standar</label>
+          <select id="bStd"><option value="ISO">ISO 2553</option><option value="AWS">AWS A2.4</option></select></div>
+        <div class="ctl"><label for="bType">Jenis las</label><select id="bType"></select></div>
+        <div class="ctl"><label for="bSide">Sisi las</label><select id="bSide"></select></div>
+        <div class="ctl" id="kindBox"><label for="bKind">Jenis ukuran (ISO)</label>
+          <select id="bKind"><option value="z">z: panjang kaki (leg)</option><option value="a">a: tebal throat</option></select></div>
+        <div class="ctl"><label for="bSize" id="bSizeLbl">Ukuran <output>mm</output></label><input id="bSize" type="range" min="0" max="16" step="1" value="6"></div>
+        <div class="ctl"><label for="bLen">Panjang segmen <output id="bLenO"></output></label><input id="bLen" type="range" min="0" max="200" step="10" value="0"><small>0 = las menerus</small></div>
+        <div class="ctl" id="nBox"><label for="bN">Jumlah segmen n (ISO) <output id="bNO"></output></label><input id="bN" type="range" min="1" max="6" step="1" value="1"></div>
+        <div class="ctl"><label for="bSp" id="bSpLbl">Jarak <output id="bSpO"></output></label><input id="bSp" type="range" min="0" max="300" step="10" value="0"></div>
+        <div class="ctl"><label for="bContour">Kontur permukaan</label><select id="bContour"></select></div>
+        <div class="ctl"><label for="bProc">Proses di ekor</label><select id="bProc"></select></div>
+        <div class="ctl"><label class="check"><input type="checkbox" id="bAll"> Las keliling (lingkaran)</label>
+          <label class="check"><input type="checkbox" id="bField"> Las lapangan atau site (bendera)</label></div>
+      </div>
+      <div id="bErr"></div>
+      <svg id="svgBuild" class="plot" viewBox="0 0 480 210" role="img" aria-label="Simbol las hasil susunan" style="max-width:640px;margin:8px auto 0"></svg>
+      <div class="grid two">
+        <div>
+          <h3>Dibaca sebagai</h3>
+          <ul id="bRead"></ul>
+        </div>
+        <div>
+          <h3>Penampang sambungan</h3>
+          <svg id="svgJoint" class="plot" viewBox="0 0 260 190" role="img" aria-label="Penampang sambungan" style="max-width:340px"></svg>
+        </div>
+      </div>
+      <div class="stat" style="margin-top:12px"><div class="k">Padanan di standar lain</div><div class="v" id="convTxt" style="font-size:1rem"></div><div class="u" id="convNote"></div></div>
+      <p class="note">Gambar disederhanakan untuk belajar. Posisi simbol terhadap garis pada ISO dan bentuk rinci simbol mengikuti teks standar. Yang menentukan sisi pada ISO adalah <em>garis mana</em> yang dipakai (utuh atau putus-putus), bukan posisi atas atau bawah. Persiapan sambungan lengkap (sudut, celah akar) mengikuti ISO 9692-1.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Perbedaan ISO dan AWS yang sering menjebak</h2>
+      <div class="tablewrap">
+      <table class="map">
+        <thead><tr><th></th><th>ISO 2553 (sistem A)</th><th>AWS A2.4</th></tr></thead>
+        <tbody>
+          <tr><td>Garis</td><td>Garis utuh dan garis putus-putus</td><td>Satu garis referensi</td></tr>
+          <tr><td>Sisi panah</td><td>Simbol pada garis utuh</td><td>Simbol di bawah garis</td></tr>
+          <tr><td>Sisi lain</td><td>Simbol pada garis putus-putus</td><td>Simbol di atas garis</td></tr>
+          <tr><td>Ukuran las sudut</td><td>a (throat) atau z (leg), huruf wajib ditulis</td><td>Leg, tanpa huruf</td></tr>
+          <tr><td>Las putus-putus</td><td>n × l (e): n segmen, panjang l, <b>celah</b> e antar segmen</td><td>l-p: panjang l, <b>pitch</b> p dari <b>pusat ke pusat</b></td></tr>
+          <tr><td>Konversi</td><td colspan="2">p = l + e. Contoh: ISO 3×50 (100) setara AWS 50-150. Dan a = z/√2, jadi a5 setara z ≈ 7,07 mm.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">ISO 2553 juga mengenal sistem B dengan satu garis, mirip AWS (sisi panah di bawah garis). Selalu cek sistem mana yang dipakai gambar atau standar proyek.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">4. Baca simbol ini</h2>
+      <p>Simbol dibangkitkan acak. Jawab semua pertanyaan, lalu minta soal baru.</p>
+      <svg id="svgQuiz" class="plot" viewBox="0 0 480 210" role="img" aria-label="Simbol las untuk soal" style="max-width:640px;margin:8px auto 0"></svg>
+      <div id="quiz"></div>
+      <button class="btn" type="button" id="newQuiz" style="margin-top:8px">Soal baru</button>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Kaitannya dengan kuliah lain</h2>
+      <p>Ukuran pada simbol las sudut menentukan kekuatannya: hitung kapasitasnya di <a href="las-sudut.html">kalkulator las sudut</a>. Ingat bahwa kekuatan ditentukan throat a, bukan leg z. Itu sebabnya membedakan "a5" dari "z5" penting: a5 berarti throat 5 mm (leg ≈ 7,07 mm), sedangkan z5 berarti leg 5 mm (throat ≈ 3,54 mm), sehingga kapasitasnya berbeda sekitar 40%.</p>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Rujukan: ISO 2553, AWS A2.4, ISO 4063 (kode proses), ISO 9692-1 (persiapan sambungan). Gunakan edisi standar yang berlaku untuk pekerjaan nyata.</footer>
+  <script type="module" src="../js/simbol-ui.js"></script>
+</body>
+</html>
