@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Satuan dan Rasa Angka · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 0 · Jembatan · Pekan 1–2</span>
+    <h1>Satuan dan rasa angka</h1>
+    <p class="lead">Sebagian besar kesalahan hitung di kuliah ini bukan karena rumus, tetapi karena satuan. Di sini kamu berlatih mengubah satuan dan punya "rasa" apakah sebuah angka masuk akal.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Kunci utama: satu set satuan yang konsisten</h2>
+      <p>Pilih satu set dan pakai terus sampai selesai. Hasilnya otomatis berada di satuan yang cocok:</p>
+      <div class="tablewrap">
+        <table class="map" id="setTable"></table>
+      </div>
+      <p class="note">Di pengelasan dan SolidWorks (MMGS), pakai <b>N, mm, MPa</b>. Fakta penting: <b>1 MPa = 1 N/mm²</b>. Contoh: gaya 10.000 N pada luas 100 mm² memberi tegangan 100 N/mm² = 100 MPa.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Konverter</h2>
+      <div class="controls">
+        <div class="ctl"><label for="cat">Besaran</label><select id="cat"></select></div>
+        <div class="ctl"><label for="val">Nilai</label><input id="val" type="text" inputmode="decimal" value="1"></div>
+        <div class="ctl"><label for="from">Dari</label><select id="from"></select></div>
+        <div class="ctl"><label for="to">Ke</label><select id="to"></select></div>
+      </div>
+      <div class="results"><div class="stat"><div class="k">Hasil</div><div class="v" id="res">–</div><div class="u" id="resu"></div></div></div>
+      <p class="note">Hafalkan empat hubungan ini: <b>1 kN = 1000 N</b>, <b>1 m = 1000 mm</b>, <b>1 kN·m = 1.000.000 N·mm</b>, dan <b>1 MPa = 1 N/mm²</b>.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Tangkap kesalahan satuan</h2>
+      <p>Hitung tegangan lentur σ = M / W untuk balok 50 × 100 mm dengan M = 12,5 kN·m. W = b·h²/6 = 83.333 mm³. Coba pilih satuan M, lalu lihat apa yang terjadi bila dimasukkan mentah-mentah ke rumus.</p>
+      <div class="controls">
+        <div class="ctl"><label for="mUnit">Satuan M yang dipakai pada angka 12,5</label>
+          <select id="mUnit">
+            <option value="kNm">12,5 kN·m (belum diubah)</option>
+            <option value="Nmm">12.500.000 N·mm (sudah diubah)</option>
+          </select>
+        </div>
+      </div>
+      <div class="results"><div class="stat"><div class="k">σ = M / W</div><div class="v" id="sigRes">–</div><div class="u" id="sigNote"></div></div></div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">4. Rasa angka</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar.</footer>
+  <script type="module" src="../js/satuan.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lembar Tugas P1 · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Praktikum P1 · Pekan 3–4 · Balok statis</span>
+    <h1>Lembar tugas personal</h1>
+    <p class="lead">Angka tugasmu dibangkitkan dari NIM, jadi berbeda dengan teman. Urutannya: hitung dengan tangan dulu, baru jalankan FEM di SolidWorks, lalu bandingkan.</p>
+
+    <div class="card">
+      <div class="ctl">
+        <label for="nim">NIM</label>
+        <input id="nim" type="text" inputmode="text" autocomplete="off" placeholder="mis. 2301001" maxlength="20">
+        <small>Dipakai hanya untuk membangkitkan angka di perangkat ini. Tidak dikirim ke mana pun.</small>
+      </div>
+    </div>
+
+    <div id="task" hidden>
+      <div class="card">
+        <h2 style="margin-top:0">1. Data tugas untuk NIM <span id="nimShow"></span></h2>
+        <p>Balok baja penampang persegi panjang <b>b × h</b> di atas dua tumpuan (sendi dan rol), bentang <b>L</b>. Modulus elastisitas E = <b>210.000 MPa</b>. Pakai satuan <b>N, mm, MPa</b>.</p>
+        <div class="tablewrap">
+          <table class="map" id="dataTable"></table>
+        </div>
+        <button class="btn" type="button" id="printBtn" style="margin-top:12px">Cetak lembar ini</button>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">2. Hitung dengan tangan (sebelum SolidWorks)</h2>
+        <p>Untuk tiap kasus, hitung: <b>reaksi tumpuan</b>, <b>tegangan lentur maksimum</b> σ = M<sub>maks</sub> / W, dan <b>lendutan maksimum</b> δ. Rumus yang kamu perlukan:</p>
+        <ul>
+          <li>Penampang: <code>I = b·h³ / 12</code>, <code>W = b·h² / 6</code></li>
+          <li>Beban titik di tengah: <code>M = P·L / 4</code>, <code>δ = P·L³ / (48·E·I)</code></li>
+          <li>Beban merata: <code>M = w·L² / 8</code>, <code>δ = 5·w·L⁴ / (384·E·I)</code>, dan ingat 1 kN/m = 1 N/mm</li>
+        </ul>
+        <p class="note">Tulis tiap langkah dengan satuannya. Kebanyakan kesalahan hitung berasal dari satuan yang tidak konsisten. Lihat <a href="satuan.html">modul satuan</a> bila ragu.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">3. Set-up SolidWorks Simulation</h2>
+        <ol class="steps">
+          <li>Model balok dengan b, h, dan L di atas. Sistem satuan <b>MMGS</b>.</li>
+          <li>Study statis. Material baja dengan E = 210.000 MPa (atur ulang jika material bawaan berbeda).</li>
+          <li>Tumpuan: satu ujung dikekang vertikal dan horizontal, ujung lain hanya vertikal, supaya balok bisa berputar dan memuai bebas (tumpuan sederhana).</li>
+          <li>Beban: kasus A gaya titik di tengah bentang. Kasus B beban merata sepanjang bentang. Terapkan beban titik pada permukaan kecil, bukan pada satu titik.</li>
+          <li>Mesh: mulai dari ukuran elemen kasar, lalu perhalus. Catat ukuran elemen dan hasilnya tiap kali.</li>
+          <li>Catat: reaksi tumpuan, lendutan maksimum (URES atau perpindahan vertikal), dan tegangan lentur di <b>sisi bawah tengah bentang</b>.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">4. Pemeriksa hasil</h2>
+        <p>Isi hasil hitungan tangan dan hasil SolidWorks. Kunci jawaban baru ditampilkan setelah kamu mengisi.</p>
+        <div id="checkA"></div>
+        <div id="checkB"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">5. Pertanyaan untuk laporan</h2>
+        <ol class="steps">
+          <li>Berapa selisih (%) antara hitungan tangan, hasil SolidWorks, dan kunci untuk tiap besaran? Mana yang paling besar selisihnya?</li>
+          <li>Apa pengaruh memperhalus mesh terhadap lendutan dan tegangan? Tunjukkan dengan tabel ukuran elemen dan hasil.</li>
+          <li>Di mana tegangan maksimum pada kontur von Mises, dan mengapa nilainya bisa berbeda dari σ = M/W?</li>
+          <li>Jika balok ini adalah profil las (misal dua pelat T yang dilas), bagian mana yang perlu diperhatikan lebih dulu, dan mengapa?</li>
+        </ol>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Soal dibangkitkan di browser, bukan pengaman ujian.</footer>
+  <script type="module" src="../js/tugas-p1.js"></script>
+</body>
+</html>

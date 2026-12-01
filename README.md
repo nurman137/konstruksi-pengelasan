@@ -2,7 +2,7 @@
 
 Web pembelajaran interaktif untuk mata kuliah Desain dan Konstruksi Pengelasan (Prodi Pengelasan), mengacu pada Modul 3 *Construction and Design* IWE.
 
-Status: **Fase 0** (kerangka dan dua modul percontohan).
+Status: **Fase 1 (dalam pengerjaan)**: pekan 1–7. Jadwal lengkap ada di `rencana-perkuliahan.md`.
 
 ## Menjalankan
 
@@ -17,6 +17,7 @@ Uji fungsi hitung:
 
 ```
 node tests/calc.test.mjs
+node tests/tugas.test.mjs
 ```
 
 ## Struktur
@@ -24,13 +25,16 @@ node tests/calc.test.mjs
 | Jalur | Isi |
 |---|---|
 | `index.html` | Beranda dan peta materi |
-| `modul/` | Halaman modul (`balok.html`, `las-sudut.html`) |
-| `js/calc.js` | Fungsi hitung murni (tanpa DOM), diuji di `tests/` |
+| `modul/` | Halaman modul: `satuan.html` (Blok 0), `tugas-p1.html` (lembar tugas P1), `balok.html`, `las-sudut.html` |
+| `js/calc.js` | Fungsi hitung balok dan las sudut (tanpa DOM), diuji di `tests/` |
+| `js/tugas.js` | Pembangkit soal personal dari NIM, kunci analitik, dan umpan balik pemeriksa |
+| `js/units.js` | Konversi satuan |
 | `js/ui.js` | Pembantu antarmuka (format angka, kuis) |
 | `css/style.css` | Gaya, mendukung mode gelap dan HP |
 
 ## Catatan materi
 
+- `rencana-perkuliahan.md`: jadwal 14 pekan (4 sesi teori dan 5 sesi praktikum per pekan) dan peran web.
 - `outline-iwe-kekuatan-struktur.md`: outline Modul 3 IWE dari IAB-252r6-26 Part 1.
 - `materi-iwe-kekuatan-struktur-referensi-publik.md`: materi per subjek dari referensi publik, bukan silabus resmi IAB-252.
 
