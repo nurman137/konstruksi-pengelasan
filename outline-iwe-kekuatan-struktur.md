@@ -116,5 +116,6 @@ Job function IWE untuk topik ini: mendefinisikan metode peningkatan umur lelah d
 
 ## Langkah berikutnya
 
-- Dapatkan IAB-252 Part 2 untuk isi materi rinci per subjek.
+- Isi materi per subjek dari referensi publik (bukan resmi IAB-252) ada di `materi-iwe-kekuatan-struktur-referensi-publik.md`.
+- IAB-252 Part 2 tidak dipublikasikan. Minta silabus rinci ke ANB atau penyelenggara kursus.
 - Tambahkan referensi standar, misalnya ISO 9692, ISO 2553, Eurocode 3, rekomendasi fatigue IIW, dan BS 7910.
