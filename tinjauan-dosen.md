@@ -2,7 +2,7 @@
 
 Dibuat otomatis dari `tinjauan/butir.json` (jangan diedit langsung; ubah berkas sumbernya lalu jalankan `node tinjauan/buat.mjs md`).
 
-Total **50 butir**: 15 prioritas tinggi, 24 sedang, 11 rendah.
+Total **54 butir**: 17 prioritas tinggi, 25 sedang, 12 rendah.
 Prioritas mengikuti risiko mengajarkan sesuatu yang keliru: **tinggi** berarti angka, rumus, atau langkah yang belum diverifikasi dan langsung dipakai mahasiswa.
 
 Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan tulis catatan bila perlu.
@@ -147,6 +147,21 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
 - [ ] **T4** (Rendah) Batas luluh S355 (355 MPa) dipasang tetap pada grafik, dan klaim Tresca paling jauh sekitar 15% lebih tinggi dari von Mises.
   - Di mana: modul/tegangan.html
   - Rujukan: Mekanika bahan
+
+## Kekuatan las sudut
+
+- [ ] **KL1** (Tinggi) Metode arah EN 1993-1-8 pasal 4.5.3.2 untuk las yang dibebani pada sudut φ terhadap sumbunya: τ∥ = F·cosφ/a dan σ⊥ = τ⊥ = F·sinφ/(√2·a) untuk gaya searah salah satu kaki (bidang throat 45°), syarat √(σ⊥² + 3(τ⊥² + τ∥²)) ≤ fu/(βw·γM2) dan σ⊥ ≤ fu/γM2, sehingga las melintang sekitar 22% lebih kuat daripada memanjang (√(3/2)). Periksa juga klaim bahwa kode lain (AISC 360) memberi faktor tambahan untuk las melintang dan bahwa las memanjang dan melintang pada satu sambungan tidak boleh dijumlahkan sembarangan.
+  - Di mana: modul/kekuatan-las.html, bagian 1; js/kekuatan-las.js
+  - Rujukan: EN 1993-1-8 pasal 4.5.3; AISC 360 pasal J2.4
+- [ ] **KL2** (Sedang) Sambungan tumpang pelat tarik: aturan praktis bahwa tiap las memanjang tidak kurang dari jarak antar las (disebut dari AISC 360 J2.2b, belum dikonfirmasi ke teks standar), dan kuat pelat yang hanya memakai luluh penampang utuh (belum penampang bersih atau geser blok).
+  - Di mana: modul/kekuatan-las.html, bagian 2
+  - Rujukan: AISC 360 J2.2b; EN 1993-1-8; buku konstruksi baja
+- [ ] **KL3** (Tinggi) Braket dengan beban eksentris: metode vektor elastis dengan las sebagai garis (J = l³/6 + l·d²/2, gaya torsi = M·r/J, geser langsung P/(2l), dijumlahkan sebagai vektor di sudut sisi beban), perbandingan dengan kapasitas per mm menurut metode sederhana, dan catatan bahwa metode ini konservatif karena mengabaikan redistribusi plastis.
+  - Di mana: modul/kekuatan-las.html, bagian 3; js/kekuatan-las.js
+  - Rujukan: Buku desain sambungan baja; EN 1993-1-8
+- [ ] **KL4** (Rendah) Tabel jenis beban dan moda kegagalan (statis, siklik, impak atau suhu rendah, suhu tinggi, korosi) beserta pemeriksaan yang terkait.
+  - Di mana: modul/kekuatan-las.html, bagian 4
+  - Rujukan: Silabus 3.5
 
 ## Lembar tugas P1
 

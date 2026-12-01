@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kekuatan Las Sudut · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 3 · Kekuatan las · IWE 3.5, 3.6 · Pekan 8–9</span>
+    <h1>Kekuatan las sudut di bawah beban statis</h1>
+    <p class="lead">Di <a href="las-sudut.html">kalkulator las sudut</a> kamu menghitung kapasitas per mm panjang las. Di sini kamu memakainya pada soal desain yang sebenarnya: las yang dibebani dari arah miring, sambungan tumpang untuk pelat tarik, dan braket yang menahan beban tidak tepat di tengah las.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Arah beban terhadap las</h2>
+      <p>Las yang ditarik <em>sepanjang</em> sumbunya (memanjang) dan yang ditarik <em>melintang</em> memikul beban dengan cara berbeda di bidang throat. EN 1993-1-8 punya dua cara menghitungnya: <b>metode sederhana</b> (tidak peduli arah, satu angka untuk semua) dan <b>metode arah</b> (menguraikan tegangan di throat).</p>
+      <div class="controls">
+        <div class="ctl"><label for="aGrade">Mutu baja</label><select id="aGrade"><option value="S235">S235</option><option value="S275">S275</option><option value="S355" selected>S355</option></select></div>
+        <div class="ctl"><label for="aPhi">Sudut φ antara gaya dan sumbu las <output id="aPhio"></output></label><input id="aPhi" type="range" min="0" max="90" step="5" value="90"><small>0° = memanjang, 90° = melintang</small></div>
+        <div class="ctl"><label for="aZ">Leg las z <output id="aZo"></output></label><input id="aZ" type="range" min="3" max="12" step="0.5" value="6"></div>
+      </div>
+      <div class="grid two">
+        <svg id="svgThroat" class="plot" viewBox="0 0 260 200" role="img" aria-label="Tegangan pada bidang throat"></svg>
+        <svg id="svgCap" class="plot" viewBox="0 0 320 200" role="img" aria-label="Kuat las menurut sudut beban"></svg>
+      </div>
+      <div class="results" id="aRes"></div>
+      <ol class="steps" id="aSteps"></ol>
+      <p class="note">Las melintang menurut metode arah sampai sekitar 22% lebih kuat daripada las memanjang, karena tegangan di throat sebagian berupa tarik-tekan (normal) yang lebih ringan bagi bahan daripada geser. Metode sederhana mengabaikan selisih itu, sehingga lebih konservatif dan lebih mudah. Kode lain memakai pendekatan berbeda (misalnya AISC 360 yang memberi faktor tambahan untuk las melintang), jadi angkanya tidak bisa saling ditukar. Las memanjang dan melintang pada sambungan yang sama tidak boleh dijumlahkan sembarangan: kekakuan dan keuletannya berbeda, dan sebagian kode membatasinya.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Sambungan tumpang untuk pelat tarik</h2>
+      <p>Sebuah pelat <b>b × t</b> ditarik dan disambung dengan las sudut pada pelat lain. Berapa panjang las yang diperlukan, dan siapa yang akan gagal lebih dulu, las atau pelatnya?</p>
+      <div class="controls">
+        <div class="ctl"><label for="lGrade">Mutu baja</label><select id="lGrade"><option value="S235">S235</option><option value="S275">S275</option><option value="S355" selected>S355</option></select></div>
+        <div class="ctl"><label for="lB">Lebar pelat b <output id="lBo"></output></label><input id="lB" type="range" min="40" max="200" step="10" value="100"></div>
+        <div class="ctl"><label for="lT">Tebal pelat t <output id="lTo"></output></label><input id="lT" type="range" min="4" max="25" step="1" value="10"></div>
+        <div class="ctl"><label for="lZ">Leg las z <output id="lZo"></output></label><input id="lZ" type="range" min="3" max="14" step="0.5" value="6"></div>
+        <div class="ctl"><label for="lF">Gaya tarik F <output id="lFo"></output></label><input id="lF" type="range" min="10" max="700" step="10" value="150"></div>
+      </div>
+      <svg id="svgLap" class="plot" viewBox="0 0 420 160" role="img" aria-label="Sambungan tumpang dengan dua las memanjang" style="max-width:560px;margin:8px auto 0"></svg>
+      <div class="results" id="lRes"></div>
+      <p id="lMsg" role="status"></p>
+      <ol class="steps" id="lSteps"></ol>
+      <p class="note">Aturan praktis (misalnya AISC 360 pasal J2.2b): pada sambungan tumpang dengan las memanjang saja, panjang tiap las tidak kurang dari jarak antar las, agar tarik tersebar rata pada pelat. Bagian ini memakai metode sederhana EN 1993-1-8 untuk kapasitas las. Kuat pelat dihitung dari luluh penampang utuh dengan γM0 = 1,0 dan belum memeriksa penampang bersih atau geser blok.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Braket dengan beban eksentris</h2>
+      <p>Braket dilas pada kolom dengan dua las vertikal. Beban P bekerja pada jarak e dari titik berat kelompok las, sehingga las menahan <b>geser langsung</b> dan <b>momen puntir</b> P·e sekaligus. Las di sudut sisi beban paling terbebani.</p>
+      <div class="controls">
+        <div class="ctl"><label for="bGrade">Mutu baja</label><select id="bGrade"><option value="S235">S235</option><option value="S275">S275</option><option value="S355" selected>S355</option></select></div>
+        <div class="ctl"><label for="bP">Beban P <output id="bPo"></output></label><input id="bP" type="range" min="5" max="200" step="5" value="40"></div>
+        <div class="ctl"><label for="bE">Eksentrisitas e <output id="bEo"></output></label><input id="bE" type="range" min="0" max="400" step="10" value="150"></div>
+        <div class="ctl"><label for="bL">Panjang tiap las l <output id="bLo"></output></label><input id="bL" type="range" min="60" max="300" step="10" value="120"></div>
+        <div class="ctl"><label for="bD">Jarak antar las d <output id="bDo"></output></label><input id="bD" type="range" min="0" max="200" step="10" value="80"></div>
+        <div class="ctl"><label for="bZ">Leg las yang dipilih z <output id="bZo"></output></label><input id="bZ" type="range" min="3" max="14" step="0.5" value="6"></div>
+      </div>
+      <svg id="svgBr" class="plot" viewBox="0 0 440 300" role="img" aria-label="Kelompok las dan gaya pada tiap sudut" style="max-width:600px;margin:8px auto 0"></svg>
+      <div class="results" id="bRes"></div>
+      <div class="bar" aria-hidden="true"><i id="bBar"></i></div>
+      <p id="bMsg" role="status"></p>
+      <ol class="steps" id="bSteps"></ol>
+      <p class="note">Metode vektor elastis dengan las dianggap garis (tebal throat tidak memengaruhi distribusi). Gaya las per mm di tiap titik dibandingkan dengan kapasitas per mm. Ini hitungan standar untuk kelompok las, tetapi cukup konservatif karena mengabaikan redistribusi plastis.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">4. Jenis beban dan cara las gagal</h2>
+      <p>Beban statis hanyalah satu dari beberapa kondisi. Tiap jenis beban membawa moda kegagalan dan pemeriksaan yang berbeda:</p>
+      <div class="tablewrap">
+        <table class="map">
+          <thead><tr><th>Jenis beban atau kondisi</th><th>Moda kegagalan</th><th>Yang diperiksa</th></tr></thead>
+          <tbody>
+            <tr><td>Statis</td><td>Las putus (geser di throat), logam induk luluh atau putus di dekat las</td><td>Kapasitas las dan pelat (modul ini)</td></tr>
+            <tr><td>Siklik (berulang)</td><td>Retak lelah, biasanya mulai di ujung las atau akar</td><td>Kelas detail dan jumlah siklus (modul fatigue)</td></tr>
+            <tr><td>Impak atau suhu rendah</td><td>Patah getas tanpa banyak deformasi</td><td>Ketangguhan bahan dan suhu desain (modul fraktur)</td></tr>
+            <tr><td>Suhu tinggi</td><td>Creep, penurunan kekuatan</td><td>Bahan tahan suhu dan kode bejana</td></tr>
+            <tr><td>Lingkungan korosif</td><td>Korosi tegangan, korosi celah pada sambungan tumpang</td><td>Pemilihan bahan dan detail yang menghindari celah</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Karena itu "kuat menurut hitungan statis" belum berarti aman. Sambungan yang sama bisa memenuhi syarat statis tetapi gagal karena lelah atau getas.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Metode arah dan sederhana mengikuti EN 1993-1-8 pasal 4.5.3; nilai fu dan βw tipikal. Periksa edisi standar dan sertifikat material untuk pekerjaan nyata.</footer>
+  <script type="module" src="../js/kekuatan-las-ui.js"></script>
+</body>
+</html>
