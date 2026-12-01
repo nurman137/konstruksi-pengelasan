@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Templat Laporan P1 · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site noprint">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag noprint">Praktikum P1 · Pekan 3–4 · Laporan</span>
+    <h1>Laporan praktikum P1: balok statis</h1>
+    <p class="lead noprint">Isi laporan di halaman ini. Pekerjaanmu tersimpan otomatis di perangkat ini. Selisih dan konvergensi dihitung otomatis, tetapi penjelasannya harus kamu tulis sendiri. Di akhir, cetak atau simpan sebagai PDF.</p>
+
+    <div class="card noprint">
+      <div class="ctl">
+        <label for="nim">NIM</label>
+        <input id="nim" type="text" autocomplete="off" placeholder="mis. 2301001" maxlength="20">
+        <small>Angka tugas dibangkitkan dari NIM. Gunakan NIM yang sama dengan di lembar tugas.</small>
+      </div>
+    </div>
+
+    <div id="report" hidden>
+      <div class="card noprint" id="progress"></div>
+      <div class="card" id="secIdent"></div>
+      <div class="card" id="secData"></div>
+      <div class="card" id="secHand"></div>
+      <div class="card" id="secSetup"></div>
+      <div class="card" id="secResult"></div>
+      <div class="card" id="secAnalysis"></div>
+      <div class="card" id="secAttach"></div>
+      <div class="card noprint" id="secCheck"></div>
+      <p class="noprint"><button class="btn" type="button" id="printBtn">Cetak atau simpan PDF</button></p>
+    </div>
+  </main>
+
+  <footer class="site wrap noprint">Alat belajar. Laporan ini hanya tersimpan di perangkatmu. Tulis langkah dan penjelasan dengan kata-katamu sendiri.</footer>
+  <script type="module" src="../js/laporan-ui.js"></script>
+</body>
+</html>
