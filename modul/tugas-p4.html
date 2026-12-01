@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lembar Tugas P4 · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Praktikum P4 · Pekan 8–9 · Kekuatan las</span>
+    <h1>Lembar tugas P4</h1>
+    <p class="lead">Hitungan tangan menganggap tegangan di las <b>seragam</b> sepanjang las. FEM memperlihatkan bahwa kenyataannya tidak. Di P4 kamu menghitung kekuatan las dua kasus dengan <a href="kekuatan-las.html">modul kekuatan las</a>, lalu memeriksa apa yang dikatakan FEM: yang bisa dipercaya, dan yang tidak.</p>
+
+    <div class="card">
+      <div class="ctl">
+        <label for="nim">NIM</label>
+        <input id="nim" type="text" autocomplete="off" placeholder="mis. 2301001" maxlength="20">
+        <small>Angka tugas dibangkitkan dari NIM. Pekerjaanmu tersimpan otomatis di perangkat ini.</small>
+      </div>
+    </div>
+
+    <div id="task" hidden>
+      <div class="card">
+        <h2 style="margin-top:0">1. Apa yang dinilai, dan apa yang tidak</h2>
+        <ul>
+          <li><b>Hitungan tangan</b> punya kunci eksak.</li>
+          <li><b>Kewarasan model FEM</b> punya kunci eksak dari statika: reaksi tumpuan harus sama dengan beban, dan tegangan pelat jauh dari las harus sama dengan F/(b·t).</li>
+          <li><b>Tegangan di las tidak punya satu angka kunci.</b> Nilainya bergantung pada cara kamu memodelkan las (ukuran segitiga las, ujungnya tajam atau tidak, kontak). Yang diperiksa adalah <i>polanya</i>: tegangan di tengah las seharusnya stabil saat mesh dihaluskan, sedangkan di ujung atau kaki las yang bersudut tajam seharusnya terus naik (singularitas, seperti di P2).</li>
+        </ul>
+        <p class="note">Karena itu jawaban "benar" untuk FEM las adalah jawaban yang bisa kamu <em>jelaskan</em>: model apa yang kamu buat, mengapa angka di sana stabil, dan mengapa angka di sini tidak.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">2. Data tugasmu untuk NIM <span id="nimShow"></span></h2>
+        <p>Baja <b>S355</b>: fu = <span id="fu"></span> MPa, βw = <span id="bw"></span>, γM2 = 1,25, fy = 355 MPa, E = 210.000 MPa, ν = 0,3. Satuan <b>N, mm, MPa</b>. Kapasitas las memakai metode sederhana EN 1993-1-8, sama dengan kalkulator las sudut.</p>
+        <h3>Kasus A: sambungan tumpang pelat tarik</h3>
+        <p>Pelat b × t ditarik gaya F dan disambung ke pelat lain dengan <b>dua las sudut memanjang</b>, masing-masing sepanjang L, berleg z.</p>
+        <div class="tablewrap"><table class="map" id="dataA"></table></div>
+        <h3>Kasus B: braket dengan beban eksentris</h3>
+        <p>Dua las vertikal sepanjang l, berjarak d, menahan beban P pada jarak e dari titik berat kelompok las.</p>
+        <div class="tablewrap"><table class="map" id="dataB"></table></div>
+        <div id="sizes"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">3. Hitungan tangan (sebelum SolidWorks)</h2>
+        <h3>Kasus A</h3>
+        <ol class="steps">
+          <li>Throat <code>a = z / √2</code>, dan kuat geser rancangan <code>fvw,d = fu / (√3 · βw · γM2)</code>.</li>
+          <li>Kapasitas dua las <code>= 2 · L · fvw,d · a</code>, lalu pemanfaatan <code>F / kapasitas</code>.</li>
+          <li>Tegangan geser nominal di throat <code>τ = F / (2 · a · L)</code>, dan von Mises nominal <code>σv = √3 · τ</code> (geser murni).</li>
+          <li>Tegangan nominal di pelat <code>σ = F / (b · t)</code>.</li>
+        </ol>
+        <div class="grid two" id="handA"></div>
+        <div class="tablewrap" id="outHandA"></div>
+        <h3>Kasus B</h3>
+        <ol class="steps">
+          <li><code>J = l³/6 + l·d²/2</code> dan geser langsung <code>P / (2·l)</code>.</li>
+          <li>Gaya las maksimum di sudut sisi beban <code>fmaks = √(fx² + (f_langsung + fy)²)</code>, dengan <code>fx = P·e·(l/2)/J</code> dan <code>fy = P·e·(d/2)/J</code>.</li>
+          <li>Leg yang diperlukan <code>z = √2 · fmaks / fvw,d</code>, dan pemanfaatan leg yang diberikan.</li>
+          <li>Rasio gaya las di sisi dekat beban terhadap sisi seberang (sudut <code>x = −d/2</code>).</li>
+        </ol>
+        <div class="grid two" id="handB"></div>
+        <div class="tablewrap" id="outHandB"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">4. Set-up SolidWorks Simulation</h2>
+        <p class="alert">Langkah di bawah adalah panduan umum. Cara memodelkan las (badan las terpisah, kontak, atau konektor las) mengikuti yang diajarkan di P3 dan di versi SolidWorks yang kamu pakai. Tulis pilihanmu di laporan.</p>
+        <h3>Kasus A</h3>
+        <ol class="steps">
+          <li>Gunakan model sambungan tumpang dari P3: dua pelat dan dua las sudut sebagai badan terpisah (segitiga leg z). Satuan MMGS, baja dengan E = 210.000 MPa.</li>
+          <li>Satu pelat ditahan di ujungnya (Fixed Geometry), gaya tarik F pada ujung pelat satunya. Hubungan pelat dengan las: <b>Bonded</b>.</li>
+          <li>Mesh Control di sekitar las dengan ukuran sesuai urutan yang disarankan di atas (dari kasar ke halus).</li>
+          <li>Catat per tingkat mesh: <b>von Mises di tengah panjang las pada bidang throat</b> (Probe), dan <b>von Mises maksimum di ujung las atau kaki las</b>.</li>
+          <li>Sekali saja, catat <b>reaksi tumpuan</b> (jumlah gaya) dan <b>tegangan normal σ arah tarik di pelat</b>, jauh dari las dan dari tepi pelat.</li>
+        </ol>
+        <h3>Kasus B</h3>
+        <ol class="steps">
+          <li>Model braket: pelat penyambung dengan dua las vertikal pada pelat dasar (kolom). Pelat dasar ditahan. Beban P dipasang pada jarak e dari titik berat las, ke arah yang menimbulkan torsi.</li>
+          <li>Mesh Control di sekitar kedua las. Catat per tingkat mesh <b>von Mises maksimum di las sisi dekat beban</b> dan <b>di las sisi jauh</b>.</li>
+          <li>Catat <b>reaksi tumpuan</b> (harus sama dengan P).</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">5. Pemeriksa hasil</h2>
+        <h3>Kasus A</h3>
+        <div class="grid two" id="femA"></div>
+        <div class="tablewrap" id="outFemA"></div>
+        <p>Isi dari mesh kasar ke halus (minimal tiga baris):</p>
+        <div id="meshA"></div>
+        <p id="msgA1" role="status"></p>
+        <p id="msgA2" role="status"></p>
+        <div class="grid two">
+          <svg id="chartA1" class="plot" viewBox="0 0 360 190" role="img" aria-label="Von Mises di tengah las menurut ukuran elemen"></svg>
+          <svg id="chartA2" class="plot" viewBox="0 0 360 190" role="img" aria-label="Von Mises di ujung las menurut ukuran elemen"></svg>
+        </div>
+
+        <h3 style="margin-top:24px">Kasus B</h3>
+        <div class="grid two" id="femB"></div>
+        <div class="tablewrap" id="outFemB"></div>
+        <div id="meshB"></div>
+        <p id="msgB1" role="status"></p>
+        <p id="msgB2" role="status"></p>
+        <p id="msgB3" role="status"></p>
+        <div class="grid two">
+          <svg id="chartB1" class="plot" viewBox="0 0 360 190" role="img" aria-label="Von Mises maksimum di las sisi dekat beban"></svg>
+          <svg id="chartB2" class="plot" viewBox="0 0 360 190" role="img" aria-label="Von Mises maksimum di las sisi jauh"></svg>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">6. Pertanyaan untuk laporan</h2>
+        <ol class="steps">
+          <li>Kasus A: bandingkan tegangan nominal di throat (hitungan tangan) dengan von Mises di tengah las pada FEM. Berapa rasionya, dan mengapa tegangan di tengah las yang panjang bisa lebih kecil dari rata-rata?</li>
+          <li>Kasus A: mengapa tegangan di ujung atau kaki las terus naik saat mesh dihaluskan? Mengapa angka itu tidak boleh dipakai langsung untuk menilai apakah las cukup kuat?</li>
+          <li>Kasus A: bila beban diturunkan sampai pemanfaatan las 100%, apa tegangan nominal di throat, dan apa hubungannya dengan fvw,d?</li>
+          <li>Kasus B: las sisi mana yang lebih terbebani, dan apakah FEM sesuai prediksi hitungan tangan? Apa yang terjadi bila e dijadikan nol?</li>
+          <li>Apa yang membuat model las kamu "benar"? Sebutkan satu pilihan pemodelan (misalnya ujung las tajam atau dibulatkan) yang akan mengubah hasil, dan bagaimana kamu mengetahuinya.</li>
+        </ol>
+        <p class="note">Tulis laporanmu dengan pola yang sama seperti <a href="laporan-p2.html">templat laporan P2</a>: data, hitungan tangan, set-up, tabel dan grafik mesh, analisis, kesimpulan, lampiran gambar.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Rentang "wajar" untuk tegangan di tengah las (0,4 sampai 1,3 kali nominal) adalah perkiraan, bukan batas standar. Soal dibangkitkan di browser, bukan pengaman ujian.</footer>
+  <script type="module" src="../js/tugas-p4.js"></script>
+</body>
+</html>

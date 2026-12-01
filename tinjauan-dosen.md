@@ -2,7 +2,7 @@
 
 Dibuat otomatis dari `tinjauan/butir.json` (jangan diedit langsung; ubah berkas sumbernya lalu jalankan `node tinjauan/buat.mjs md`).
 
-Total **54 butir**: 17 prioritas tinggi, 25 sedang, 12 rendah.
+Total **59 butir**: 19 prioritas tinggi, 27 sedang, 13 rendah.
 Prioritas mengikuti risiko mengajarkan sesuatu yang keliru: **tinggi** berarti angka, rumus, atau langkah yang belum diverifikasi dan langsung dipakai mahasiswa.
 
 Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan tulis catatan bila perlu.
@@ -206,6 +206,24 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
   - Rujukan: Dokumentasi SolidWorks Simulation
 - [ ] **TQ5** (Sedang) Toleransi pemeriksa (tegangan tepi lubang 8%, tegangan bawah 10%, lendutan 5%) serta jumlah elemen dan waktu komputasi pada ukuran d/16 di PC lab.
   - Di mana: js/tugas2.js
+  - Rujukan: Percobaan di lab
+
+## Lembar tugas P4
+
+- [ ] **TR1** (Tinggi) Set-up SolidWorks P4: las sebagai badan terpisah dengan kontak Bonded, tumpuan dan beban tarik (kasus A), pemasangan beban eksentris pada braket (kasus B), Mesh Control di sekitar las, serta cara membaca von Mises di tengah panjang las pada bidang throat dan tegangan normal pelat jauh dari las. Panduan ini belum diuji di SolidWorks; pemodelan las mengikuti yang diajarkan di P3.
+  - Di mana: modul/tugas-p4.html, bagian 4
+  - Rujukan: Uji langsung di SolidWorks lab; materi P3
+- [ ] **TR2** (Tinggi) Klaim bahwa von Mises di ujung atau kaki las yang bersudut tajam naik terus saat mesh dihaluskan (singularitas), sedangkan di tengah las stabil. Periksa apakah ini terjadi pada model yang dibuat mahasiswa, dan apakah rentang wajar tengah las 0,4 sampai 1,3 kali tegangan nominal (perkiraan, bukan batas standar) sesuai dengan hasil sebenarnya.
+  - Di mana: modul/tugas-p4.html; js/tugas4.js (bandCheck, assessMid, assessEnd)
+  - Rujukan: Percobaan di lab; literatur FEM sambungan las
+- [ ] **TR3** (Sedang) Kasus B: prediksi bahwa las sisi dekat beban lebih terbebani (rasio gaya las dekat/jauh dari hitungan tangan), dan apakah rasio von Mises maksimum dari FEM mengikuti arah yang sama. Reaksi tumpuan harus sama dengan P.
+  - Di mana: modul/tugas-p4.html, bagian 5
+  - Rujukan: Percobaan di lab
+- [ ] **TR4** (Sedang) Rentang soal yang dibangkitkan dari NIM: hanya S355, pemanfaatan las 45 sampai 80% (kasus A) dan 45 sampai 90% (kasus B), panjang tiap las ≥ lebar pelat, dan ukuran elemen z sampai z/8. Cek jumlah elemen dan waktu komputasi di PC lab.
+  - Di mana: js/tugas4.js
+  - Rujukan: Pengalaman dosen
+- [ ] **TR5** (Rendah) Toleransi pemeriksa untuk kunci eksak: hitungan tangan 1 sampai 3%, jumlah reaksi tumpuan 1%, dan tegangan pelat jauh dari las 5%.
+  - Di mana: js/tugas4.js
   - Rujukan: Percobaan di lab
 
 ## Dokumen materi referensi publik

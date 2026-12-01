@@ -9,7 +9,7 @@ const el = (name, attrs = {}) => {
 };
 
 /* ---------- Grafik ---------- */
-export function chart(svgId, series, key, unit, title, bandPct) {
+export function chart(svgId, series, key, unit, title, bandPct, keyLabel = 'kunci') {
   const svg = $(svgId);
   svg.innerHTML = '';
   const L = 46; const R = 346; const T = 22; const B = 150;
@@ -28,7 +28,7 @@ export function chart(svgId, series, key, unit, title, bandPct) {
   if (key) {
     if (bandPct) svg.appendChild(el('rect', { x: L, y: y(key * (1 + bandPct / 100)), width: R - L, height: y(key * (1 - bandPct / 100)) - y(key * (1 + bandPct / 100)), fill: 'var(--good)', opacity: 0.13 }));
     svg.appendChild(el('line', { x1: L, x2: R, y1: y(key), y2: y(key), stroke: 'var(--good)', 'stroke-width': 1.8, 'stroke-dasharray': '6 4' }));
-    txt(R, y(key) - 4, `kunci ${fmt(key, key < 10 ? 2 : 1)}`, 'end');
+    txt(R, y(key) - 4, `${keyLabel} ${fmt(key, key < 10 ? 2 : 1)}`, 'end');
   }
   if (!series.length) return;
   const x = (i) => (series.length === 1 ? (L + R) / 2 : L + 20 + (i * (R - L - 40)) / (series.length - 1));
