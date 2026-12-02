@@ -27,6 +27,7 @@ node tests/tegangan.test.mjs
 node tests/sambungan.test.mjs
 node tests/kekuatan-las.test.mjs
 node tests/tugas4.test.mjs
+node tests/fatigue.test.mjs
 ```
 
 ## Struktur
@@ -34,7 +35,7 @@ node tests/tugas4.test.mjs
 | Jalur | Isi |
 |---|---|
 | `index.html` | Beranda dan peta materi |
-| `modul/` | Halaman modul: `satuan.html`, `aljabar.html`, `gaya.html`, `penampang.html` (Blok 0), `kurva.html` (kurva σ-ε), `simbol.html` (simbol las), `sambungan.html` (desain sambungan), `kekuatan-las.html` (kekuatan las sudut), `tugas-p4.html` (lembar tugas P4), `laporan-p4.html` (templat laporan P4), `tegangan.html` (lentur, geser, von Mises), `tugas-p1.html` (lembar tugas P1), `tugas-p2.html` (lembar tugas P2), `laporan-p2.html` (templat laporan P2), `laporan-p1.html` (templat laporan P1), `balok.html`, `las-sudut.html` |
+| `modul/` | Halaman modul: `satuan.html`, `aljabar.html`, `gaya.html`, `penampang.html` (Blok 0), `kurva.html` (kurva σ-ε), `simbol.html` (simbol las), `sambungan.html` (desain sambungan), `kekuatan-las.html` (kekuatan las sudut), `tugas-p4.html` (lembar tugas P4), `fatigue.html` (fatigue sambungan las), `laporan-p4.html` (templat laporan P4), `tegangan.html` (lentur, geser, von Mises), `tugas-p1.html` (lembar tugas P1), `tugas-p2.html` (lembar tugas P2), `laporan-p2.html` (templat laporan P2), `laporan-p1.html` (templat laporan P1), `balok.html`, `las-sudut.html` |
 | `js/calc.js` | Fungsi hitung balok dan las sudut (tanpa DOM), diuji di `tests/` |
 | `js/tugas.js` | Pembangkit soal personal dari NIM, kunci analitik, dan umpan balik pemeriksa |
 | `js/tugas2.js` | Soal personal P2 (pelat berlubang, Kt Peterson; balok beban titik), penilaian konvergensi dan singularitas mesh |
@@ -43,6 +44,7 @@ node tests/tugas4.test.mjs
 | `js/kekuatan-las.js` | Metode arah dan sederhana EN 1993-1-8, sambungan tumpang, kelompok las pada braket eksentris |
 | `js/p4-bersama.js` | Teks penilaian pola tegangan di las, dipakai bersama oleh lembar tugas P4 dan laporan P4 |
 | `js/tugas4.js` | Soal personal P4 (sambungan tumpang, braket eksentris), kunci eksak, dan penilaian pola tegangan di las |
+| `js/fatigue.js` | Parameter siklus, kurva S-N dengan kelas FAT, aturan Miner, rentang ekuivalen (contoh FAT dari literatur sekunder) |
 | `js/units.js` | Konversi satuan |
 | `js/section.js`, `js/gaya.js`, `js/aljabar.js` | Properti penampang, gaya dan momen, pelatih aljabar (fungsi murni, diuji) |
 | `js/material.js` | Kurva tegangan-regangan, titik luluh, regangan sisa, batang tarik (data tipikal ilustrasi) |

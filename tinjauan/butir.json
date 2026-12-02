@@ -320,6 +320,62 @@
   "rujukan": "Silabus 3.5"
  },
  {
+  "id": "FT1",
+  "halaman": "Fatigue sambungan las",
+  "prioritas": "tinggi",
+  "periksa": "Contoh kelas FAT: 112 (las tumpul digerinda rata, edisi IIW 2008), 90 (las tumpul apa adanya, simpangan sambungan ≤ 0,05·t), dan 80 (simpangan ≤ 0,15·t). Angka ini dari literatur sekunder tentang pedoman IIW, bukan dari tabel resmi. Edisi lebih baru dilaporkan memberi nilai berbeda (misalnya 125 untuk butt digerinda), dan kelas sambungan silang serta las sudut berbeban sengaja tidak dimuat karena tidak terkonfirmasi. Cocokkan dengan tabel kelas detail edisi yang dipakai prodi, dan putuskan apakah tabel resmi perlu dimasukkan (perhatikan hak cipta).",
+  "dimana": "js/fatigue.js (FAT_PRESETS); modul/fatigue.html",
+  "rujukan": "IIW, Recommendations for Fatigue Design of Welded Joints and Components (edisi yang berlaku)"
+ },
+ {
+  "id": "FT2",
+  "halaman": "Fatigue sambungan las",
+  "prioritas": "tinggi",
+  "periksa": "Bentuk kurva S-N: N = 2·10⁶·(FAT/Δσ)³ dengan m = 3 untuk tegangan normal, titik lutut 10⁷ siklus, dan garis putus-putus datar sesudahnya sebagai batas lelah amplitudo konstan. Perilaku di bawah titik lutut bergantung kode dan jenis beban (Eurocode 3 memakai titik lutut 5·10⁶ dan kemiringan berubah). Tegangan geser (m = 5), efek tebal pelat, dan amplitudo variabel di bawah batas lelah tidak dihitung.",
+  "dimana": "js/fatigue.js; modul/fatigue.html, bagian 2",
+  "rujukan": "IIW; EN 1993-1-9"
+ },
+ {
+  "id": "FT3",
+  "halaman": "Fatigue sambungan las",
+  "prioritas": "sedang",
+  "periksa": "Klaim bahwa pada las apa adanya tegangan sisa tarik mendekati luluh sehingga rentang Δσ yang menentukan umur, bukan σmaks atau rasio R. Klaim ini tidak berlaku untuk las yang sudah dilepas tegangan sisanya.",
+  "dimana": "modul/fatigue.html, bagian 1",
+  "rujukan": "IIW; buku fatigue sambungan las"
+ },
+ {
+  "id": "FT4",
+  "halaman": "Fatigue sambungan las",
+  "prioritas": "sedang",
+  "periksa": "Dasar statistik kelas FAT (probabilitas selamat dan tingkat keyakinan) sengaja tidak dibahas karena sumber yang terbaca tidak mengonfirmasinya; edisi dan kode berbeda memakai dasar berbeda. Putuskan apakah perlu ditambahkan.",
+  "dimana": "modul/fatigue.html",
+  "rujukan": "IIW; EN 1993-1-9"
+ },
+ {
+  "id": "FT5",
+  "halaman": "Fatigue sambungan las",
+  "prioritas": "sedang",
+  "periksa": "Aturan Miner dengan kriteria gagal D = 1 sebagai kriteria buku teks, dan rentang ekuivalen Δσeq = (Σ nᵢ·Δσᵢᵐ/Σ nᵢ)^(1/m). Kode desain biasanya memakai batas D lebih kecil atau faktor keamanan tambahan, yang tidak diberi angka di halaman.",
+  "dimana": "modul/fatigue.html, bagian 3; js/fatigue.js",
+  "rujukan": "IIW; EN 1993-1-9"
+ },
+ {
+  "id": "FT6",
+  "halaman": "Fatigue sambungan las",
+  "prioritas": "sedang",
+  "periksa": "Klaim perbaikan umur: penggerindaan ujung las, TIG dressing, dan peening (palu, jarum, HFMI). Satu sumber sekunder melaporkan HFMI menaikkan kelas hingga sekitar 8 tingkat (umur sekitar 16 kali) pada detail yang diuji; itu bukan angka umum. Kelas FAT disusun dalam deret geometri dengan rasio 10^(1/20) ≈ 1,122.",
+  "dimana": "modul/fatigue.html, bagian 4; js/fatigue.js",
+  "rujukan": "IIW, pedoman HFMI dan pedoman perlakuan pasca las"
+ },
+ {
+  "id": "FT7",
+  "halaman": "Fatigue sambungan las",
+  "prioritas": "sedang",
+  "periksa": "Klaim bahwa analisis fatigue di SolidWorks umumnya memakai kurva S-N bahan (spesimen mulus) sehingga umurnya tidak mewakili sambungan las, dan bahwa tegangan puncak di ujung las yang tajam tidak boleh dimasukkan ke kurva kelas FAT (hot-spot atau takik efektif memakai prosedur dan kurva sendiri).",
+  "dimana": "modul/fatigue.html, bagian 5",
+  "rujukan": "Dokumentasi SolidWorks Simulation; IIW"
+ },
+ {
   "id": "TP1",
   "halaman": "Lembar tugas P1",
   "prioritas": "tinggi",

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fatigue Sambungan Las · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 4 · Fatigue · IWE 3.7, 3.8 · Pekan 10–11</span>
+    <h1>Fatigue sambungan las</h1>
+    <p class="lead">Beban statis menghancurkan bahan sekali jalan. Beban berulang bisa menghancurkannya pada tegangan jauh di bawah kekuatan statis, setelah ribuan atau jutaan siklus. Sambungan las adalah tempat yang paling sering gagal karenanya. Di sini kamu belajar membaca kurva S-N, menghitung umur, dan memahami apa yang membuat satu detail las lebih awet daripada yang lain.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Beban siklik: yang menentukan adalah rentang tegangan</h2>
+      <div class="controls">
+        <div class="ctl"><label for="sMax">Tegangan maksimum σmaks <output id="sMaxo"></output></label><input id="sMax" type="range" min="-100" max="300" step="5" value="120"></div>
+        <div class="ctl"><label for="sMin">Tegangan minimum σmin <output id="sMino"></output></label><input id="sMin" type="range" min="-200" max="300" step="5" value="20"></div>
+      </div>
+      <svg id="svgCycle" class="plot" viewBox="0 0 420 200" role="img" aria-label="Siklus tegangan" style="max-width:560px;margin:8px auto 0"></svg>
+      <div class="results" id="cycRes"></div>
+      <p class="note">Pada las <b>apa adanya</b> (tanpa perlakuan panas pasca las), tegangan sisa tarik di dekat las mendekati tegangan luluh. Tegangan rata-rata efektif sudah tinggi apa pun beban luarnya, sehingga yang menentukan umur adalah <b>rentang tegangan Δσ</b>, bukan σmaks atau rasio R. Itu sebabnya kelas detail las dinyatakan dalam rentang tegangan. (Pernyataan ini berlaku umum untuk las apa adanya menurut pedoman IIW, tidak untuk las yang sudah dilepas tegangan sisanya.)</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Kurva S-N dan umur sambungan</h2>
+      <p>Kurva S-N menghubungkan rentang tegangan Δσ dengan jumlah siklus sampai gagal. Untuk las, tegangan normal mengikuti garis lurus pada sumbu logaritmik dengan kemiringan <b>m = 3</b>: <code>N = 2·10⁶ · (FAT / Δσ)³</code>. <b>FAT</b> adalah kelas detail, yaitu rentang tegangan karakteristik pada tepat 2 juta siklus. Makin tinggi FAT, makin awet detailnya.</p>
+      <div class="controls">
+        <div class="ctl"><label for="fPre">Contoh detail las</label><select id="fPre"></select></div>
+        <div class="ctl"><label for="fFat">Kelas FAT <output id="fFato"></output></label><input id="fFat" type="range" min="36" max="160" step="1" value="90"><small>Geser untuk mencoba kelas lain.</small></div>
+        <div class="ctl"><label for="fRange">Rentang tegangan Δσ <output id="fRangeo"></output></label><input id="fRange" type="range" min="10" max="300" step="5" value="100"></div>
+        <div class="ctl"><label for="fDay">Siklus per hari <output id="fDayo"></output></label><input id="fDay" type="range" min="10" max="100000" step="10" value="1000"></div>
+      </div>
+      <svg id="svgSN" class="plot" viewBox="0 0 440 290" role="img" aria-label="Kurva S-N dan titik kerja" style="max-width:600px;margin:8px auto 0"></svg>
+      <div class="results" id="snRes"></div>
+      <p id="snMsg" role="status"></p>
+      <ol class="steps" id="snSteps"></ol>
+      <p class="note">Angka FAT di daftar contoh berasal dari literatur sekunder tentang pedoman IIW dan <b>bukan tabel resmi</b>. Edisi pedoman berbeda memberi nilai berbeda (misalnya butt las digerinda rata: 112 pada edisi 2008, lebih tinggi pada edisi yang lebih baru). Rentang bawah kelas dan perilaku di bawah titik lutut (10⁷ siklus) bergantung pada kode dan jenis beban. Gunakan tabel kelas detail pada edisi standar yang dipakai proyek.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Beban yang berubah-ubah: aturan Miner</h2>
+      <p>Sambungan nyata jarang menerima satu rentang tegangan saja. Aturan Miner menjumlahkan kerusakan dari tiap blok beban: <code>D = Σ nᵢ / Nᵢ</code>, dengan nᵢ siklus yang terjadi dan Nᵢ umur pada rentang itu. Kegagalan diperkirakan saat D mencapai 1.</p>
+      <div class="controls">
+        <div class="ctl"><label for="mPre">Detail las</label><select id="mPre"></select></div>
+      </div>
+      <div class="tablewrap">
+        <table class="map" id="mTable">
+          <thead><tr><th>Blok</th><th>Δσᵢ (MPa)</th><th>nᵢ (siklus)</th><th>Nᵢ</th><th>nᵢ / Nᵢ</th></tr></thead>
+          <tbody id="mBody"></tbody>
+        </table>
+      </div>
+      <div class="results" id="mRes"></div>
+      <div class="bar" aria-hidden="true"><i id="mBar"></i></div>
+      <p id="mMsg" role="status"></p>
+      <p class="note">Rentang ekuivalen Δσeq adalah satu rentang tegangan konstan yang menimbulkan kerusakan total sama. Karena m = 3, rentang besar jauh lebih berpengaruh: blok yang jarang tetapi besar sering mendominasi, sedangkan jutaan siklus kecil nyaris tidak berarti. Kode desain umumnya menetapkan batas D atau faktor keamanan tambahan, jadi D = 1 adalah kriteria buku teks, bukan batas desain.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">4. Cara memperpanjang umur sambungan</h2>
+      <p>Karena N sebanding dengan FAT³, perubahan kecil pada kelas detail berdampak besar pada umur. Bandingkan beberapa detail pada rentang tegangan yang sama:</p>
+      <div class="controls">
+        <div class="ctl"><label for="cRange">Rentang tegangan Δσ <output id="cRangeo"></output></label><input id="cRange" type="range" min="40" max="200" step="5" value="100"></div>
+      </div>
+      <div class="tablewrap" id="cCmp"></div>
+      <div class="controls" style="margin-top:12px">
+        <div class="ctl"><label for="kCls">Kenaikan kelas FAT <output id="kClso"></output></label><input id="kCls" type="range" min="0" max="8" step="1" value="1"></div>
+      </div>
+      <div class="results" id="kRes"></div>
+      <ul>
+        <li><b>Detail dan kualitas pembuatan.</b> Menjaga simpangan sambungan tumpul tetap kecil menaikkan kelas (contoh di atas: 80 menjadi 90). Menggerinda las tumpul sampai rata menaikkannya lebih jauh.</li>
+        <li><b>Perlakuan ujung las.</b> Penggerindaan ujung las, TIG dressing, dan peening (palu, jarum, atau pukulan ultrasonik frekuensi tinggi) menurunkan konsentrasi tegangan dan atau memberi tegangan sisa tekan. Satu sumber melaporkan bahwa perlakuan HFMI menaikkan kelas hingga sekitar 8 tingkat pada detail yang diuji, yaitu umur sekitar 16 kali pada tegangan sama. Itu hasil pada spesimen tertentu dan bukan angka umum.</li>
+        <li><b>Rancang agar tegangan rendah.</b> Hindari las di titik tegangan tinggi, hindari sambungan silang dengan las sudut yang meneruskan beban lewat tebal pelat, dan beri transisi geometri yang landai.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">5. Hubungannya dengan FEM dan praktikum</h2>
+      <ul>
+        <li><b>Tegangan puncak di ujung las tidak boleh dimasukkan ke kurva S-N kelas FAT.</b> Seperti di P2 dan P4, tegangan di ujung las yang tajam bersifat singular pada FEM linear. Kelas FAT dipakai bersama <em>tegangan nominal</em> yang dibaca jauh dari las. Pendekatan lain (tegangan hot-spot, atau tegangan takik efektif dengan jari-jari acuan tertentu) memakai prosedur dan kurva sendiri.</li>
+        <li><b>Analisis fatigue di SolidWorks umumnya memakai kurva S-N bahan.</b> Kurva itu berasal dari spesimen mulus, sedangkan umur las ditentukan oleh detail las, tegangan sisa, dan bentuk ujung las. Hasil umur dari kurva bahan karenanya tidak mewakili umur sambungan las.</li>
+        <li><b>Kapasitas statis tidak menjamin umur lelah.</b> Sambungan yang memenuhi syarat statis di <a href="kekuatan-las.html">modul kekuatan las</a> tetap perlu diperiksa untuk beban berulang.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Kelas FAT di halaman ini adalah contoh dari literatur sekunder tentang pedoman IIW, bukan tabel resmi. Gunakan edisi pedoman dan standar yang berlaku untuk pekerjaan nyata.</footer>
+  <script type="module" src="../js/fatigue-ui.js"></script>
+</body>
+</html>
