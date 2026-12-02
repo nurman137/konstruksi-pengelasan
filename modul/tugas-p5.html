@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lembar Tugas P5 · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Praktikum P5 · Pekan 10–11 · Konsentrasi tegangan dan fatigue</span>
+    <h1>Lembar tugas P5</h1>
+    <p class="lead">Pada P2 kamu menemukan Kt dan tegangan di tepi lubang. Di P5 tegangan itu dipakai untuk memperkirakan <b>umur lelah</b>, lalu kamu membandingkannya dengan <b>detail las</b> pada beban yang sama. Satu pelajaran utama: umur sangat peka terhadap tegangan, sehingga selisih kecil di FEM berubah menjadi selisih besar di umur.</p>
+
+    <div class="card">
+      <div class="ctl">
+        <label for="nim">NIM</label>
+        <input id="nim" type="text" autocomplete="off" placeholder="mis. 2301001" maxlength="20">
+        <small>Angka tugas dibangkitkan dari NIM. Pekerjaanmu tersimpan otomatis di perangkat ini.</small>
+      </div>
+    </div>
+
+    <div id="task" hidden>
+      <div class="card">
+        <h2 style="margin-top:0">1. Ide kunci</h2>
+        <ul>
+          <li><b>Umur ditentukan tegangan lokal.</b> Retak lelah mulai di tempat tegangan puncak, yaitu tepi lubang: <code>σa,lokal = Kt · σnet,a</code>. Beban bolak-balik penuh (R = −1) berarti tegangan rata-rata nol, jadi tidak ada koreksi tegangan rata-rata.</li>
+          <li><b>Kurva S-N bahan</b> (di sini model Basquin dari dua titik) memberi umur untuk tiap amplitudo: <code>N = 1000 · (σa / S1000)^(1/b)</code>, dengan <code>b = log₁₀(S1e6 / S1000) / 3</code>. Karena |b| kecil, 1/|b| sekitar 9: <b>tegangan naik 10% memperpendek umur hingga sekitar sepertiganya.</b></li>
+          <li><b>Detail las punya kurva sendiri.</b> Las tumpul apa adanya dinilai dengan kelas FAT dan rentang tegangan nominal Δσ = 2σa: <code>N = 2·10⁶ · (FAT / Δσ)³</code>. Kurva S-N bahan di SolidWorks tidak mewakili las.</li>
+        </ul>
+        <p class="note">Kelas FAT 90 di sini adalah contoh pengajaran (las tumpul apa adanya), bukan nilai resmi. Gunakan tabel kelas detail dari pedoman yang dipakai prodi.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">2. Data tugasmu untuk NIM <span id="nimShow"></span></h2>
+        <p>Pelat baja lebar <b>W</b>, tebal <b>t</b>, panjang <b>L</b>, lubang bulat berdiameter <b>d</b> di tengah. Beban tarik-tekan bolak-balik dengan amplitudo gaya <b>F</b> (R = −1). Satuan <b>N, mm, MPa</b>. E = 210.000 MPa, ν = 0,3.</p>
+        <div class="tablewrap"><table class="map" id="data"></table></div>
+        <p>Kurva S-N bahan (dua titik):</p>
+        <div class="tablewrap"><table class="map" id="dataSN"></table></div>
+        <div id="sizes"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">3. Hitungan tangan (sebelum SolidWorks)</h2>
+        <ol class="steps">
+          <li><code>Kt = 3,00 − 3,14·r + 3,667·r² − 1,527·r³</code> dengan <code>r = d / W</code>.</li>
+          <li><code>σnet,a = F / ((W − d) · t)</code> (amplitudo tegangan penampang bersih).</li>
+          <li><code>σa,lokal = Kt · σnet,a</code>.</li>
+          <li>Eksponen <code>b = log₁₀(S1e6 / S1000) / 3</code>, lalu umur <code>N = 1000 · (σa,lokal / S1000)^(1/b)</code> siklus.</li>
+        </ol>
+        <p class="note">Tulis N dalam bentuk ilmiah, misalnya <code>1,2e5</code>.</p>
+        <div class="grid two" id="hand"></div>
+        <div class="tablewrap" id="handOut"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">4. Set-up SolidWorks Simulation</h2>
+        <ol class="steps">
+          <li><b>Studi statis</b> seperti kasus A pada P2: Fixed Geometry di satu ujung, gaya <b>F</b> di ujung lain, Mesh Control pada muka lubang dengan ukuran yang disarankan di atas. Baca <b>tegangan di tepi lubang</b> (titik sejajar tegak lurus arah tarik).</li>
+          <li><b>Studi fatigue.</b> Buat kurva S-N bahan dari dua titik di atas (jika SolidWorks meminta tabel, isi titik-titik pada rentang 10³ sampai 10⁷ siklus dengan rumus Basquin). Event beban: <b>fully reversed</b> (R = −1) dengan amplitudo F.</li>
+          <li>Baca <b>Life</b> (umur dalam siklus) di tepi lubang pada mesh terhalus. Catat sebagai N<sub>FEM</sub>.</li>
+        </ol>
+        <p class="note">Nama menu dan opsi fatigue bergantung versi SolidWorks di lab. Cocokkan dengan petunjuk dosen. Jika modul fatigue tidak tersedia, hitung N dari σ FEM-mu sendiri dengan rumus Basquin di atas. Pemeriksa di bawah memberi perkiraan itu.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">5. Pemeriksa hasil</h2>
+        <h3>Tegangan di tepi lubang (seharusnya konvergen)</h3>
+        <div id="mesh"></div>
+        <p id="msgM" role="status"></p>
+        <svg id="chartM" class="plot" viewBox="0 0 360 190" role="img" aria-label="Tegangan di tepi lubang menurut ukuran elemen" style="max-width:460px"></svg>
+
+        <h3 style="margin-top:24px">Umur dari FEM</h3>
+        <div class="grid two" id="femLife"></div>
+        <p id="msgL" role="status"></p>
+        <p class="note">Umur hanya dibandingkan dalam pita <b>faktor 3</b>, karena umur ∝ tegangan<sup>9</sup>. Selisih tegangan 5% saja sudah mengubah umur sekitar 1,5 kali.</p>
+
+        <h3 style="margin-top:24px">Perbandingan dengan detail las (beban sama)</h3>
+        <p>Bayangkan las tumpul apa adanya <b>tanpa lubang</b> pada pelat yang sama dan beban sama, dengan tegangan nominal σ<sub>gross</sub> = F / (W · t). Hitung:</p>
+        <ol class="steps">
+          <li>N<sub>las</sub>: umur las tumpul FAT 90 pada rentang Δσ = 2 · σ<sub>gross</sub> memakai <code>N = 2·10⁶ · (90 / Δσ)³</code>.</li>
+          <li>Rasio N<sub>lubang</sub> / N<sub>las</sub>, dengan N<sub>lubang</sub> adalah umur hitungan tangan pelat berlubang dari bagian 3.</li>
+        </ol>
+        <div class="grid two" id="weld"></div>
+        <div class="tablewrap" id="weldOut"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">6. Pertanyaan untuk laporan</h2>
+        <ol class="steps">
+          <li>Bagaimana σ di tepi lubang berubah saat mesh dihaluskan, dan berapa selisihnya terhadap Kt · σnet? Bagaimana selisih itu memengaruhi umur hasil perhitunganmu?</li>
+          <li>Bandingkan N hitungan tangan dengan N<sub>FEM</sub>. Apakah dalam pita faktor 3? Jelaskan penyebab selisih (mesh, titik baca, kurva S-N yang dipakai, pembulatan).</li>
+          <li>Jika tegangan lokal naik 10%, berapa kali umur berubah? Apa artinya bagi ketelitian yang perlu dicapai pada tegangan FEM?</li>
+          <li>Rasio N<sub>lubang</sub> / N<sub>las</sub> berapa? Las tumpul tanpa lubang pada nominal yang sama bisa sependek atau lebih pendek daripada pelat berlubang. Mengapa (ingat tegangan sisa tarik dan kekasaran ujung las), dan mengapa kurva S-N bahan tidak bisa dipakai untuk las?</li>
+          <li>Sebutkan dua cara memperpanjang umur detail las (lihat modul fatigue) dan kaitannya dengan tegangan sisa dan bentuk ujung las.</li>
+        </ol>
+        <p class="note">Modul pendukung: <a href="tegangan.html">tegangan</a>, <a href="fatigue.html">fatigue sambungan las</a>, <a href="tugas-p2.html">lembar tugas P2</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Kt memakai korelasi Peterson, kurva S-N bahan adalah model dua titik, dan kelas FAT 90 adalah contoh. Soal dibangkitkan di browser, bukan pengaman ujian.</footer>
+  <script type="module" src="../js/tugas-p5.js"></script>
+</body>
+</html>

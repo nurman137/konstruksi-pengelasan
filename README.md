@@ -30,6 +30,7 @@ node tests/tugas4.test.mjs
 node tests/fatigue.test.mjs
 node tests/fraktur.test.mjs
 node tests/bejana.test.mjs
+node tests/tugas5.test.mjs
 ```
 
 ## Struktur
@@ -37,7 +38,7 @@ node tests/bejana.test.mjs
 | Jalur | Isi |
 |---|---|
 | `index.html` | Beranda dan peta materi |
-| `modul/` | Halaman modul: `satuan.html`, `aljabar.html`, `gaya.html`, `penampang.html` (Blok 0), `kurva.html` (kurva σ-ε), `simbol.html` (simbol las), `sambungan.html` (desain sambungan), `kekuatan-las.html` (kekuatan las sudut), `tugas-p4.html` (lembar tugas P4), `fatigue.html` (fatigue sambungan las), `fraktur.html` (fraktur getas dan cacat), `bejana.html` (bejana tekan), `laporan-p4.html` (templat laporan P4), `tegangan.html` (lentur, geser, von Mises), `tugas-p1.html` (lembar tugas P1), `tugas-p2.html` (lembar tugas P2), `laporan-p2.html` (templat laporan P2), `laporan-p1.html` (templat laporan P1), `balok.html`, `las-sudut.html` |
+| `modul/` | Halaman modul: `satuan.html`, `aljabar.html`, `gaya.html`, `penampang.html` (Blok 0), `kurva.html` (kurva σ-ε), `simbol.html` (simbol las), `sambungan.html` (desain sambungan), `kekuatan-las.html` (kekuatan las sudut), `tugas-p4.html` (lembar tugas P4), `fatigue.html` (fatigue sambungan las), `fraktur.html` (fraktur getas dan cacat), `bejana.html` (bejana tekan), `tugas-p5.html` (lembar tugas P5), `laporan-p4.html` (templat laporan P4), `tegangan.html` (lentur, geser, von Mises), `tugas-p1.html` (lembar tugas P1), `tugas-p2.html` (lembar tugas P2), `laporan-p2.html` (templat laporan P2), `laporan-p1.html` (templat laporan P1), `balok.html`, `las-sudut.html` |
 | `js/calc.js` | Fungsi hitung balok dan las sudut (tanpa DOM), diuji di `tests/` |
 | `js/tugas.js` | Pembangkit soal personal dari NIM, kunci analitik, dan umpan balik pemeriksa |
 | `js/tugas2.js` | Soal personal P2 (pelat berlubang, Kt Peterson; balok beban titik), penilaian konvergensi dan singularitas mesh |
@@ -48,6 +49,7 @@ node tests/bejana.test.mjs
 | `js/tugas4.js` | Soal personal P4 (sambungan tumpang, braket eksentris), kunci eksak, dan penilaian pola tegangan di las |
 | `js/fraktur.js` | Faktor intensitas tegangan, ukuran cacat kritis, kurva Charpy (model), hukum Paris, FAD opsi 1 (rumus dari ingatan, perlu tinjauan) |
 | `js/bejana.js` | Tegangan membran, tebal silinder dan tutup (bentuk ASME UG-27/UG-32, EN 13445-3), efisiensi sambungan, korosi |
+| `js/tugas5.js` | Soal P5 dari NIM: Kt, umur dari S-N bahan (Basquin dua titik), pembanding las FAT 90, penilaian umur pita faktor 3 |
 | `js/fatigue.js` | Parameter siklus, kurva S-N dengan kelas FAT, aturan Miner, rentang ekuivalen (contoh FAT dari literatur sekunder) |
 | `js/units.js` | Konversi satuan |
 | `js/section.js`, `js/gaya.js`, `js/aljabar.js` | Properti penampang, gaya dan momen, pelatih aljabar (fungsi murni, diuji) |

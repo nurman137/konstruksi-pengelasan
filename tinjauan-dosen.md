@@ -2,7 +2,7 @@
 
 Dibuat otomatis dari `tinjauan/butir.json` (jangan diedit langsung; ubah berkas sumbernya lalu jalankan `node tinjauan/buat.mjs md`).
 
-Total **74 butir**: 26 prioritas tinggi, 35 sedang, 13 rendah.
+Total **77 butir**: 28 prioritas tinggi, 36 sedang, 13 rendah.
 Prioritas mengikuti risiko mengajarkan sesuatu yang keliru: **tinggi** berarti angka, rumus, atau langkah yang belum diverifikasi dan langsung dipakai mahasiswa.
 
 Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan tulis catatan bila perlu.
@@ -294,3 +294,15 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
 - [ ] **BJ3** (Sedang) Rumus EN 13445-3 e = p·Di/(2·f·z − p), pemakaian f = S dan z = E untuk perbandingan, serta perlakuan korosi (R + c lalu tebal nominal + c) dan daftar tebal pelat contoh.
   - Di mana: js/bejana.js; modul/bejana.html
   - Rujukan: EN 13445-3
+
+## Lembar tugas P5
+
+- [ ] **TS1** (Tinggi) Kurva S-N bahan model Basquin dua titik (S1000 = 0,9·Su pada 10³ siklus, S1e6 antara 0,38 dan 0,46·Su pada 10⁶, eksponen 1/|b| sekitar 9) sebagai pendekatan pengajaran, dan klaim R = −1 tanpa koreksi tegangan rata-rata. Cocokkan dengan cara SolidWorks versi lab menerima kurva S-N dan opsi event beban fully reversed.
+  - Di mana: js/tugas5.js; modul/tugas-p5.html bagian 3 dan 4
+  - Rujukan: Dokumentasi SolidWorks Simulation fatigue; buku fatigue (Basquin)
+- [ ] **TS2** (Tinggi) Perbandingan dengan las tumpul apa adanya memakai FAT 90 pada Δσ = 2·σgross (contoh, tidak terkonfirmasi), dan pernyataan bahwa rasio umur pelat berlubang lawan las memberi pelajaran tentang tegangan sisa dan ujung las. Putuskan apakah angka FAT perlu diganti dengan kelas dari tabel prodi.
+  - Di mana: js/tugas5.js (FAT_WELD); modul/tugas-p5.html bagian 5
+  - Rujukan: IIW; EN 1993-1-9
+- [ ] **TS3** (Sedang) Pita faktor 3 pada umur sebagai ukuran sesuai (umur ∝ tegangan^9), pemeriksa hitungan tangan 15%, dan rentang soal NIM (umur 5·10⁴ sampai 2·10⁶ siklus, rasio umur lubang/las 0,1 sampai 10). Cek apakah hasil fatigue SolidWorks di lab cukup dekat dengan kunci.
+  - Di mana: js/tugas5.js
+  - Rujukan: Percobaan di lab
