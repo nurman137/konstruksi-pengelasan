@@ -2,7 +2,7 @@
 
 Dibuat otomatis dari `tinjauan/butir.json` (jangan diedit langsung; ubah berkas sumbernya lalu jalankan `node tinjauan/buat.mjs md`).
 
-Total **88 butir**: 32 prioritas tinggi, 43 sedang, 13 rendah.
+Total **89 butir**: 32 prioritas tinggi, 44 sedang, 13 rendah.
 Prioritas mengikuti risiko mengajarkan sesuatu yang keliru: **tinggi** berarti angka, rumus, atau langkah yang belum diverifikasi dan langsung dipakai mahasiswa.
 
 Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan tulis catatan bila perlu.
@@ -357,3 +357,9 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
 - [ ] **RK1** (Sedang) Lembar rumus per pekan dan enam soal hitung per ujian (jenis soal, toleransi pembulatan, pembahasan) sudah mewakili materi yang diujikan. Soal dibangkitkan di browser dan bukan pengaman ujian bernilai.
   - Di mana: js/rangkuman.js; modul/rangkuman.html; js/rangkuman-ui.js
   - Rujukan: Kisi-kisi UTS dan UAS dosen
+
+## Templat laporan akhir P7
+
+- [ ] **LA1** (Sedang) Struktur laporan akhir P7 (ringkasan eksekutif, hitungan, keputusan dan alternatif E, evaluasi risiko, rekomendasi dan batasan, lampiran), minimum kata tiap bagian (30 sampai 50 kata), dan penyalinan otomatis angka serta keputusan dari lembar tugas P7. Cocokkan dengan format laporan akhir jurusan dan apakah perlu bagian tambahan seperti daftar pustaka.
+  - Di mana: modul/laporan-p7.html; js/laporan-p7.js
+  - Rujukan: Format laporan akhir jurusan

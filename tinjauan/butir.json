@@ -702,5 +702,13 @@
   "periksa": "Lembar rumus per pekan dan enam soal hitung per ujian (jenis soal, toleransi pembulatan, pembahasan) sudah mewakili materi yang diujikan. Soal dibangkitkan di browser dan bukan pengaman ujian bernilai.",
   "dimana": "js/rangkuman.js; modul/rangkuman.html; js/rangkuman-ui.js",
   "rujukan": "Kisi-kisi UTS dan UAS dosen"
+ },
+ {
+  "id": "LA1",
+  "halaman": "Templat laporan akhir P7",
+  "prioritas": "sedang",
+  "periksa": "Struktur laporan akhir P7 (ringkasan eksekutif, hitungan, keputusan dan alternatif E, evaluasi risiko, rekomendasi dan batasan, lampiran), minimum kata tiap bagian (30 sampai 50 kata), dan penyalinan otomatis angka serta keputusan dari lembar tugas P7. Cocokkan dengan format laporan akhir jurusan dan apakah perlu bagian tambahan seperti daftar pustaka.",
+  "dimana": "modul/laporan-p7.html; js/laporan-p7.js",
+  "rujukan": "Format laporan akhir jurusan"
  }
 ]
