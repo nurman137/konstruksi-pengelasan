@@ -71,7 +71,8 @@ node tests/rangkuman.test.mjs
 
 ## Catatan materi
 
-- `tinjauan-dosen.md`: daftar periksa tinjauan dosen (43 butir). Dibuat dari `tinjauan/butir.json` dengan `node tinjauan/buat.mjs md`.
+- `panduan-dosen.md`: panduan singkat untuk dosen (alur tinjauan, uji lab SolidWorks, kebijakan yang perlu diputuskan).
+- `tinjauan-dosen.md`: daftar periksa tinjauan dosen (89 butir). Dibuat dari `tinjauan/butir.json` dengan `node tinjauan/buat.mjs md`.
 - `rencana-perkuliahan.md`: jadwal 14 pekan (4 sesi teori dan 5 sesi praktikum per pekan) dan peran web.
 - `outline-iwe-kekuatan-struktur.md`: outline Modul 3 IWE dari IAB-252r6-26 Part 1.
 - `materi-iwe-kekuatan-struktur-referensi-publik.md`: materi per subjek dari referensi publik, bukan silabus resmi IAB-252.
