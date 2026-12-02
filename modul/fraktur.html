@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fraktur dan Retak · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 5 · Fraktur · IWE 2.7, 3.11 · Pekan 12–13</span>
+    <h1>Patah getas dan mekanika fraktur</h1>
+    <p class="lead">Perhitungan kekuatan statis menganggap bahan tanpa cacat dan selalu ulet. Dua anggapan itu tidak selalu benar. Las bisa menyimpan cacat seperti retak, kurang fusi, dan slag, dan baja bisa patah tiba-tiba tanpa banyak berubah bentuk bila cukup dingin. Modul ini memberi alat untuk bertanya: seberapa besar cacat yang boleh ada, dan pada suhu berapa baja masih tangguh?</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Patah ulet dan patah getas</h2>
+      <div class="tablewrap">
+        <table class="map">
+          <thead><tr><th></th><th>Patah ulet</th><th>Patah getas</th></tr></thead>
+          <tbody>
+            <tr><td>Deformasi sebelum patah</td><td>Besar, ada necking dan peringatan</td><td>Sangat kecil, hampir tanpa peringatan</td></tr>
+            <tr><td>Tegangan saat patah</td><td>Sekitar kekuatan tarik</td><td>Bisa jauh di bawah luluh bila ada cacat</td></tr>
+            <tr><td>Perambatan retak</td><td>Lambat, butuh energi terus-menerus</td><td>Sangat cepat, bisa menembus seluruh struktur</td></tr>
+            <tr><td>Tampak patahan</td><td>Berserabut, abu-abu kusam</td><td>Mengkilap, berbutir, sering berpola "V"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Baja struktural berubah dari ulet menjadi getas ketika suhu turun melewati <b>zona transisi</b>. Tiga hal lain mendorong patah getas: <b>cacat atau takik</b> (termasuk ujung las), <b>laju pembebanan tinggi</b> (impak), dan <b>pengekangan</b> (pelat tebal membuat bahan di ujung retak tidak bebas berdeformasi). Las menggabungkan hampir semuanya sekaligus: ada takik, tegangan sisa tarik, dan HAZ yang sifatnya berubah.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Uji tumbukan Charpy dan suhu transisi</h2>
+      <p>Uji Charpy mematahkan batang bertakik dengan palu bandul dan mengukur energi yang diserap. Energi besar berarti ulet. Energi jatuh tajam di zona transisi. Kualitas baja struktural menyatakan suhu uji dan energi minimumnya: <b>JR</b> diuji pada +20 °C, <b>J0</b> pada 0 °C, <b>J2</b> pada −20 °C (semuanya 27 J), dan <b>K2</b> pada −20 °C dengan 40 J.</p>
+      <div class="controls">
+        <div class="ctl"><label for="cGrade">Kualitas baja</label><select id="cGrade"></select></div>
+        <div class="ctl"><label for="cT">Suhu T <output id="cTo"></output></label><input id="cT" type="range" min="-100" max="60" step="1" value="-20"></div>
+        <div class="ctl"><label for="cD">Suhu logam desain minimum <output id="cDo"></output></label><input id="cD" type="range" min="-60" max="20" step="1" value="-10"></div>
+      </div>
+      <svg id="svgCharpy" class="plot" viewBox="0 0 440 280" role="img" aria-label="Kurva transisi Charpy" style="max-width:600px;margin:8px auto 0"></svg>
+      <div class="results" id="cRes"></div>
+      <p id="cMsg" role="status"></p>
+      <p class="note">Kurva adalah <b>model ilustrasi</b> (bentuk tanh dengan dataran atas 200 J dan bawah 5 J), dibuat melewati energi persyaratan tepat pada suhu uji. Kurva nyata berbeda tiap pelat dan tiap tebal, dan diperoleh dari uji. Persyaratan 27 J atau 40 J pada suhu uji adalah ukuran mutu, bukan jaminan bahwa baja aman di bawah suhu itu. Penentuan suhu desain dan kualitas yang dipilih mengikuti kode dan tebal pelat yang dipakai.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Seberapa besar retak yang boleh ada?</h2>
+      <p>Mekanika fraktur linear-elastis memakai satu angka untuk "seberapa parah" sebuah retak: <b>faktor intensitas tegangan</b> <code>K = Y · σ · √(π·a)</code>. Retak mulai merambat tak terkendali bila K mencapai <b>ketangguhan retak</b> bahan, Kmat. Dari situ ukuran retak kritis: <code>a_c = (1/π) · (Kmat / (Y·σ))²</code>.</p>
+      <div class="controls">
+        <div class="ctl"><label for="kS">Tegangan σ <output id="kSo"></output></label><input id="kS" type="range" min="20" max="400" step="5" value="200"></div>
+        <div class="ctl"><label for="kA">Panjang retak a <output id="kAo"></output></label><input id="kA" type="range" min="0.5" max="100" step="0.5" value="5"></div>
+        <div class="ctl"><label for="kY">Bentuk retak (Y)</label>
+          <select id="kY"><option value="1">Retak tembus di tengah pelat lebar (2a), Y = 1,00</option><option value="1.12" selected>Retak di tepi pelat, Y ≈ 1,12</option></select></div>
+        <div class="ctl"><label for="kK">Ketangguhan Kmat <output id="kKo"></output></label><input id="kK" type="range" min="20" max="200" step="5" value="60"><small>Rendah: baja dingin atau HAZ getas. Tinggi: baja ulet.</small></div>
+      </div>
+      <svg id="svgK" class="plot" viewBox="0 0 440 280" role="img" aria-label="K terhadap panjang retak" style="max-width:600px;margin:8px auto 0"></svg>
+      <div class="results" id="kRes"></div>
+      <div class="bar" aria-hidden="true"><i id="kBar"></i></div>
+      <p id="kMsg" role="status"></p>
+      <ol class="steps" id="kSteps"></ol>
+      <p class="note">Y adalah faktor bentuk. Nilai di atas untuk retak lurus pada pelat lebar. Retak berbentuk setengah elips di permukaan las atau retak pada geometri berbeda punya Y lain yang diambil dari kode atau buku solusi K. Rumus ini valid bila bahan tetap hampir elastis di ujung retak. Pada baja ulet yang meluluh lebih dulu, gunakan diagram penilaian kegagalan di bagian 5.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">4. Retak yang tumbuh karena beban berulang</h2>
+      <p>Cacat kecil bisa tumbuh sedikit demi sedikit pada tiap siklus. Hukum Paris menyatakan laju tumbuhnya: <code>da/dN = C · ΔK^m</code>. Dengan m = 3 untuk baja di udara, jumlah siklus dari retak awal a₀ ke retak akhir a<sub>f</sub> dapat dihitung langsung.</p>
+      <div class="controls">
+        <div class="ctl"><label for="pA0">Retak awal a₀ <output id="pA0o"></output></label><input id="pA0" type="range" min="0.2" max="10" step="0.1" value="1"></div>
+        <div class="ctl"><label for="pAf">Retak akhir a<sub>f</sub> <output id="pAfo"></output></label><input id="pAf" type="range" min="2" max="60" step="1" value="20"></div>
+        <div class="ctl"><label for="pS">Rentang tegangan Δσ <output id="pSo"></output></label><input id="pS" type="range" min="20" max="300" step="5" value="100"></div>
+      </div>
+      <svg id="svgParis" class="plot" viewBox="0 0 440 280" role="img" aria-label="Pertumbuhan retak menurut jumlah siklus" style="max-width:600px;margin:8px auto 0"></svg>
+      <div class="results" id="pRes"></div>
+      <ol class="steps" id="pSteps"></ol>
+      <p class="note">Konstanta C = 5,21×10⁻¹³ dan m = 3 (satuan N dan mm, mm per siklus) adalah bentuk hukum Paris yang disederhanakan untuk baja di udara dalam pedoman penilaian cacat. Bacalah sebagai ilustrasi. Nilai yang berlaku bergantung pada bahan, lingkungan, dan rasio tegangan, dan harus diambil dari kode yang dipakai. Perhatikan: hampir seluruh umur terpakai saat retak masih kecil. Karena itu ukuran cacat awal yang bisa dideteksi menentukan interval inspeksi.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">5. Diagram penilaian kegagalan (FAD)</h2>
+      <p>Cacat bisa menyebabkan kegagalan dengan dua cara: patah getas (K terlalu tinggi) atau runtuh plastis (penampang terlalu lemah). Diagram penilaian kegagalan menggabungkan keduanya dalam satu gambar. Sumbu mendatar <b>Lr = σ/σy</b> mengukur kedekatan dengan luluh, sumbu tegak <b>Kr = K/Kmat</b> mengukur kedekatan dengan patah. Titik di dalam kurva dinyatakan aman, di luarnya tidak.</p>
+      <div class="controls">
+        <div class="ctl"><label for="fS">Tegangan primer σ <output id="fSo"></output></label><input id="fS" type="range" min="20" max="500" step="5" value="200"></div>
+        <div class="ctl"><label for="fA">Panjang retak a <output id="fAo"></output></label><input id="fA" type="range" min="0.5" max="120" step="0.5" value="10"></div>
+        <div class="ctl"><label for="fK">Ketangguhan Kmat <output id="fKo"></output></label><input id="fK" type="range" min="20" max="200" step="5" value="80"></div>
+      </div>
+      <svg id="svgFad" class="plot" viewBox="0 0 440 280" role="img" aria-label="Diagram penilaian kegagalan" style="max-width:600px;margin:8px auto 0"></svg>
+      <div class="results" id="fRes"></div>
+      <p id="fMsg" role="status"></p>
+      <p class="note">Bahan contoh: baja S355 (σy = 355 MPa, σu = 510 MPa, E = 210 GPa), Y = 1,12, dan Lr disederhanakan menjadi σ/σy tanpa koreksi penampang tersisa. Kurva memakai bentuk umum opsi 1 dari pedoman penilaian cacat (BS 7910 dan R6). Penilaian nyata mencakup tegangan sisa, faktor keamanan parsial, dan koreksi Lr untuk bentuk cacat. Untuk las, cacat yang ditemukan dinilai dengan tingkat mutu las (ISO 5817) lebih dulu, dan penilaian kesesuaian untuk tujuan (<em>fitness-for-purpose</em>) seperti ini dipakai bila cacat melebihi batasnya.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">6. Hubungannya dengan kuliah lain</h2>
+      <ul>
+        <li><b>Tegangan di ujung las yang tajam</b> (P2, P4) mirip ujung retak: tidak konvergen pada FEM linear. Mekanika fraktur menangani ini dengan K, bukan dengan tegangan puncak.</li>
+        <li><b>Fatigue</b> (<a href="fatigue.html">modul fatigue</a>): hukum Paris di atas adalah sisi lain dari kurva S-N. S-N mengukur umur sampai gagal dari detail apa adanya, Paris mengukur umur sisa dari retak yang diketahui.</li>
+        <li><b>Mutu las dan inspeksi</b>: ukuran cacat terbesar yang bisa lolos inspeksi menjadi a₀ pada perhitungan umur.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Kurva Charpy adalah model ilustrasi, konstanta Paris dan kurva FAD adalah bentuk umum yang disederhanakan. Gunakan kode dan data bahan yang berlaku untuk pekerjaan nyata.</footer>
+  <script type="module" src="../js/fraktur-ui.js"></script>
+</body>
+</html>

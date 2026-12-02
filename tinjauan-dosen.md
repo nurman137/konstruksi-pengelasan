@@ -2,7 +2,7 @@
 
 Dibuat otomatis dari `tinjauan/butir.json` (jangan diedit langsung; ubah berkas sumbernya lalu jalankan `node tinjauan/buat.mjs md`).
 
-Total **67 butir**: 21 prioritas tinggi, 33 sedang, 13 rendah.
+Total **74 butir**: 26 prioritas tinggi, 35 sedang, 13 rendah.
 Prioritas mengikuti risiko mengajarkan sesuatu yang keliru: **tinggi** berarti angka, rumus, atau langkah yang belum diverifikasi dan langsung dipakai mahasiswa.
 
 Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan tulis catatan bila perlu.
@@ -267,3 +267,30 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
 - [ ] **MR3** (Rendah) Jam per subjek pada outline Modul 3 sesuai dengan IAB-252r6-26 Part 1 yang berlaku saat ini.
   - Di mana: outline-iwe-kekuatan-struktur.md
   - Rujukan: IAB-252r6-26 Part 1
+
+## Modul fraktur
+
+- [ ] **FR1** (Tinggi) Rumus K = Y·σ·√(πa) dengan Y = 1 (retak tengah pelat lebar) dan 1,12 (retak tepi), ukuran cacat kritis a_c = (1/π)(Kmat/(Yσ))², dan konversi satuan MPa√m ke N/mm^1,5 (×31,62).
+  - Di mana: js/fraktur.js; modul/fraktur.html
+  - Rujukan: BS 7910; Anderson, Fracture Mechanics
+- [ ] **FR2** (Tinggi) Hukum Paris dengan C = 5,21×10⁻¹³ dan m = 3 (da/dN dalam mm/siklus, ΔK dalam N/mm^1,5) sebagai nilai baja ferit-perlit, dan bentuk tertutup jumlah siklus.
+  - Di mana: js/fraktur.js (PARIS_STEEL)
+  - Rujukan: BS 7910 tabel laju rambat retak; IIW
+- [ ] **FR3** (Tinggi) Kurva FAD opsi 1: f(Lr) = [1 + 0,5·Lr²]⁻¹ᐟ² · [0,3 + 0,7·exp(−μ·Lr⁶)], μ = min(0,001·E/σy; 0,6), batas Lr = (σy+σu)/(2σy), dan arti Kr serta Lr.
+  - Di mana: js/fraktur.js (fadCurve, assessFlaw)
+  - Rujukan: BS 7910; R6 opsi 1
+- [ ] **FR4** (Sedang) Persyaratan Charpy kualitas baja EN 10025-2 (JR 27 J pada +20 °C, J0 27 J pada 0 °C, J2 27 J pada −20 °C, K2 40 J pada −20 °C) dan kurva Charpy model tanh (Eu 200 J, El 5 J, lebar 25 °C) yang hanya ilustrasi.
+  - Di mana: js/fraktur.js (CHARPY_GRADES, charpyEnergy)
+  - Rujukan: EN 10025-2
+
+## Modul bejana tekan
+
+- [ ] **BJ1** (Tinggi) Rumus tebal ASME VIII Div. 1: silinder keliling t = PR/(SE − 0,6P), memanjang t = PR/(2SE + 0,4P), elips 2:1 t = PD/(2SE − 0,2P), setengah bola t = PR/(2SE − 0,2P), batas P ≤ 0,385·S·E dan t ≤ R/2, serta tekanan kerja maksimum.
+  - Di mana: js/bejana.js
+  - Rujukan: ASME VIII Div. 1 UG-27, UG-32
+- [ ] **BJ2** (Tinggi) Efisiensi sambungan tumpul E = 1,0 / 0,85 / 0,70 untuk radiografi penuh / sebagian / tanpa, dan nilai S = 138 MPa sebagai contoh SA-516 Gr.70, apakah wajar dipakai sebagai contoh pengajaran.
+  - Di mana: js/bejana.js (E_JOINT); modul/bejana.html
+  - Rujukan: ASME VIII UW-12; ASME II-D
+- [ ] **BJ3** (Sedang) Rumus EN 13445-3 e = p·Di/(2·f·z − p), pemakaian f = S dan z = E untuk perbandingan, serta perlakuan korosi (R + c lalu tebal nominal + c) dan daftar tebal pelat contoh.
+  - Di mana: js/bejana.js; modul/bejana.html
+  - Rujukan: EN 13445-3

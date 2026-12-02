@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bejana Tekan Las · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 6 · Aplikasi · IWE 3.9 · Pekan 13</span>
+    <h1>Bejana tekan</h1>
+    <p class="lead">Bejana tekan adalah salah satu penggunaan las yang paling diatur kode, karena kegagalannya berbahaya. Di sini kamu belajar dari mana tebal dinding berasal, bagaimana kode menghitungnya, dan mengapa pilihan <b>pemeriksaan las</b> ikut menentukan tebal dinding.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Tegangan pada dinding silinder tipis</h2>
+      <p>Tekanan dalam mendorong dinding ke luar. Dinding menahannya dengan tegangan tarik ke dua arah: <b>keliling</b> (σθ, seperti sabuk pada tong) dan <b>memanjang</b> (σL, karena tekanan juga mendorong tutup).</p>
+      <div class="controls">
+        <div class="ctl"><label for="mP">Tekanan P <output id="mPo"></output></label><input id="mP" type="range" min="0.2" max="5" step="0.1" value="1.6"></div>
+        <div class="ctl"><label for="mD">Diameter dalam Di <output id="mDo"></output></label><input id="mD" type="range" min="300" max="3000" step="50" value="1000"></div>
+        <div class="ctl"><label for="mT">Tebal dinding t <output id="mTo"></output></label><input id="mT" type="range" min="4" max="40" step="1" value="8"></div>
+      </div>
+      <svg id="svgMem" class="plot" viewBox="0 0 440 220" role="img" aria-label="Tegangan keliling dan memanjang pada silinder" style="max-width:600px;margin:8px auto 0"></svg>
+      <div class="results" id="mRes"></div>
+      <ol class="steps" id="mSteps"></ol>
+      <p class="note">Rumus dinding tipis memakai jari-jari dalam r = Di/2 dan berlaku bila t jauh lebih kecil dari r (kira-kira t &lt; r/10). Hasilnya: <b>σθ = 2 · σL</b>. Karena itu sambungan las memanjang (menyatukan pelat sepanjang sumbu silinder) memikul tegangan keliling yang dua kali lebih besar daripada sambungan las keliling.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Tebal dinding menurut kode</h2>
+      <p>Kode menentukan tebal minimum dari tekanan desain, tegangan izin bahan S, dan <b>efisiensi sambungan E</b> (seberapa jauh las dipercaya sekuat pelat). Rumus ASME VIII Div. 1 untuk silinder: <code>t = P·R / (S·E − 0,6·P)</code> untuk tegangan keliling.</p>
+      <div class="controls">
+        <div class="ctl"><label for="dP">Tekanan desain P <output id="dPo"></output></label><input id="dP" type="range" min="0.2" max="5" step="0.1" value="1.6"></div>
+        <div class="ctl"><label for="dD">Diameter dalam Di <output id="dDo"></output></label><input id="dD" type="range" min="300" max="3000" step="50" value="1000"></div>
+        <div class="ctl"><label for="dS">Tegangan izin S <output id="dSo"></output></label><input id="dS" type="range" min="60" max="200" step="1" value="138"><small>Contoh: sekitar 138 MPa untuk baja pelat tekan SA-516 Gr.70 pada suhu rendah. Ambil dari tabel kode untuk bahan dan suhu desain.</small></div>
+        <div class="ctl"><label for="dE">Efisiensi sambungan E</label><select id="dE"></select></div>
+        <div class="ctl"><label for="dC">Kelonggaran korosi c <output id="dCo"></output></label><input id="dC" type="range" min="0" max="6" step="0.5" value="3"></div>
+      </div>
+      <div id="dWarn"></div>
+      <div class="results" id="dRes"></div>
+      <ol class="steps" id="dSteps"></ol>
+      <p class="note">Contoh nilai di atas adalah angka pengajaran. Tegangan izin S, efisiensi E, dan batas keberlakuan rumus diambil dari kode dan edisi yang dipakai. Perhitungan nyata juga mencakup bukaan (nozzle) dan penguatnya, beban angin atau gempa, tumpuan, dan perlakuan panas pasca las untuk pelat tebal.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Pemeriksaan las menentukan tebal dinding</h2>
+      <p>Kode memberi imbalan bagi las yang diperiksa lebih teliti: radiografi penuh membuat las dianggap sama kuat dengan pelat (E = 1,0), radiografi sebagian E = 0,85, dan tanpa radiografi E = 0,70. Untuk bejana pada bagian 2, dinding bisa jauh lebih tipis bila las diperiksa penuh. Itulah hubungan antara <b>NDT</b>, <b>las</b>, dan <b>bobot serta biaya baja</b>.</p>
+      <div class="tablewrap" id="eCmp"></div>
+      <p class="note">Pilihan nyata juga memperhitungkan biaya radiografi, waktu, dan batasan kode (misalnya tingkat radiografi minimum yang diwajibkan untuk bahan atau ketebalan tertentu). Nilai E di sini adalah contoh untuk sambungan tumpul.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">4. Kode lain: EN 13445-3</h2>
+      <p>Kode Eropa memakai bentuk berbeda untuk silinder: <code>e = p·Di / (2·f·z − p)</code>, dengan f tegangan rancangan dan z koefisien sambungan. Dengan angka yang sama, hasilnya hampir sama dengan ASME untuk dinding tipis, karena keduanya pada dasarnya adalah tegangan membran pada jari-jari efektif.</p>
+      <div class="results" id="enRes"></div>
+      <p class="note">Perbedaan nyata antar kode ada di bahan yang diizinkan, cara menentukan S atau f, faktor keamanan, koefisien sambungan, dan aturan pemeriksaan. Hasil di sini memakai S dan E yang sama pada kedua rumus, jadi perbandingannya hanya menunjukkan bentuk rumusnya.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">5. Las pada bejana tekan: hal yang dipikirkan</h2>
+      <ul>
+        <li><b>Las penetrasi penuh</b> umumnya dipakai pada sambungan yang menahan tekanan. Las sudut atau penetrasi sebagian hanya untuk bagian yang tidak menahan tekanan langsung, menurut aturan kode.</li>
+        <li><b>Sambungan memanjang paling kritis</b> karena memikul tegangan keliling. Posisi las memanjang pada tiap ruas silinder diatur agar tidak berimpit (selang-seling).</li>
+        <li><b>Prosedur las dan juru las</b> dikualifikasi, dan produksi diperiksa sesuai tingkat radiografi yang dipilih pada efisiensi sambungan.</li>
+        <li><b>Uji tekan (hidrostatik)</b> membuktikan kekedapan dan kekuatan setelah fabrikasi, pada tekanan di atas tekanan desain menurut kode.</li>
+        <li><b>Perlakuan panas pasca las</b> mengurangi tegangan sisa dan melunakkan HAZ pada baja tertentu atau pelat tebal, dan syaratnya mengikuti kode.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Rumus tebal dinding mengikuti bentuk ASME VIII Div. 1 dan EN 13445-3; tegangan izin dan efisiensi sambungan adalah contoh. Gunakan kode dan edisi yang berlaku untuk pekerjaan nyata.</footer>
+  <script type="module" src="../js/bejana-ui.js"></script>
+</body>
+</html>
