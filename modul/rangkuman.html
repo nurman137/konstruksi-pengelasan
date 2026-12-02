@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rangkuman UTS dan UAS · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Persiapan UTS dan UAS</span>
+    <h1>Rangkuman dan latihan</h1>
+    <p class="lead">Lembar rumus per pekan dan enam soal hitung untuk tiap ujian. Soal dibangkitkan dari NIM-mu, pembahasannya tampil langkah demi langkah. Ini alat berlatih, bukan pengganti materi kuliah.</p>
+
+    <div class="card">
+      <div class="ctl">
+        <label for="nim">NIM</label>
+        <input id="nim" type="text" autocomplete="off" placeholder="mis. 2301001" maxlength="20">
+      </div>
+      <div class="filters" role="group" aria-label="Pilih ujian" style="margin-top:12px">
+        <button class="btn" type="button" data-set="uts" aria-pressed="true">UTS (pekan 1–7)</button>
+        <button class="btn ghost" type="button" data-set="uas" aria-pressed="false">UAS (pekan 8–14)</button>
+      </div>
+    </div>
+
+    <div id="sheet"></div>
+
+    <div class="card" id="practice" hidden>
+      <h2 style="margin-top:0">Latihan hitung <span id="setName"></span></h2>
+      <p class="note">Isi jawaban dengan angka (koma atau titik). Tiap soal punya toleransi pembulatan. Tekan "Pembahasan" bila ingin melihat langkahnya.</p>
+      <div id="score" role="status"></div>
+      <div id="items"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Rumus dan angka contoh mengikuti modul web ini dan belum menggantikan buku dan kode yang dipakai di kelas.</footer>
+  <script type="module" src="../js/rangkuman-ui.js"></script>
+</body>
+</html>

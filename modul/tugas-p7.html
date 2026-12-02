@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lembar Tugas P7 · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Praktikum P7 · Pekan 14 · Proyek terpadu</span>
+    <h1>Lembar tugas P7: proyek bejana tekan las</h1>
+    <p class="lead">Satu bejana tekan, empat pertanyaan yang sudah kamu pelajari terpisah: <b>berapa tebal dindingnya</b>, <b>berapa lama tahan terhadap siklus tekanan</b>, <b>apakah cacat las yang lolos pemeriksaan aman dari patah getas</b>, dan <b>apa yang berubah bila las diperiksa lebih teliti</b>. Jawabannya saling berkaitan.</p>
+
+    <div class="card">
+      <div class="ctl">
+        <label for="nim">NIM</label>
+        <input id="nim" type="text" autocomplete="off" placeholder="mis. 2301001" maxlength="20">
+        <small>Angka tugas dibangkitkan dari NIM. Pekerjaanmu tersimpan otomatis di perangkat ini.</small>
+      </div>
+    </div>
+
+    <div id="task" hidden>
+      <div class="card">
+        <h2 style="margin-top:0">1. Peta proyek</h2>
+        <ol class="steps">
+          <li><b>Tebal dinding</b> (<a href="bejana.html">modul bejana</a>): rumus ASME silinder, korosi, dan pelat standar.</li>
+          <li><b>Fatigue</b> (<a href="fatigue.html">modul fatigue</a>): tekanan naik dari 0 ke P tiap siklus, jadi Δσ = tegangan keliling, dan las memanjang memakai kelas FAT 90 (contoh).</li>
+          <li><b>Patah getas</b> (<a href="fraktur.html">modul fraktur</a>): cacat terbesar yang lolos pemeriksaan, K = Y·σ·√(πa), dibandingkan dengan Kmat. Tegangan sisa tarik di las apa adanya ditambahkan setinggi luluh (konservatif, lihat <a href="tegangan-sisa.html">tegangan sisa</a>).</li>
+          <li><b>Pilihan pemeriksaan</b>: E lebih tinggi berarti dinding lebih tipis, tetapi tegangan membran naik.</li>
+        </ol>
+        <p class="note">Tegangan membran pada jari-jari rata-rata kondisi berkorosi: <code>σ = P · (R + t_net/2) / t_net</code>, dengan <code>R = Di/2 + c</code> dan <code>t_net = pelat − c</code>. Y = 1,12 (retak tepi) dan σy = 355 MPa dipakai sebagai contoh.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">2. Data proyekmu untuk NIM <span id="nimShow"></span></h2>
+        <div class="tablewrap"><table class="map" id="data"></table></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">3. Hitungan tangan</h2>
+        <ol class="steps">
+          <li><code>t = P·R / (S·E − 0,6·P)</code> dengan <code>R = Di/2 + c</code>, lalu <code>t + c</code>, dibulatkan ke pelat standar (6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 30, 32, 36, 40 mm).</li>
+          <li>Tegangan membran σ pada pelat terpilih (rumus di peta proyek).</li>
+          <li><code>N = 2·10⁶ · (90 / σ)³</code> siklus, umur tahun = N / (siklus per hari × 365).</li>
+          <li><code>K = 1,12 · σ · √(π·a)</code> dengan a dalam meter, dan cacat kritis <code>a_c = (1/π)·(Kmat / (1,12·σ))²</code>.</li>
+          <li>Ulangi K dan a_c dengan tegangan σ + σy (tegangan sisa tarik setinggi luluh ditambahkan).</li>
+        </ol>
+        <div class="grid two" id="hand"></div>
+        <div class="tablewrap" id="handOut"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">4. Keputusan</h2>
+        <p>Berdasarkan hitunganmu, putuskan dua hal:</p>
+        <div class="grid two" id="decide"></div>
+        <div class="tablewrap" id="decideOut"></div>
+        <p>Jika E dinaikkan menjadi 1,0 (radiografi penuh), pelat berubah menjadi berapa mm? Hitung penghematan tebal.</p>
+        <div class="grid two" id="alt"></div>
+        <div class="tablewrap" id="altOut"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">5. Pertanyaan untuk laporan akhir</h2>
+        <ol class="steps">
+          <li>Bagaimana tebal dinding ditentukan, dan bagaimana pilihan E (pemeriksaan las) mengubah tebal, bobot, dan biaya? Apa yang berubah pada tegangan membran?</li>
+          <li>Apakah umur fatigue memenuhi umur rancangan? Jika tidak, tiga cara apa yang bisa memperpanjangnya (kurangi Δσ, perbaiki detail las, kurangi siklus), dan apa yang masing-masing korbankan?</li>
+          <li>Apakah cacat yang lolos pemeriksaan aman dari patah getas? Bandingkan hasil dengan dan tanpa tegangan sisa, dan jelaskan peran PWHT atau pemilihan baja yang lebih tangguh (Kmat lebih tinggi, kualitas Charpy suhu rendah).</li>
+          <li>Sebutkan dua asumsi penyederhanaan dalam proyek ini yang harus diganti dengan prosedur kode pada desain nyata (misalnya penilaian cacat menurut BS 7910, bukaan nozzle, dan tegangan lokal di sambungan).</li>
+        </ol>
+        <p class="note">Tulis laporan akhirmu dengan kata-katamu sendiri. Angka dari halaman ini disalin ke laporan, tetapi penjelasan dan keputusan harus kamu tulis.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Rumus tebal mengikuti bentuk ASME VIII Div. 1, kelas FAT 90, Y dan σy adalah contoh pengajaran. Soal dibangkitkan di browser, bukan pengaman ujian.</footer>
+  <script type="module" src="../js/tugas-p7.js"></script>
+</body>
+</html>

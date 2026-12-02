@@ -2,7 +2,7 @@
 
 Dibuat otomatis dari `tinjauan/butir.json` (jangan diedit langsung; ubah berkas sumbernya lalu jalankan `node tinjauan/buat.mjs md`).
 
-Total **81 butir**: 29 prioritas tinggi, 39 sedang, 13 rendah.
+Total **88 butir**: 32 prioritas tinggi, 43 sedang, 13 rendah.
 Prioritas mengikuti risiko mengajarkan sesuatu yang keliru: **tinggi** berarti angka, rumus, atau langkah yang belum diverifikasi dan langsung dipakai mahasiswa.
 
 Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan tulis catatan bila perlu.
@@ -324,3 +324,36 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
 - [ ] **LS1** (Sedang) Struktur laporan P5 (enam bagian), lima pertanyaan analisis ditambah kesimpulan, minimum kata, dan fitur penyalinan otomatis angka dari lembar tugas P5. Cocokkan dengan format laporan jurusan.
   - Di mana: modul/laporan-p5.html; js/laporan-p5.js
   - Rujukan: Format laporan praktikum jurusan
+
+## Modul tegangan sisa
+
+- [ ] **TX1** (Tinggi) Klaim bahwa tegangan sisa memanjang di las apa adanya pada baja karbon mendekati luluh (tarik), diimbangi tekan di sekitarnya (σt·b = σc·(W − b)), ΔT luluh = σy/(E·α) dengan α = 12·10⁻⁶ /K, dan pernyataan bahwa tegangan sisa menggeser siklus ke atas tanpa mengubah Δσ. Periksa juga tabel jenis distorsi dan pengendaliannya.
+  - Di mana: js/tegangan-sisa.js; modul/tegangan-sisa.html
+  - Rujukan: IIW; buku distorsi dan tegangan sisa las; BS 7910 (tegangan sekunder)
+- [ ] **TX2** (Tinggi) Efisiensi termal per proses untuk masukan panas Q = k·U·I/(v·1000): MMA 0,8, SAW 1,0, MAG 0,8, TIG 0,6 (diambil dari ingatan atas EN 1011-1) dan satuan kJ/mm dengan v dalam mm/s.
+  - Di mana: js/tegangan-sisa.js (PROCESS_K)
+  - Rujukan: EN 1011-1
+- [ ] **TX3** (Sedang) Pernyataan tentang efek PWHT dan peening dan bahwa persentase pengurangan hanya masukan ilustrasi; apakah perlu dikaitkan dengan angka kode atau WPS.
+  - Di mana: modul/tegangan-sisa.html bagian 4
+  - Rujukan: Kode dan WPS prodi
+
+## Lembar tugas P7
+
+- [ ] **TY1** (Tinggi) Rancangan proyek terpadu bejana tekan: tegangan membran pada jari-jari rata-rata kondisi berkorosi untuk fatigue dan fraktur, kelas FAT 90 untuk las memanjang apa adanya (Δσ = σ pada siklus 0 → P), Y = 1,12, σy = 355 MPa, dan penambahan tegangan sisa setinggi luluh pada σ untuk K (pendekatan konservatif sederhana, bukan prosedur BS 7910). Putuskan apakah penyederhanaan ini layak untuk latihan.
+  - Di mana: js/tugas7.js; modul/tugas-p7.html
+  - Rujukan: BS 7910; ASME VIII; IIW
+- [ ] **TY2** (Sedang) Rentang soal NIM (P 1 sampai 2,5 MPa, Di 800 sampai 1500 mm, E 1,0 / 0,85 / 0,70, cacat 2 sampai 5 mm, Kmat 60 sampai 120 MPa√m, umur 5 sampai 80 tahun), dan apakah perlu laporan akhir P7 terpisah.
+  - Di mana: js/tugas7.js
+  - Rujukan: Pengalaman dosen
+
+## Templat laporan P6
+
+- [ ] **LT1** (Sedang) Struktur laporan P6 (enam bagian), lima pertanyaan analisis ditambah kesimpulan, kolom pernyataan, dan penyalinan otomatis angka dari lembar tugas P6. Cocokkan dengan format laporan jurusan.
+  - Di mana: modul/laporan-p6.html; js/laporan-p6.js
+  - Rujukan: Format laporan praktikum jurusan
+
+## Rangkuman UTS dan UAS
+
+- [ ] **RK1** (Sedang) Lembar rumus per pekan dan enam soal hitung per ujian (jenis soal, toleransi pembulatan, pembahasan) sudah mewakili materi yang diujikan. Soal dibangkitkan di browser dan bukan pengaman ujian bernilai.
+  - Di mana: js/rangkuman.js; modul/rangkuman.html; js/rangkuman-ui.js
+  - Rujukan: Kisi-kisi UTS dan UAS dosen

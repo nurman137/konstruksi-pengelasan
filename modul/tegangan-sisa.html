@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tegangan Sisa dan Distorsi · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Blok 6 · IWE 3.10 dan 4.3 · Pekan 14</span>
+    <h1>Tegangan sisa, distorsi, dan masukan panas</h1>
+    <p class="lead">Las dipanaskan lokal lalu mendingin sambil tertahan oleh logam di sekitarnya. Akibatnya tersisa <b>tegangan tarik mendekati luluh</b> di las dan <b>distorsi</b> pada struktur. Keduanya tidak tampak di FEM statis biasa, tetapi menentukan umur fatigue dan risiko retak.</p>
+
+    <div class="card">
+      <h2 style="margin-top:0">1. Dari mana tegangan sisa muncul</h2>
+      <p>Bayangkan logam las yang menyusut saat dingin tetapi tidak bebas menyusut. Pemanasan sepenuhnya tertahan sebesar ΔT menimbulkan tegangan <code>σ = E · α · ΔT</code> sampai luluh.</p>
+      <div class="controls">
+        <div class="ctl"><label for="aY">Tegangan luluh σy <output id="aYo"></output></label><input id="aY" type="range" min="235" max="700" step="5" value="355"></div>
+        <div class="ctl"><label for="aT">Perubahan suhu tertahan ΔT <output id="aTo"></output></label><input id="aT" type="range" min="0" max="600" step="5" value="100"></div>
+      </div>
+      <div class="results" id="aRes"></div>
+      <p class="note">Dengan E = 210.000 MPa dan α = 12·10⁻⁶ /K (baja karbon, contoh), pendinginan tertahan hanya sekitar 140 K sudah mencapai luluh pada S355. Las turun ratusan derajat, jadi di las dan HAZ tegangan sisa tarik praktis mencapai luluh.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">2. Kesetimbangan: tarik di las, tekan di sekitarnya</h2>
+      <p>Tegangan sisa tidak ada beban luar, jadi gaya totalnya nol: <code>σt · b = σc · (W − b)</code>. Zona tarik selebar b di las diimbangi tekan merata di sisa lebar pelat.</p>
+      <div class="controls">
+        <div class="ctl"><label for="bW">Lebar pelat W <output id="bWo"></output></label><input id="bW" type="range" min="60" max="600" step="10" value="200"></div>
+        <div class="ctl"><label for="bB">Lebar zona tarik b <output id="bBo"></output></label><input id="bB" type="range" min="4" max="120" step="2" value="20"></div>
+        <div class="ctl"><label for="bE">Tarik sisa sebagai bagian luluh η <output id="bEo"></output></label><input id="bE" type="range" min="0.2" max="1" step="0.05" value="1"></div>
+      </div>
+      <svg id="svgRes" class="plot" viewBox="0 0 440 200" role="img" aria-label="Distribusi tegangan sisa memanjang di lebar pelat" style="max-width:600px;margin:8px auto 0"></svg>
+      <div class="results" id="bRes"></div>
+      <div id="bWarn"></div>
+      <p class="note">Bentuk nyata lebih halus dan bergantung pada proses, tebal, pengekangan, dan urutan las. Gambar ini hanya menunjukkan keseimbangannya. Pelat tipis dengan tekan sisa besar cenderung menekuk, itulah salah satu sumber distorsi tekuk.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">3. Masukan panas</h2>
+      <p>Masukan panas per satuan panjang las: <code>Q = k · U · I / (v · 1000)</code> kJ/mm, dengan v dalam mm/s dan k efisiensi termal proses. Masukan panas besar memperlebar zona panas (b), memperlambat pendinginan, dan menambah distorsi; terlalu rendah mempercepat pendinginan sehingga HAZ lebih keras.</p>
+      <div class="controls">
+        <div class="ctl"><label for="hP">Proses</label><select id="hP"></select></div>
+        <div class="ctl"><label for="hU">Tegangan busur U <output id="hUo"></output></label><input id="hU" type="range" min="16" max="36" step="0.5" value="24"></div>
+        <div class="ctl"><label for="hI">Arus I <output id="hIo"></output></label><input id="hI" type="range" min="80" max="500" step="5" value="200"></div>
+        <div class="ctl"><label for="hV">Kecepatan las v <output id="hVo"></output></label><input id="hV" type="range" min="2" max="15" step="0.5" value="5"></div>
+      </div>
+      <div class="results" id="hRes"></div>
+      <p class="note">Nilai k per proses adalah contoh dari EN 1011-1 dan perlu dicek ke standar. Batas masukan panas yang diizinkan datang dari WPS dan kebutuhan ketangguhan HAZ, bukan dari halaman ini.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">4. Dampak pada fatigue dan retak</h2>
+      <p>Pada las apa adanya tegangan sisa tarik mendekati luluh sudah ada sebelum beban bekerja. Tegangan lokal tertinggi = tegangan beban maksimum + tegangan sisa, dibatasi luluh. Yang penting untuk umur fatigue adalah <b>rentang Δσ</b>, karena tegangan sisa menggeser siklus ke atas tetapi tidak mengubah lebarnya, dan itu sebabnya kurva kelas FAT las memakai Δσ penuh. Perlakuan panas pasca las (PWHT) atau peening mengurangi tegangan sisa tarik.</p>
+      <div class="controls">
+        <div class="ctl"><label for="fL">Tegangan beban maksimum <output id="fLo"></output></label><input id="fL" type="range" min="0" max="300" step="5" value="100"></div>
+        <div class="ctl"><label for="fR">Pengurangan tegangan sisa (PWHT dsb.) <output id="fRo"></output></label><input id="fR" type="range" min="0" max="90" step="5" value="0"></div>
+      </div>
+      <div class="results" id="fRes"></div>
+      <p class="note">Pengurangan akibat PWHT bergantung suhu, waktu, dan baja, dan diambil dari kode atau WPS. Angka di sini hanya persentase masukan. Dalam fraktur, tegangan sisa tarik ikut menambah K pada cacat las (tegangan sekunder pada penilaian BS 7910).</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">5. Distorsi dan cara mengendalikannya</h2>
+      <div class="tablewrap"><table class="map"><thead><tr><th>Jenis distorsi</th><th>Penyebab</th><th>Cara mengendalikan</th></tr></thead><tbody>
+        <tr><td>Susut melintang</td><td>Las menyusut tegak lurus sumbu las.</td><td>Beri kelonggaran susut pada ukuran, urutan las dari tengah ke luar.</td></tr>
+        <tr><td>Susut memanjang</td><td>Zona las memendek sejajar sumbu las.</td><td>Urutan las, pengekangan terkontrol, masukan panas lebih rendah.</td></tr>
+        <tr><td>Distorsi sudut</td><td>Penyusutan tidak simetris terhadap tebal (lebih banyak logam las di satu sisi).</td><td>Alur X lawan V, las bergantian dua sisi, pra-sudut (preset).</td></tr>
+        <tr><td>Tekuk pelat tipis</td><td>Tekan sisa melampaui tekuk di antara las.</td><td>Kurangi masukan panas, pengaku, penjepit, urutan las melompat.</td></tr>
+        <tr><td>Lengkung balok</td><td>Las asimetri terhadap sumbu netral.</td><td>Las simetri, urutan dari sumbu netral, pra-lengkung.</td></tr>
+      </tbody></table></div>
+      <p class="note">Mengurangi distorsi dengan pengekangan kuat menaikkan tegangan sisa. Pengendalian distorsi dan tegangan sisa harus dipikirkan bersama pada desain dan urutan las.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0">Uji pemahaman</h2>
+      <div id="quiz"></div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. E, α, efisiensi termal proses, dan bentuk distribusi tegangan sisa adalah contoh penyederhanaan. Gunakan WPS dan kode yang berlaku untuk pekerjaan nyata.</footer>
+  <script type="module" src="../js/tegangan-sisa-ui.js"></script>
+</body>
+</html>
