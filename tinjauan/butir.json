@@ -614,5 +614,37 @@
   "periksa": "Pita faktor 3 pada umur sebagai ukuran sesuai (umur ∝ tegangan^9), pemeriksa hitungan tangan 15%, dan rentang soal NIM (umur 5·10⁴ sampai 2·10⁶ siklus, rasio umur lubang/las 0,1 sampai 10). Cek apakah hasil fatigue SolidWorks di lab cukup dekat dengan kunci.",
   "dimana": "js/tugas5.js",
   "rujukan": "Percobaan di lab"
+ },
+ {
+  "id": "TT1",
+  "halaman": "Lembar tugas P6",
+  "prioritas": "tinggi",
+  "periksa": "Kelas FAT 112, 90, dan 80 untuk las tumpul sebagai contoh soal (sama dengan modul fatigue), pernyataan bahwa Δσ dihitung penuh pada las apa adanya berapa pun R, dan keuntungan perbaikan k kelas (umur × 10^(3k/20); k = 2 atau 4 dipakai sebagai contoh). Cocokkan dengan tabel kelas detail dan pedoman perbaikan yang dipakai prodi.",
+  "dimana": "js/tugas6.js; modul/tugas-p6.html",
+  "rujukan": "IIW; EN 1993-1-9"
+ },
+ {
+  "id": "TT2",
+  "halaman": "Lembar tugas P6",
+  "prioritas": "sedang",
+  "periksa": "Kriteria gagal Miner D = 1 pada umur tahun = 1/D, rentang soal NIM (umur 6 sampai 40 tahun, tiga blok Δσ 40 sampai 130 MPa), tanpa batas lelah di bawah titik lutut. Apakah cara ini cukup untuk latihan, atau perlu batas D lebih kecil menurut kode.",
+  "dimana": "js/tugas6.js",
+  "rujukan": "IIW; EN 1993-1-9"
+ },
+ {
+  "id": "TT3",
+  "halaman": "Lembar tugas P6",
+  "prioritas": "sedang",
+  "periksa": "Langkah FEM: tegangan nominal jauh dari las dan reaksi tumpuan sebagai pemeriksa model (toleransi 5% dan 1%), serta klaim bahwa von Mises di kaki las tajam naik terus saat mesh dihaluskan dan tidak boleh masuk kurva FAT. Belum diuji di SolidWorks lab.",
+  "dimana": "modul/tugas-p6.html bagian 4 dan 5; js/tugas-p6.js",
+  "rujukan": "Uji langsung di SolidWorks lab"
+ },
+ {
+  "id": "LS1",
+  "halaman": "Templat laporan P5",
+  "prioritas": "sedang",
+  "periksa": "Struktur laporan P5 (enam bagian), lima pertanyaan analisis ditambah kesimpulan, minimum kata, dan fitur penyalinan otomatis angka dari lembar tugas P5. Cocokkan dengan format laporan jurusan.",
+  "dimana": "modul/laporan-p5.html; js/laporan-p5.js",
+  "rujukan": "Format laporan praktikum jurusan"
  }
 ]

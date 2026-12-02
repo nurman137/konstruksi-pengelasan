@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lembar Tugas P6 · Desain dan Konstruksi Pengelasan</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="brand" href="../">Desain &amp; Konstruksi <span>Pengelasan</span></a>
+      <nav><a href="../#jadwal">Jadwal</a></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <span class="tag">Praktikum P6 · Pekan 12–13 · Fatigue sambungan las</span>
+    <h1>Lembar tugas P6</h1>
+    <p class="lead">Sambungan las tumpul pada pelat ditarik oleh beban yang berubah-ubah sepanjang tahun. Kamu menghitung <b>umur dalam tahun</b> dengan kurva kelas FAT dan aturan Miner, lalu memakai SolidWorks untuk satu hal saja: memastikan <b>tegangan nominal</b> jauh dari las. Tegangan di ujung las akan naik terus saat mesh dihaluskan, dan angka itu <b>tidak boleh</b> dimasukkan ke kurva FAT.</p>
+
+    <div class="card">
+      <div class="ctl">
+        <label for="nim">NIM</label>
+        <input id="nim" type="text" autocomplete="off" placeholder="mis. 2301001" maxlength="20">
+        <small>Angka tugas dibangkitkan dari NIM. Pekerjaanmu tersimpan otomatis di perangkat ini.</small>
+      </div>
+    </div>
+
+    <div id="task" hidden>
+      <div class="card">
+        <h2 style="margin-top:0">1. Ide kunci</h2>
+        <ul>
+          <li><b>Δσ menentukan umur las, bukan σmaks.</b> Tegangan sisa tarik mendekati luluh di las apa adanya, jadi rentang <code>Δσ = σmaks − σmin</code> yang dihitung penuh, berapa pun rasio R.</li>
+          <li><b>Kurva kelas FAT:</b> <code>N = 2·10⁶ · (FAT / Δσ)³</code>. Pangkat 3 membuat Δσ kecil lebih penting daripada kelihatannya: Δσ turun 20% menggandakan umur.</li>
+          <li><b>Miner:</b> beban bervariasi dijumlahkan per blok, <code>D = Σ nᵢ / Nᵢ</code>, dan gagal saat D = 1 (kriteria buku teks). Umur tahun = 1 / D bila blok-blok itu terjadi tiap tahun.</li>
+          <li><b>Perbaikan:</b> menaikkan kelas detail <i>k</i> tingkat (penggerindaan ujung las, peening) memperpanjang umur dengan faktor <code>(10^(1/20))^(3k)</code>.</li>
+        </ul>
+        <p class="note">Kelas FAT dan keuntungan perbaikan di sini adalah contoh pengajaran dari literatur sekunder, belum diverifikasi ke tabel resmi. Pakai tabel kelas detail dari pedoman yang dipakai prodi.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">2. Data tugasmu untuk NIM <span id="nimShow"></span></h2>
+        <p>Pelat baja lebar <b>W</b>, tebal <b>t</b>, panjang <b>L</b>, dengan las tumpul melintang di tengah. Detail las dinilai dengan kelas <b>FAT</b> berikut. Beban tarik berulang terjadi dalam tiga blok per tahun. Satuan <b>N, mm, MPa</b>.</p>
+        <div class="tablewrap"><table class="map" id="data"></table></div>
+        <div class="tablewrap"><table class="map" id="blocks"></table></div>
+        <div id="sizes"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">3. Hitungan tangan (sebelum SolidWorks)</h2>
+        <ol class="steps">
+          <li>Tegangan nominal tiap blok: <code>σ = F / (W · t)</code>, lalu <code>Δσ = σmaks − σmin</code>.</li>
+          <li>Umur tiap blok: <code>N = 2·10⁶ · (FAT / Δσ)³</code>, kerusakan <code>D = n / N</code>.</li>
+          <li>Total <code>D = ΣD</code>, lalu umur sambungan = <code>1 / D</code> tahun.</li>
+          <li>Rentang ekuivalen <code>Δσeq = (Σ n·Δσ³ / Σ n)^(1/3)</code>.</li>
+          <li>Setelah perbaikan naik <i>k</i> kelas: umur baru = umur × <code>10^(3k/20)</code>.</li>
+        </ol>
+        <p class="note">Tulis N dalam bentuk ilmiah, misalnya <code>1,5e6</code>.</p>
+        <div class="tablewrap" id="handTable"></div>
+        <div class="grid two" id="handTotals"></div>
+        <div class="tablewrap" id="handOut"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">4. Set-up SolidWorks Simulation</h2>
+        <ol class="steps">
+          <li>Model pelat dengan las tumpul (bisa ditandai garis belah di tengah). Study statis, baja, E = 210.000 MPa. Fixed Geometry di satu ujung, gaya sebesar <b>Fmaks blok terberat</b> di ujung lain.</li>
+          <li>Catat <b>jumlah reaksi tumpuan</b> (harus sama dengan gaya) dan <b>tegangan arah tarik jauh dari las</b> (di tengah pelat, jauh dari penjepit dan dari las).</li>
+          <li>Jika las kamu modelkan dengan sudut tajam di kaki las, isi tabel mesh di bawah: <b>von Mises di kaki las</b> pada tiga sampai lima ukuran elemen dari kasar ke halus.</li>
+        </ol>
+        <p class="note">Hanya tegangan nominal yang bisa dibandingkan dengan kunci. Tegangan di kaki las tajam akan naik terus dan hanya dipakai untuk melihat polanya.</p>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">5. Pemeriksa hasil FEM</h2>
+        <div class="grid two" id="femNums"></div>
+        <div class="tablewrap" id="femOut"></div>
+        <h3>Tegangan di kaki las (seharusnya naik terus)</h3>
+        <div id="meshT"></div>
+        <p id="msgT" role="status"></p>
+        <svg id="chartT" class="plot" viewBox="0 0 360 190" role="img" aria-label="Von Mises di kaki las menurut ukuran elemen" style="max-width:460px"></svg>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0">6. Pertanyaan untuk laporan</h2>
+        <ol class="steps">
+          <li>Blok mana yang menyumbang kerusakan terbesar, dan mengapa meski jumlah siklusnya bukan yang terbanyak?</li>
+          <li>Mengapa Δσ dihitung penuh walau Fmin positif (R &gt; 0) pada las apa adanya? Kapan anggapan ini tidak berlaku?</li>
+          <li>Berapa umur sambungan dalam tahun, dan berapa setelah perbaikan <i>k</i> kelas? Mengapa kenaikan kelas kecil memberi kenaikan umur besar?</li>
+          <li>Mengapa tegangan von Mises di kaki las dari FEM tidak boleh dimasukkan ke kurva kelas FAT? Prosedur apa yang dipakai kode untuk tegangan yang mencakup efek geometri las (hot-spot atau takik efektif)?</li>
+          <li>Apa batas aturan Miner dan kurva kelas FAT sederhana yang kamu pakai (beban amplitudo variabel di bawah batas lelah, tegangan geser, tebal pelat)?</li>
+        </ol>
+        <p class="note">Modul pendukung: <a href="fatigue.html">fatigue sambungan las</a>, <a href="tugas-p5.html">lembar tugas P5</a>, <a href="fraktur.html">fraktur</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site wrap">Alat belajar. Kelas FAT dan faktor perbaikan adalah contoh dari literatur sekunder, bukan tabel resmi. Soal dibangkitkan di browser, bukan pengaman ujian.</footer>
+  <script type="module" src="../js/tugas-p6.js"></script>
+</body>
+</html>

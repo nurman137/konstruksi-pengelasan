@@ -2,7 +2,7 @@
 
 Dibuat otomatis dari `tinjauan/butir.json` (jangan diedit langsung; ubah berkas sumbernya lalu jalankan `node tinjauan/buat.mjs md`).
 
-Total **77 butir**: 28 prioritas tinggi, 36 sedang, 13 rendah.
+Total **81 butir**: 29 prioritas tinggi, 39 sedang, 13 rendah.
 Prioritas mengikuti risiko mengajarkan sesuatu yang keliru: **tinggi** berarti angka, rumus, atau langkah yang belum diverifikasi dan langsung dipakai mahasiswa.
 
 Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan tulis catatan bila perlu.
@@ -306,3 +306,21 @@ Cara memakai: untuk tiap butir tandai **Sesuai** atau **Perlu perbaikan**, dan t
 - [ ] **TS3** (Sedang) Pita faktor 3 pada umur sebagai ukuran sesuai (umur ∝ tegangan^9), pemeriksa hitungan tangan 15%, dan rentang soal NIM (umur 5·10⁴ sampai 2·10⁶ siklus, rasio umur lubang/las 0,1 sampai 10). Cek apakah hasil fatigue SolidWorks di lab cukup dekat dengan kunci.
   - Di mana: js/tugas5.js
   - Rujukan: Percobaan di lab
+
+## Lembar tugas P6
+
+- [ ] **TT1** (Tinggi) Kelas FAT 112, 90, dan 80 untuk las tumpul sebagai contoh soal (sama dengan modul fatigue), pernyataan bahwa Δσ dihitung penuh pada las apa adanya berapa pun R, dan keuntungan perbaikan k kelas (umur × 10^(3k/20); k = 2 atau 4 dipakai sebagai contoh). Cocokkan dengan tabel kelas detail dan pedoman perbaikan yang dipakai prodi.
+  - Di mana: js/tugas6.js; modul/tugas-p6.html
+  - Rujukan: IIW; EN 1993-1-9
+- [ ] **TT2** (Sedang) Kriteria gagal Miner D = 1 pada umur tahun = 1/D, rentang soal NIM (umur 6 sampai 40 tahun, tiga blok Δσ 40 sampai 130 MPa), tanpa batas lelah di bawah titik lutut. Apakah cara ini cukup untuk latihan, atau perlu batas D lebih kecil menurut kode.
+  - Di mana: js/tugas6.js
+  - Rujukan: IIW; EN 1993-1-9
+- [ ] **TT3** (Sedang) Langkah FEM: tegangan nominal jauh dari las dan reaksi tumpuan sebagai pemeriksa model (toleransi 5% dan 1%), serta klaim bahwa von Mises di kaki las tajam naik terus saat mesh dihaluskan dan tidak boleh masuk kurva FAT. Belum diuji di SolidWorks lab.
+  - Di mana: modul/tugas-p6.html bagian 4 dan 5; js/tugas-p6.js
+  - Rujukan: Uji langsung di SolidWorks lab
+
+## Templat laporan P5
+
+- [ ] **LS1** (Sedang) Struktur laporan P5 (enam bagian), lima pertanyaan analisis ditambah kesimpulan, minimum kata, dan fitur penyalinan otomatis angka dari lembar tugas P5. Cocokkan dengan format laporan jurusan.
+  - Di mana: modul/laporan-p5.html; js/laporan-p5.js
+  - Rujukan: Format laporan praktikum jurusan
